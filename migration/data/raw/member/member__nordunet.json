@@ -1,0 +1,42 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/nordunet/",
+ "path": "/en/member/nordunet/",
+ "slug": "nordunet",
+ "wpId": 1203,
+ "title": "NORDUnet",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/04/NORDUnet_2015_Logo.jpg",
+ "publishedAt": "2021-04-26T17:49:02+00:00",
+ "modifiedAt": "2021-06-08T15:22:00+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/04/NORDUnet_2015_Logo.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/04/NORDUnet_2015_Logo-1024x269.jpg",
+ "html": "\n\n                <p>NORDUnet is a collaboration between the National Research and Education Networks (NRENs) of the five Nordic countries; Denmark (DeiC), Iceland (RHnet), Norway (Uninett), Sweden (SUNET), and Finland (Funet). </p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/04/NORDUnet_2015_Logo.jpg",
+  "https://wacren.net/wp-content/uploads/2021/04/NORDUnet_2015_Logo-1024x269.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/nordunet/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/nordunet/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/nordunet/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/nordunet/"
+  }
+ ]
+}

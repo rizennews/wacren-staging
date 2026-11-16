@@ -1,0 +1,111 @@
+import Link from 'next/link';
+import { Play, MapPin, Calendar, FileDown, Briefcase } from 'lucide-react';
+import { textOf, type Entry } from '@/lib/api';
+import { fmtDate, type Dict, type Locale } from '@/lib/i18n';
+import { embedUrl, hrefFor } from '@/lib/routes';
+import { Cover, cx } from './ui';
+
+const card = 'group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg';
+
+export function NewsCard({ e, locale, resource = 'news' }: { e: Entry; locale: Locale; resource?: 'news' | 'newsletters' }) {
+  return (
+    <Link href={hrefFor(resource, locale, e)} className={card}>
+      <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={e.coverImage} className="transition duration-300 group-hover:scale-105" /></div>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <time dateTime={e.publishedAt ?? undefined} className="text-xs font-semibold uppercase tracking-wide text-brand-text">{fmtDate(e.publishedAt, locale)}</time>
+        <h3 className="line-clamp-3 text-lg font-semibold leading-snug text-navy group-hover:text-brand-text">{e.title}</h3>
+        {e.excerpt && <p className="line-clamp-3 text-sm text-muted">{e.excerpt}</p>}
+      </div>
+    </Link>
+  );
+}
+
+export function EventCard({ e, locale }: { e: Entry; locale: Locale }) {
+  const d = e.startsAt ? new Date(e.startsAt) : null;
+  return (
+    <Link href={hrefFor('events', locale, e)} className={cx(card, 'flex-row')}>
+      <div className="flex w-20 shrink-0 flex-col items-center justify-center bg-navy px-2 py-4 text-white">
+        {d ? <><span className="text-2xl font-bold leading-none">{d.getDate()}</span><span className="mt-1 text-xs uppercase tracking-wide">{new Intl.DateTimeFormat(locale, { month: 'short' }).format(d)}</span><span className="text-xs text-white/70">{d.getFullYear()}</span></> : <Calendar className="h-6 w-6" />}
+      </div>
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <h3 className="line-clamp-3 font-semibold leading-snug text-navy group-hover:text-brand-text">{e.title}</h3>
+        {e.location && <p className="flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5" />{e.location}</p>}
+        {e.excerpt && <p className="line-clamp-2 text-sm text-muted">{e.excerpt}</p>}
+      </div>
+    </Link>
+  );
+}
+
+export function PersonCard({ e, href, locale }: { e: Entry; href: string; locale: Locale }) {
+  const m = e.photo;
+  return (
+    <Link href={href} className={card}>
+      <div className="aspect-square overflow-hidden bg-sky">{m ? <Cover media={m} className="object-top transition duration-300 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-5xl font-bold text-brand/40">{(e.name ?? '?').charAt(0)}</div>}</div>
+      <div className="p-4"><h3 className="font-semibold text-navy group-hover:text-brand-text">{e.name}</h3>{e.position && <p className="mt-0.5 text-sm text-muted">{e.position}</p>}</div>
+    </Link>
+  );
+}
+
+export function MemberCard({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
+  return (
+    <Link href={hrefFor('members', locale, e)} className={card}>
+      <div className="flex aspect-[3/2] items-center justify-center bg-white p-2">{e.logo ? <Cover media={e.logo} contain /> : <span className="px-4 text-center text-lg font-bold text-brand/50">{e.name}</span>}</div>
+      <div className="border-t border-line p-4"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.name}</h3>{e.country && <p className="mt-0.5 text-sm text-muted">{e.country}</p>}</div>
+    </Link>
+  );
+}
+
+export function FeatureCard({ e, href }: { e: Entry; href: string }) {
+  return (
+    <Link href={href} className={card}>
+      <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={e.coverImage ?? e.heroImage} className="transition duration-300 group-hover:scale-105" /></div>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <h3 className="text-lg font-semibold text-navy group-hover:text-brand-text">{e.title}</h3>
+        {(e.summary || e.excerpt) && <p className="line-clamp-3 text-sm text-muted">{textOf(e.summary ?? e.excerpt)}</p>}
+      </div>
+    </Link>
+  );
+}
+
+export function VideoCard({ e, locale }: { e: Entry; locale: Locale }) {
+  return (
+    <Link href={hrefFor('videos', locale, e)} className={card}>
+      <div className="relative aspect-video overflow-hidden bg-navy">
+        <Cover media={e.thumbnail} className="transition duration-300 group-hover:scale-105" />
+        <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
+      </div>
+      <div className="p-4"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.title}</h3><time className="mt-1 block text-xs text-muted">{fmtDate(e.publishedAt, locale)}</time></div>
+    </Link>
+  );
+}
+
+export function ResourceRow({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
+  const url = e.file?.url ?? e.externalUrl;
+  const catName = e.category?.names?.[locale] || e.category?.names?.en;
+  return (
+    <li className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-white p-4 transition hover:border-brand">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky text-brand"><FileDown className="h-5 w-5" /></span>
+      <div className="min-w-0 flex-1">
+        <Link href={hrefFor('resources', locale, e)} className="font-semibold text-navy hover:text-brand-text">{e.title}</Link>
+        <p className="text-sm text-muted">{[catName, e.file ? `${e.file.mime.split('/').pop()?.toUpperCase()} · ${(e.file.size / 1048576 >= 1 ? (e.file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(e.file.size / 1024)) + ' KB')}` : null].filter(Boolean).join(' · ')}</p>
+      </div>
+      {url && <a href={url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">{d.common.download}</a>}
+    </li>
+  );
+}
+
+export function JobRow({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
+  return (
+    <li>
+      <Link href={hrefFor('jobs', locale, e)} className="flex items-center gap-4 rounded-xl border border-line bg-white p-4 transition hover:border-brand">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky text-brand"><Briefcase className="h-5 w-5" /></span>
+        <div className="min-w-0 flex-1"><h3 className="font-semibold text-navy">{e.title}</h3><p className="text-sm text-muted">{d.careers.posted} {fmtDate(e.publishedAt, locale)}{e.closesAt ? ` · ${d.careers.closes} ${fmtDate(e.closesAt, locale)}` : ''}</p></div>
+      </Link>
+    </li>
+  );
+}
+
+export const Grid = ({ children, cols = 3 }: { children: React.ReactNode; cols?: 2 | 3 | 4 }) => (
+  <div className={cx('grid gap-6 sm:grid-cols-2', cols >= 3 && 'lg:grid-cols-3', cols === 4 && 'xl:grid-cols-4')}>{children}</div>
+);
+export { embedUrl };

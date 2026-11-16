@@ -1,0 +1,25 @@
+{
+ "type": "newsletter",
+ "url": "https://wacren.net/en/newsletter/wacren-to-be-the-nerve-centre-for-cyber-threat-intelligence-for-re-landscape/",
+ "path": "/en/newsletter/wacren-to-be-the-nerve-centre-for-cyber-threat-intelligence-for-re-landscape/",
+ "slug": "wacren-to-be-the-nerve-centre-for-cyber-threat-intelligence-for-re-landscape",
+ "wpId": 5166,
+ "title": "WACREN to be the ‘nerve centre’ for cyber threat intelligence for R&E landscape",
+ "description": "WACREN is set to become the go-to regional hub for cyber threat intelligence in the ECOWAS and Central African Regions, as it has deployed critical infrastructure to support resilience against cyber threats for the research and education landscape. The milestone is emerging from a new project to strengthen the response of the research and education community against cyber threats. ",
+ "ogImage": "https://wacren.net/wp-content/uploads/2025/07/WACREN-to-be-the-‘nerve-centre-for-cyber-threat-intelligence-for-RE-landscape.jpg",
+ "publishedAt": "2025-07-08T11:45:10+00:00",
+ "modifiedAt": "2026-02-09T12:01:20+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "newsletter_issue-2025-q2"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2025/07/WACREN-to-be-the-‘nerve-centre-for-cyber-threat-intelligence-for-RE-landscape.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2025/07/WACREN-to-be-the-‘nerve-centre-for-cyber-threat-intelligence-for-RE-landscape-1024x576.jpg",
+ "html": "\n\n                <p><span style=\"font-weight: 400;\">WACREN is set to become the go-to regional hub for cyber threat intelligence in the ECOWAS and Central African Regions, as it has deployed critical infrastructure to support resilience against cyber threats for the research and education landscape. The milestone is emerging from </span><a href=\"https://wacren.net/en/news/wacren-in-a-new-project-to-strengthen-response-of-research-and-education-community-to-cyber-threats/\"><span style=\"font-weight: 400;\">a new project to strengthen the response of the research and education community against cyber threats</span></a><span style=\"font-weight: 400;\">.&nbsp;</span></p>\n<p><span style=\"font-weight: 400;\">With the successful integration of Shadowserver’s daily threat intelligence feeds into WACREN’s infrastructure via an IntelMQ node, WACREN is now positioned to serve as a reliable backbone for information sharing and security analysis in the region.&nbsp;</span></p>\n<p><span style=\"font-weight: 400;\">This will yield far-reaching benefits to institutions and member RENs connected to WACREN and participating in the </span><a href=\"https://www.trustbroker.africa/\"><span style=\"font-weight: 400;\">TrustBroker Africa</span></a><span style=\"font-weight: 400;\">. R&amp;E institutions will gain timely, actionable insights into cyber threats targeting their networks. This will enable them to detect and respond to, for instance, malware infections, botnet activity, and other vulnerabilities before severe damage occurs.</span></p>\n<p><span style=\"font-weight: 400;\">By automating the flow of threat data, IntelMQ supports faster and more informed incident response, helping IT teams identify compromised systems and take swift corrective action. Over time, institutions can improve their cybersecurity posture by addressing common weaknesses such as exposed services or outdated software.</span></p>\n<p><span style=\"font-weight: 400;\">The platform also provides a practical learning environment, allowing local cybersecurity teams to develop hands-on threat analysis and response skills. As part of WACREN’s regional threat-sharing network, institutions will benefit from shared situational awareness, regional cooperation, and a unified defence against cyberattacks.</span></p>\n<p><span style=\"font-weight: 400;\">The </span><a href=\"https://indico.wacren.net/event/245/\"><b>Regional Cyber Threat Intelligence Workshop</b></a><span style=\"font-weight: 400;\"> will build capacity in using threat intelligence for operational response. Participants will learn how to consume and process threat feeds, implement IntelMQ, and develop response playbooks tailored to their environments.</span></p>\n<p><span style=\"font-weight: 400;\">By combining technology with training and collaboration, WACREN will empower its NRENs and their member institutions to move from reactive to proactive cybersecurity. </span></p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2025/07/WACREN-to-be-the-‘nerve-centre-for-cyber-threat-intelligence-for-RE-landscape.jpg",
+  "https://wacren.net/wp-content/uploads/2025/07/WACREN-to-be-the-‘nerve-centre-for-cyber-threat-intelligence-for-RE-landscape-1024x576.jpg"
+ ],
+ "alternates": []
+}

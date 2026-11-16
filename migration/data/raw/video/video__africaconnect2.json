@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/africaconnect2/",
+ "path": "/en/video/africaconnect2/",
+ "slug": "africaconnect2",
+ "wpId": 986,
+ "title": "AfricaConnect2",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/CRx5EqRRdQo_maxres-1.jpg",
+ "publishedAt": "2021-03-11T05:34:25+00:00",
+ "modifiedAt": "2022-07-06T11:18:37+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/CRx5EqRRdQo_maxres-1.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/CRx5EqRRdQo_maxres-1.jpg",
+ "html": "\n\n                <p>This video shows how research and education networks (RENs) are of immense value to the research and education communities across Africa.</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/CRx5EqRRdQo_maxres-1.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/africaconnect2/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/africaconnect2/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/africaconnect2/"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/wacren-2022-reloaded/",
+ "path": "/en/video/wacren-2022-reloaded/",
+ "slug": "wacren-2022-reloaded",
+ "wpId": 2981,
+ "title": "WACREN 2022 Reloaded",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/07/yE8cDqEZI2Y_maxres-1.jpg",
+ "publishedAt": "2022-07-04T15:48:27+00:00",
+ "modifiedAt": "2022-07-06T10:13:43+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/07/yE8cDqEZI2Y_maxres-1.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2022/07/yE8cDqEZI2Y_maxres-1.jpg",
+ "html": "\n\n                <p>This is video of the rescheduled <strong>Capacity Buildin</strong>g and <strong>Infrastructure</strong> sessions from Day 2 of its&nbsp;<a href=\"https://indico.wacren.net/event/135/\">WACREN 2022 Conference</a>, which took place in Abidjan, Côte d’Ivoire, from April 25 -29, 2022</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/07/yE8cDqEZI2Y_maxres-1.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/wacren-2022-reloaded/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/wacren-2022-rechargee/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/wacren-2022-reloaded/"
+  }
+ ]
+}

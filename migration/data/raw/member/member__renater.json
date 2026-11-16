@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/renater/",
+ "path": "/en/member/renater/",
+ "slug": "renater",
+ "wpId": 872,
+ "title": "RENATER",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/RENATER-logo.jpg",
+ "publishedAt": "2021-03-08T13:33:00+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-members"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/RENATER-logo.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/RENATER-logo.jpg",
+ "html": "\n\n                <p>Sabine Jaume-⁠Rajaonia<br>\nDirectrice de la Stratégie<br>\nStrategy Director<br>\nParc scientifique Agropolis 2 -⁠ Bat 6<br>\n2196 boulevard de la Lironde<br>\n34980 Montferrier sur lez</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/RENATER-logo.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/renater/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/renater/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/renater/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/renater/"
+  }
+ ]
+}

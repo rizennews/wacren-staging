@@ -1,0 +1,29 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/privacy-policy-2/",
+ "path": "/en/privacy-policy-2/",
+ "slug": "privacy-policy-2",
+ "wpId": null,
+ "title": "Privacy Policy",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2023-03-29T11:43:58+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-3295\"> Privacy Policy</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Privacy Policy                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"content--main\">\n        <div class=\"content--main__container content--main__container--overlap\">\n            <div class=\"page-body\">\n                            </div>\n            <div class=\"sidebar\">\n                <div class=\"sidebar__body\">\n                    <nav class=\"nav--subnav\">\n                        <h2> Privacy Policy</h2>\n                                            </nav>\n\n                </div>\n            </div>\n        </div>\n    </div>\n",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/privacy-policy-2/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/privacy-policy-2/"
+  }
+ ]
+}

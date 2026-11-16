@@ -1,0 +1,36 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/eduroam-guidebook-published/",
+ "path": "/en/news/eduroam-guidebook-published/",
+ "slug": "eduroam-guidebook-published",
+ "wpId": 3462,
+ "title": "eduroam Guidebook published",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/08/eduroam.jpg",
+ "publishedAt": "2023-08-09T10:33:41+00:00",
+ "modifiedAt": "2023-08-21T14:39:05+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/08/eduroam.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p>Discover eduroam, the cutting-edge secure roaming access service designed to meet the global demand for fast, secure Internet access. Catering to the international research and education community, eduroam has amassed a staggering 6.4 billion authentications across 106 countries.</p>\n<p>Africa’s National Research and Education Networks (NRENs) are embracing eduroam to extend connectivity beyond campuses, actively narrowing the digital divide. Uganda, South Africa, and Kenya are leading the charge, pioneering off-campus connections at libraries, cafes, hospitals, and even bus stops.</p>\n<p>A Comprehensive guidebook compiled by a team from the AfricaConnect3 project team delves into eduroam’s technology, benefits, and challenges, spotlighting its role in Africa’s digital transformation. Join the call to action and help spread connectivity across the continent, reaching even remote and underserved communities where education thrives.</p>\n<p><a href=\"https://africaconnect3.net/wp-content/uploads/2023/08/ISTAfrica_Paper_ref_006_xplore.pdf\">Read the guidebook</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Feduroam-guidebook-published%2F&amp;t=eduroam%20Guidebook%20published\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Feduroam-guidebook-published%2F&amp;text=eduroam%20Guidebook%20published\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Feduroam-guidebook-published%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=eduroam%20Guidebook%20published https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Feduroam-guidebook-published%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=eduroam%20Guidebook%20published&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Feduroam-guidebook-published%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://africaconnect3.net/wp-content/uploads/2023/08/ISTAfrica_Paper_ref_006_xplore.pdf",
+  "https://wacren.net/wp-content/uploads/2023/08/eduroam.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/eduroam-guidebook-published/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/publication-du-guide-eduroam/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/eduroam-guidebook-published/"
+  }
+ ]
+}

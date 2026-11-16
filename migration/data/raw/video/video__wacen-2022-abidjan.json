@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/wacen-2022-abidjan/",
+ "path": "/en/video/wacen-2022-abidjan/",
+ "slug": "wacen-2022-abidjan",
+ "wpId": 2967,
+ "title": "WACREN 2022 Abidjan",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/07/bsLTAx_7Wx4_maxres-4.jpg",
+ "publishedAt": "2022-07-04T15:35:14+00:00",
+ "modifiedAt": "2022-07-06T10:28:41+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/07/bsLTAx_7Wx4_maxres-4.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2022/07/bsLTAx_7Wx4_maxres-4.jpg",
+ "html": "\n\n                <p>The 7th edition of the WACREN Conference was held at the&nbsp;Université Félix Houphouët-Boigny in Abidjan&nbsp;from 25&nbsp;to 29 April 2022. The event was hosted by the Réseau Ivoirien de Télécommunication pour l’Enseignement et la Recherche (RITER), the National Research and Education Network and the <a href=\"https://www.uvci.edu.ci/\">Virtual University of Côte d’Ivoire (UVCI)</a>, the public institution that fills the gaps in higher education in the country under the auspices of the Ministry of Higher Education and Research.</p>\n<p>The theme of the conference is: “Open Science in Africa – Connecting the Dots”, with the following sub-themes</p>\n<ol>\n<li>Open science strategies – policies, governance and leadership</li>\n<li>Science communication infrastructure – tools, platforms and services.</li>\n<li>Capacity building – training, communication and partnerships.</li>\n</ol>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/07/bsLTAx_7Wx4_maxres-4.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/wacen-2022-abidjan/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/wacren-2022-abidjan/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/wacen-2022-abidjan/"
+  }
+ ]
+}

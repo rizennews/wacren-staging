@@ -1,0 +1,31 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/iot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies/",
+ "path": "/en/event/iot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies/",
+ "slug": "iot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies",
+ "wpId": 3804,
+ "title": "IoT-based sensors for the real-time monitoring of pollution in surface water bodies.",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2024/02/20240408105905-b15f9c23-me.jpg",
+ "publishedAt": "2024-02-19T10:49:55+00:00",
+ "modifiedAt": "2024-05-09T09:24:46+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2024/02/20240408105905-b15f9c23-me.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p>This immersive and transformative workshop stems from the successful collaboration between&nbsp;<a href=\"https://iot-ws.sti.ictp.it/docs/sites/ghana/\">WACREN and ICTP in Ghana</a>. The installation of IoT-based sensors at the Ghana Meteorological Agency (GMet) premises in&nbsp;Accra&nbsp;marked the inception of a regional network. These battery-powered sensors utilise the LoRAWAN protocol to gather crucial weather-related data at the deployment sites. The collected data is seamlessly transmitted in the GMet case to a gateway device situated on a mast tower at the University of Ghana, Legon campus, showcasing the pivotal role of NRENs in scientific data collection, as detailed in our&nbsp;<a href=\"https://zenodo.org/records/8198864\">comprehensive whitepaper.</a></p>\n<p>Building on this success, the strategic partnership with the<i>&nbsp;<strong>Solid waste, Water, and Environmental Chemistry (SwWECh)</strong></i>&nbsp;research group of the Institute of Ecology and Environmental Studies (IEES) at the Obafemi Awolowo University, Ile-Ife, extends the program to Nigeria in advancing scientific knowledge and technological innovation in environmental monitoring and data collection with a focus on the deployment of IoT-based sensors for real-time pollution monitoring in surface water bodies.</p>\n<p>Details of the events are <a href=\"http://indico.wacren.net/event/192/\" target=\"_blank\" rel=\"noopener\">here</a></p>\n<p>View photos <a href=\"https://photos.wacren.net/index.php?/category/97\" target=\"_blank\" rel=\"noopener\">here</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fiot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies%2F&amp;t=IoT-based%20sensors%20for%20the%20real-time%20monitoring%20of%20pollution%20in%20surface%20water%20bodies.\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fiot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies%2F&amp;text=IoT-based%20sensors%20for%20the%20real-time%20monitoring%20of%20pollution%20in%20surface%20water%20bodies.\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fiot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=IoT-based%20sensors%20for%20the%20real-time%20monitoring%20of%20pollution%20in%20surface%20water%20bodies. https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fiot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=IoT-based%20sensors%20for%20the%20real-time%20monitoring%20of%20pollution%20in%20surface%20water%20bodies.&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fiot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2024/02/20240408105905-b15f9c23-me.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/iot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/iot-based-sensors-for-the-real-time-monitoring-of-pollution-in-surface-water-bodies/"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "type": "newsletter",
+ "url": "https://wacren.net/en/newsletter/wacren-climate-programme-catalysing-climate-solutions/",
+ "path": "/en/newsletter/wacren-climate-programme-catalysing-climate-solutions/",
+ "slug": "wacren-climate-programme-catalysing-climate-solutions",
+ "wpId": 3357,
+ "title": "WACREN Climate Programme: Catalysing Climate Solutions",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/05/eNGAGE-VII-01-1.jpg",
+ "publishedAt": "2023-05-22T16:02:32+00:00",
+ "modifiedAt": "2026-02-06T22:22:51+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "newsletter_issue-2023-q2"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/05/eNGAGE-VII-01-1.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2023/05/eNGAGE-VII-01-1-1024x576.jpg",
+ "html": "\n\n                <p>The world has been battling with the negative impacts of climate change and extreme weather, including droughts, floods, and rising sea levels. As a result, global and regional bodies in charge of meteorology, weather, and climate matters have been studying the weather patterns and the impacts of climate change on the continent and developing strategies to mitigate its effects.</p>\n<p>Admittedly, in Africa, advances have been made in this regard, but the challenges that confront the stakeholders of the weather and meteorological ecosystem in Africa are quite gargantuan – poor broadband connection, lack of computing resources, and lack of capacity are just a few of the banes.</p>\n<p>WACREN is taking steps to roll out a multifaceted climate and weather programme aimed at supporting African organisations and researchers to enhance their global contribution to meteorological and climate research and collaboration for global knowledge and local action. In a panel session , various stakeholders within the climate ecosystem had an insightful conversation on the need for a collaborative effort between RENs and the native climate and meteorological organisations and researchers to chart the way forward to contribute to tackling climate and climate-related issues in the region.</p>\n<p>The Programme is hinged on strategic collaborations with global, continental, regional and national bodies.</p>\n<p>WACREN, through NRENs, is looking into extending connectivity to some local governmental and regional meteorological organisations and researchers to facilitate the access and sharing of large volumes of data and insights from climate and weather sensors, high-resolution satellite images and other sources across borders. This is critical for conducting complex analyses and simulations that require significant computational resources. Also, this will lead to more accurate and comprehensive climate models and weather predictions. Recently, <a href=\"https://wacren.net/en/news/wascal-joins-wacren-as-the-third-premium-associate-member/\">WASCAL became a member of WACREN</a>, meaning it can now access the various services and tools availed by the latter for all its members.</p>\n<p>WACREN is collaborating with <a href=\"https://acmad.org/\">ACMAD</a> for the latter to access high-speed internet to support coordination, harmonization and cooperation for optimal use of available data and high-performance processing centres across Africa.</p>\n<p>WACREN has advanced in collaboration with the Abdus Salam International Centre for Theoretical Physics (ICTP) to build the capacity needed for the development, monitoring, and usage of LoRaWAN-based IoT weather stations across the WACREN region and beyond. <a href=\"http://iot-ws.sti.ictp.it/docs/sites/ghana/\">A prototype weather station was installed and used to obtain weather data for the monitoring of weather patterns within a four-kilometre radius in Accra</a>. The Ghanaian Academic and Research Network (GARNET) hosts the LoRaWAN gateways that provide connectivity for the weather stations in Ghana. WACREN is hopeful to invest more focus in the production of these low-power, long-range, and low-cost weather stations in NREN-connected climate research institutions across the region.</p>\n<p>WACREN is also working with NRENs to provide data storage and management services that allow researchers to store and share large datasets securely. This is important for ensuring the integrity and availability of data used by the meteorological organisations and researchers across the African region.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/05/eNGAGE-VII-01-1.jpg",
+  "https://wacren.net/wp-content/uploads/2023/05/eNGAGE-VII-01-1-1024x576.jpg"
+ ],
+ "alternates": []
+}

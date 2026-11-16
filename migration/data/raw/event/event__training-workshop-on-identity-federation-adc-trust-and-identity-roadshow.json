@@ -1,0 +1,29 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/training-workshop-on-identity-federation-adc-trust-and-identity-roadshow/",
+ "path": "/en/event/training-workshop-on-identity-federation-adc-trust-and-identity-roadshow/",
+ "slug": "training-workshop-on-identity-federation-adc-trust-and-identity-roadshow",
+ "wpId": 3862,
+ "title": "Training workshop on identity federation (ADC Trust and Identity Roadshow)",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2023-06-12T11:56:48+00:00",
+ "modifiedAt": "2024-05-15T12:03:21+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>NREN stakeholders will meet mid-week for a community day to discuss next steps for NREN and a trust and identity framework for Togolese research and education.</p>\n<p>TogoRER and WACREN will spend the first few days of the hands-on workshop welcoming campus administrators to the Identity Provider (IdP) platform hosted by TogoRER. Administrators will spend the rest of the week using the IdPs they have created to start eduroam deployments on their respective campus networks.</p>\n<p class=\"aos-init aos-animate\" data-aos=\"fade-up\">Details of the events are&nbsp;<a class=\"aos-init aos-animate\" href=\"https://indico.wacren.net/event/171/\" target=\"_blank\" rel=\"noopener\" data-aos=\"fade-up\">here</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Ftraining-workshop-on-identity-federation-adc-trust-and-identity-roadshow%2F&amp;t=Training%20workshop%20on%20identity%20federation%20%28ADC%20Trust%20and%20Identity%20Roadshow%29\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Ftraining-workshop-on-identity-federation-adc-trust-and-identity-roadshow%2F&amp;text=Training%20workshop%20on%20identity%20federation%20%28ADC%20Trust%20and%20Identity%20Roadshow%29\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Ftraining-workshop-on-identity-federation-adc-trust-and-identity-roadshow%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Training%20workshop%20on%20identity%20federation%20%28ADC%20Trust%20and%20Identity%20Roadshow%29 https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Ftraining-workshop-on-identity-federation-adc-trust-and-identity-roadshow%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Training%20workshop%20on%20identity%20federation%20%28ADC%20Trust%20and%20Identity%20Roadshow%29&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Ftraining-workshop-on-identity-federation-adc-trust-and-identity-roadshow%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/training-workshop-on-identity-federation-adc-trust-and-identity-roadshow/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/training-workshop-on-identity-federation-adc-trust-and-identity-roadshow/"
+  }
+ ]
+}

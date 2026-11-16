@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-membership-application-form/",
+ "path": "/en/resource/wacren-membership-application-form/",
+ "slug": "wacren-membership-application-form",
+ "wpId": 1030,
+ "title": "WACREN Membership Application Form",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-11T17:50:45+00:00",
+ "modifiedAt": "2026-02-24T10:32:24+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-community-documents"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>Potential members can complete the Membership Application Form as part of the initial process to be a member of WACREN</p>\n            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-membership-application-form/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/formulaire-de-demande-dadhesion-a-wacren/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-membership-application-form/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-membership-application-form/"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/reseau-interuniversitaire-du-cameroun-ric/",
+ "path": "/en/member/reseau-interuniversitaire-du-cameroun-ric/",
+ "slug": "reseau-interuniversitaire-du-cameroun-ric",
+ "wpId": 882,
+ "title": "Réseau Interuniversitaire du Cameroun (RIC)",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/RIC.gif",
+ "publishedAt": "2021-03-08T18:33:37+00:00",
+ "modifiedAt": "2021-03-17T05:36:19+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-members"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/RIC.gif",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/RIC.gif",
+ "html": "\n\n                <p>Mr. Hans Gwet</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/RIC.gif"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/reseau-interuniversitaire-du-cameroun-ric/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/reseau-interuniversitaire-du-cameroun-ric/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/reseau-interuniversitaire-du-cameroun-ric/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/reseau-interuniversitaire-du-cameroun-ric/"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-annual-report-2020/",
+ "path": "/en/resource/wacren-annual-report-2020/",
+ "slug": "wacren-annual-report-2020",
+ "wpId": 5593,
+ "title": "WACREN Annual Report 2020",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2026-02-11T21:14:36+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-annual-reports"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-annual-report-2020/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/wacren-annual-report-2020/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-annual-report-2020/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-annual-report-2020/"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/media-centre/",
+ "path": "/en/media-centre/",
+ "slug": "media-centre",
+ "wpId": null,
+ "title": "Media Centre",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/06/engage-newsletter-min.jpg",
+ "publishedAt": "2021-03-03T17:29:46+00:00",
+ "modifiedAt": "2024-07-10T11:51:21+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/06/engage-newsletter-min.jpg",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/06/engage-newsletter-min.jpg);\">\n            </div>\n                        <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-626\"> Media Centre</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Media Centre                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"kavabase-wrapper section\">\n        <div class=\"grid-container wide overvap-subgrid\">\n            <ul id=\"menu-primary-menu-2\" class=\"sub-menu-grid\"><li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/media-centre/news/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/07/news-menu-pic-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>News</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/newsletters/\"><div class=\"sub-menu-content\"><h2>eNGAGE Newsletter</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/media-centre/events/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/07/events-menu-pic-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Events</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/media-centre/resources/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/07/resources-menu-pic-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Resources</h2></div></a></li>\n<li class=\"sub-menu-item\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.flickr.com/photos/wacren/albums\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/07/photos-menu-pic-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Photos</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/media-centre/videos/\"><div class=\"sub-menu-content\"><h2>VIDEOS</h2></div></a></li>\n</ul>        </div>\n    </div>\n ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/06/engage-newsletter-min.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/media-centre/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/centre-des-medias/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/media-centre/"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/orcid-waca/resources/",
+ "path": "/en/orcid-waca/resources/",
+ "slug": "resources",
+ "wpId": null,
+ "title": "Resources",
+ "description": "All relevant information and resources you need to have about the ORCID-WACA project are here.",
+ "ogImage": null,
+ "publishedAt": null,
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": null,
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://orcid.wacren.net/en/resources"
+  },
+  {
+   "lang": "fr",
+   "url": "https://orcid.wacren.net/fr/resources"
+  },
+  {
+   "lang": "pt",
+   "url": "https://orcid.wacren.net/pt/resources"
+  }
+ ]
+}

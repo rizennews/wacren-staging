@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/the-constitution/",
+ "path": "/en/resource/the-constitution/",
+ "slug": "the-constitution",
+ "wpId": 5768,
+ "title": "The WACREN Constitution",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2026-02-24T10:26:11+00:00",
+ "modifiedAt": "2026-02-27T11:32:24+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-community-documents"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/the-constitution/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/the-constitution/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/the-constitution/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/the-constitution/"
+  }
+ ]
+}

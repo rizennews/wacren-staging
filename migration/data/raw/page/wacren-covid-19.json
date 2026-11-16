@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/wacren-covid-19/",
+ "path": "/en/wacren-covid-19/",
+ "slug": "wacren-covid-19",
+ "wpId": null,
+ "title": "COVID-19",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/covid19-banner.jpg",
+ "publishedAt": "2021-03-03T17:29:46+00:00",
+ "modifiedAt": "2021-08-23T15:46:51+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/covid19-banner.jpg",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na\">\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-3\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/03/covid19-banner.jpg);\">\n            </div>\n            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-633\"> COVID-19</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            COVID-19                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n<div class=\"content--main\">\n\t<div class=\"content--main__container content--main__container--overlap\">\n\t\t<div class=\"page-body\">\n            <section id=\"about-firm\" class=\"intro-section section--top\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-rich-text fl-node-60499e792e6b0 w300 title-36 primary-col m-b-40\" data-node=\"60499e792e6b0\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-60499e792e6b0 w300 title-36 primary-col m-b-40\" data-node=\"60499e792e6b0\">\n\t<blockquote><p>So far, in this COVID-19 pandemic period, WACREN has been able to maintain connectivity, largely, and will continue to do so. We have ensured the operation of the CENIC Network Operations Centre and continue to serve our members and their communities. </p></blockquote>\n</div>\n</div>\n<div class=\"fl-module fl-module-headings-titles fl-node-60499e792e6b7\" data-node=\"60499e792e6b7\">\n\t\t<h3 class=\"blog-title w700 title-28 m-b-30\">\n    <span class=\"km-heading-text\">Staff safety and work</span>\n\t</h3></div>\n<div class=\"fl-module fl-module-rich-text fl-node-60499e792e6b9 m-b-60\" data-node=\"60499e792e6b9\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-60499e792e6b9 m-b-60\" data-node=\"60499e792e6b9\">\n\t<p>After assessing the situation of the pandemic in Ghana where our Secretariat is located, WACREN has asked staff members to resume working from the office partially; they work a few days at the office and other days from home. We have built a business continuity plan which accommodates eventuality like this pandemic, therefore work is ongoing smoothly and where there is an unforeseen circumstance, our staff move in swiftly to rectify the situation. We will continue to maintain our network infrastructure and services to the best of ability and capacity.</p>\n</div>\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section><section class=\"section--extended section--extended-background\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell large-4\">\n\t<div class=\"fl-module fl-module-photo fl-node-6049a8daa0424 m-r-20 m-b-30\" data-node=\"6049a8daa0424\">\n\t\t</div></div></div></div></div></div></section></div></div></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/covid19-banner.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/wacren-covid-19/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/wacren-covid-19/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/wacren-covid-19/"
+  }
+ ]
+}

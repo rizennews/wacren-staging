@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/sample-annual-reports-2019/",
+ "path": "/en/resource/sample-annual-reports-2019/",
+ "slug": "sample-annual-reports-2019",
+ "wpId": 1012,
+ "title": "WACREN Annual Report - 2019",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-11T13:01:46+00:00",
+ "modifiedAt": "2022-07-04T14:48:48+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-annual-reports"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>This is the report on activities conducted by WACREN within the secretariat, the community and beyond</p>\n            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/sample-annual-reports-2019/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/rapport-annuel-de-wacren-2019/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/sample-annual-reports-2019/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/sample-annual-reports-2019/"
+  }
+ ]
+}

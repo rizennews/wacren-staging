@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/uvci/",
+ "path": "/en/member/uvci/",
+ "slug": "uvci",
+ "wpId": 2985,
+ "title": "UVCI",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/07/Logo-UVCI.jpg",
+ "publishedAt": "2022-07-05T16:30:38+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-members"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/07/Logo-UVCI.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2022/07/Logo-UVCI.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/07/Logo-UVCI.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/uvci/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/uvci/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/uvci/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/uvci/"
+  }
+ ]
+}

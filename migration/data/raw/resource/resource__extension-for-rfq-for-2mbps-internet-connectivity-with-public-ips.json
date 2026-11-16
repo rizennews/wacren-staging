@@ -1,0 +1,41 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/",
+ "path": "/en/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/",
+ "slug": "extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips",
+ "wpId": 5060,
+ "title": "Extension for RFQ for 2Mbps Internet Connectivity with Public IPs",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2025/03/R-F-Q.jpg",
+ "publishedAt": "2025-03-04T11:54:47+00:00",
+ "modifiedAt": "2025-03-04T11:55:11+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-procurement"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2025/03/R-F-Q.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2025/03/R-F-Q.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2025/03/R-F-Q.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  }
+ ]
+}

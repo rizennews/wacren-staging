@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/orcid-waca/ambassadors/",
+ "path": "/en/orcid-waca/ambassadors/",
+ "slug": "ambassadors",
+ "wpId": null,
+ "title": "Ambassador Programme",
+ "description": "Learn more about the Ambassadors Programme – the special purpose vehicle to enhance the visibility, awareness and adoption of ORCID in-country.",
+ "ogImage": null,
+ "publishedAt": null,
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": null,
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://orcid.wacren.net/en/ambassadors"
+  },
+  {
+   "lang": "fr",
+   "url": "https://orcid.wacren.net/fr/ambassadors"
+  },
+  {
+   "lang": "pt",
+   "url": "https://orcid.wacren.net/pt/ambassadors"
+  }
+ ]
+}

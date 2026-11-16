@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-member-support-portfolio/",
+ "path": "/en/resource/wacren-member-support-portfolio/",
+ "slug": "wacren-member-support-portfolio",
+ "wpId": 5409,
+ "title": "WACREN Member Support Portfolio",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2026-01-14T11:22:50+00:00",
+ "modifiedAt": "2026-02-24T10:39:47+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-community-documents"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-member-support-portfolio/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/wacren-member-support-portfolio/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-member-support-portfolio/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-member-support-portfolio/"
+  }
+ ]
+}

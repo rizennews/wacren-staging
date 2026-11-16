@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/asren/",
+ "path": "/en/member/asren/",
+ "slug": "asren",
+ "wpId": 871,
+ "title": "ASREN",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/logo_0.png",
+ "publishedAt": "2021-03-08T12:45:08+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/logo_0.png",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/logo_0.png",
+ "html": "\n\n                <p>ASREN (Arab States Research and Education Network) is the Regional Research and Education Network for North Africa, the Eastern Mediterranean and the Middle East. For more information about ASREN, visit their website.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/logo_0.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/asren/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/asren/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/asren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/asren/"
+  }
+ ]
+}

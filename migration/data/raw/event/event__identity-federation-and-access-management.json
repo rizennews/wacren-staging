@@ -1,0 +1,31 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/identity-federation-and-access-management/",
+ "path": "/en/event/identity-federation-and-access-management/",
+ "slug": "identity-federation-and-access-management",
+ "wpId": 8701,
+ "title": "Identity Federation and Access Management",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2026/10/Niger-workshop.jpg",
+ "publishedAt": "2026-10-01T09:54:54+00:00",
+ "modifiedAt": "2026-10-01T10:05:26+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2026/10/Niger-workshop.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p><span dir=\"auto\">This online workshop aims to equip participants with fundamental knowledge of identity management in a federated environment. It will present the key concepts and requirements necessary to help institutions implement identity management and its integration within a federation. The in-person, hands-on workshops will develop practical skills in implementing and managing federated identity solutions.</span></p>\n<p><strong><span dir=\"auto\">Target audience</span></strong></p>\n<ul>\n<li><span dir=\"auto\">DevOps engineers and application developers from NREN&nbsp;</span></li>\n<li><span dir=\"auto\">Systems engineers and network administrators of the National Research and Education Networks (NREN)&nbsp;</span></li>\n</ul>\n<p><span dir=\"auto\">Key expected results</span></p>\n<ul>\n<li><span dir=\"auto\">Better understanding of the concepts and requirements related to federated identity management.&nbsp;</span></li>\n<li><span dir=\"auto\">Institutions prepared for the next steps towards the establishment of a federation and the implementation of eduID/eduroam.&nbsp;</span></li>\n</ul>\n<p>&nbsp;</p>\n<p><img fetchpriority=\"high\" decoding=\"async\" class=\"alignnone wp-image-8702 size-full\" src=\"https://wacren.net/wp-content/uploads/2026/10/Niger-workshop.jpg\" alt=\"\" width=\"1920\" height=\"1080\" srcset=\"https://wacren.net/wp-content/uploads/2026/10/Niger-workshop.jpg 1920w, https://wacren.net/wp-content/uploads/2026/10/Niger-workshop-300x169.jpg 300w, https://wacren.net/wp-content/uploads/2026/10/Niger-workshop-1024x576.jpg 1024w, https://wacren.net/wp-content/uploads/2026/10/Niger-workshop-768x432.jpg 768w, https://wacren.net/wp-content/uploads/2026/10/Niger-workshop-1536x864.jpg 1536w, https://wacren.net/wp-content/uploads/2026/10/Niger-workshop-124x70.jpg 124w\" sizes=\"(max-width: 639px) 98vw, (max-width: 1199px) 64vw, 770px\"></p>\n<p>&nbsp;</p>\n<p><strong><span dir=\"auto\">Prerequisites for participants</span></strong></p>\n<p><span dir=\"auto\">Participants must possess the following basic knowledge and resources:</span></p>\n<ul>\n<li><span dir=\"auto\">General knowledge in systems and network administration.</span></li>\n<li><span dir=\"auto\">Basic experience in user management, authentication services and access controls.</span></li>\n<li><span dir=\"auto\">Familiarity with Linux/server environments and concepts related to web services.</span></li>\n<li><span dir=\"auto\">A laptop and a stable internet connection are required to actively participate in online sessions and practical demonstrations.</span></li>\n</ul>\n<p><strong><span dir=\"auto\">Registration deadline: October 16, 2026</span></strong></p>\n<p><a href=\"https://indico.wacren.net/event/281/registrations/200/\">https://indico.wacren.net/event/281/registrations/200/</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fidentity-federation-and-access-management%2F&amp;t=Identity%20Federation%20and%20Access%20Management\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fidentity-federation-and-access-management%2F&amp;text=Identity%20Federation%20and%20Access%20Management\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fidentity-federation-and-access-management%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Identity%20Federation%20and%20Access%20Management https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fidentity-federation-and-access-management%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Identity%20Federation%20and%20Access%20Management&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fidentity-federation-and-access-management%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2026/10/Niger-workshop.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/identity-federation-and-access-management/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/identity-federation-and-access-management/"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+[
+ {
+  "locale": "en",
+  "slug": "agence-pour-le-developpement-du-numerique",
+  "name": "Agence pour le Développement du Numérique",
+  "kind": "MEMBER",
+  "country": null,
+  "logoId": "dry:2021/03/ADN_RBER.png",
+  "body": "<p>Marc-André LOKO<br>\nmaloko@presidence.bj<br>\nhttps://twitter.com/adnbenin</p>",
+  "status": "PUBLISHED",
+  "legacyId": 878
+ },
+ {
+  "locale": "en",
+  "slug": "asren",
+  "name": "ASREN",
+  "kind": "PARTNER",
+  "country": null,
+  "logoId": "dry:2021/03/logo_0.png",
+  "body": "<p>ASREN (Arab States Research and Education Network) is the Regional Research and Education Network for North Africa, the Eastern Mediterranean and the Middle East. For more information about ASREN, visit their website.</p>",
+  "status": "PUBLISHED",
+  "legacyId": 871
+ },
+ {
+  "locale": "en",
+  "slug": "association-of-african-universities-aau",
+  "name": "Association of African Universities (AAU)",
+  "kind": "PARTNER",
+  "country": null,
+  "logoId": "dry:2021/04/aaulogo.jpg",
+  "body": "<p>AAU is the umbrella body for all higher education institutions across Africa. AAU members, collectively, help to shape policy for higher education, science, and innovation. AAU help to promote best practices in undergraduate and graduate education and also enhance the contributions of research universities to society.</p>",
+  "status": "PUBLISHED",
+  "legacyId": 1202
+ },
+ {
+  "locale": "en",
+  "slug": "burkina-faso-research-and-education-network-fasoren",
+  "name": "Burkina Faso Research and Education Network (FasoREN)",
+  "kind": "MEMBER",
+  "country": "Burkina Faso",
+  "logoId": "dry:2021/03/Logo-FasoREN.png",
+  "body": "<p>Dr. Telesphore Tiendrebeogo<br>\ntetiendreb@gmail.com<br>\n22670261849</p>",
+  "status": "PUBLISHED",
+  "legacyId": 879
+ },
+ {
+  "locale": "en",
+  "slug": "chad-research-and-education-network",
+  "name": "Tchad Research and Education Network (TchadREN)",
+  "kind": "MEMBER",
+  "country": "Tchad",
+  "logoId": null,
+  "body": null,
+  "status": "PUBLISHED",
+  "legacyId": 2214
+ }
+]

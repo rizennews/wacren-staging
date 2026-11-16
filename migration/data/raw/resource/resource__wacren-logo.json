@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-logo/",
+ "path": "/en/resource/wacren-logo/",
+ "slug": "wacren-logo",
+ "wpId": 1051,
+ "title": "WACREN Logo",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-13T05:19:24+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-brand-guide"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-logo/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/wacren-logo/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-logo/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-logo/"
+  }
+ ]
+}

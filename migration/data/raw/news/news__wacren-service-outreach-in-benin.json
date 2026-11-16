@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/wacren-service-outreach-in-benin/",
+ "path": "/en/news/wacren-service-outreach-in-benin/",
+ "slug": "wacren-service-outreach-in-benin",
+ "wpId": 2441,
+ "title": "WACREN Service Outreach in Bénin",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/09/WACREN-Service-Outreach-2021-01.png",
+ "publishedAt": "2021-09-30T15:32:32+00:00",
+ "modifiedAt": "2021-09-30T15:33:40+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/09/WACREN-Service-Outreach-2021-01.png",
+ "featuredImage": null,
+ "html": "\n\n                <p>This is a 5-day member service outreach for RBER, service workshop and deployathon for the Benin community on current best practices for peering with the RBER and WACREN networks.</p>\n<p>The first two(2) days will involve site visits and engaging RBER on current and future plans for their networks including discussions on advanced services available from WACREN such as network management, trust and identity, security, real-time communications and open science cloud) in order to provide demand-driven support for uptake and local deployment.</p>\n<p>The remaining three(3) days will be focused on network training and deployment support in line with RBER’s current technical issues and network plans.</p>\n<p>Participants will learn about WACREN routing policy, network practices, and services for better interconnection and collaboration in building the regional REN.</p>\n<p>Participants will also learn how to address network issues peculiar to their network and how to best connect to the RBER and ultimately to WACREN.</p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-service-outreach-in-benin%2F&amp;t=WACREN%20Service%20Outreach%20in%20B%C3%A9nin\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-service-outreach-in-benin%2F&amp;text=WACREN%20Service%20Outreach%20in%20B%C3%A9nin\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-service-outreach-in-benin%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=WACREN%20Service%20Outreach%20in%20B%C3%A9nin https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-service-outreach-in-benin%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=WACREN%20Service%20Outreach%20in%20B%C3%A9nin&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-service-outreach-in-benin%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/09/WACREN-Service-Outreach-2021-01.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/wacren-service-outreach-in-benin/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/service-de-proximite-de-wacren-au-benin/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/wacren-service-outreach-in-benin/"
+  }
+ ]
+}

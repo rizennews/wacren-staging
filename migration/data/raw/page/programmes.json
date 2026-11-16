@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/programmes/",
+ "path": "/en/programmes/",
+ "slug": "programmes",
+ "wpId": null,
+ "title": "Programmes - WACREN",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-03T17:29:46+00:00",
+ "modifiedAt": "2024-10-04T08:22:03+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/programmes/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/programmes/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/programmes/"
+  }
+ ]
+}

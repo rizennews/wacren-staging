@@ -1,0 +1,41 @@
+{
+ "type": "team_member",
+ "url": "https://wacren.net/en/team_member/alain-aina/",
+ "path": "/en/team_member/alain-aina/",
+ "slug": "alain-aina",
+ "wpId": 714,
+ "title": "Edward Banjo",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/banjo.jpg",
+ "publishedAt": "2021-03-04T17:04:55+00:00",
+ "modifiedAt": "2026-07-06T16:01:22+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "team_member_category-secretariat"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/banjo.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/banjo.jpg",
+ "html": "\n\n                <p>Edward leads the networking and infrastructure domain of WACREN’s operations. Having worked in the telecommunication industry for over 15 years, he has invaluable experience and rare acumen in handling networking and infrastructure.</p>\n<p>He kicked off his career at Viaoni Group as a line support engineer, and in the course of his career gleaned exposure and global best practices from leading OEMs and technologies.</p>\n<p>He understands that innovation never happens in a vacuum, this makes him value, build and sustain valuable teams and assets. Collaboration and diversity of perspective fuels his work. His avid ability to re-imagine things and the world around him gets the best of him.</p>\n<p>He holds a Bachelor of Engineering Degree in Communication and Electronic Engineering from the Manchester Metropolitan University, UK.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/banjo.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/team_member/alain-aina/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/team_member/alain-aina/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/team_member/alain-aina/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/team_member/alain-aina/"
+  }
+ ]
+}

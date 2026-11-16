@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/engage-vi-published/",
+ "path": "/en/news/engage-vi-published/",
+ "slug": "engage-vi-published",
+ "wpId": 3114,
+ "title": "eNGAGE VI published",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/09/eNGAGE-IV-poster-01.png",
+ "publishedAt": "2022-09-09T14:44:36+00:00",
+ "modifiedAt": "2022-09-09T18:42:20+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/09/eNGAGE-IV-poster-01.png",
+ "featuredImage": null,
+ "html": "\n\n                <p>The September edition of eNGAGE [quarterly newsletter] has been published.</p>\n<p>This last publication for the year features news from the AfricaConnect3 and Africa Digital Campus projects as well as from our NRENs and larger community.</p>\n<p>Read <a href=\"https://wacren.net/en/media-centre/engage-newsletter/\">English here</a></p>\n<p>Read <a href=\"https://wacren.net/fr/centre-des-medias/engage-newsletter/\">French here</a></p>\n<p>Enjoy reading. Please send your feedback to <a href=\"mailto:engage@wacren.net\">engage@wacren.net</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fengage-vi-published%2F&amp;t=eNGAGE%20VI%20published\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fengage-vi-published%2F&amp;text=eNGAGE%20VI%20published\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fengage-vi-published%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=eNGAGE%20VI%20published https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fengage-vi-published%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=eNGAGE%20VI%20published&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fengage-vi-published%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/09/eNGAGE-IV-poster-01.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/engage-vi-published/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/engage-vi-publie/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/engage-vi-published/"
+  }
+ ]
+}

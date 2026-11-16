@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-annual-report-2022/",
+ "path": "/en/resource/wacren-annual-report-2022/",
+ "slug": "wacren-annual-report-2022",
+ "wpId": 5595,
+ "title": "WACREN Annual Report 2022",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2026-02-11T21:16:29+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-annual-reports"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-annual-report-2022/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/wacren-annual-report-2022/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-annual-report-2022/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-annual-report-2022/"
+  }
+ ]
+}

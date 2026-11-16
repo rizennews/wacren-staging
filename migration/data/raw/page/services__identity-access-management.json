@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/services/identity-access-management/",
+ "path": "/en/services/identity-access-management/",
+ "slug": "identity-access-management",
+ "wpId": null,
+ "title": "Identity & Access Management",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/access-banner-min.jpg",
+ "publishedAt": "2021-03-03T15:35:24+00:00",
+ "modifiedAt": "2021-06-10T19:36:22+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/access-banner-min.jpg",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na\">\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-services\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/03/access-banner-min.jpg);\">\n            </div>\n            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-parent item-parent-15\"><a class=\"bread-parent bread-parent-15\" href=\"https://wacren.net/en/services/\" title=\"Services\">Services</a></li><li class=\"current item-604\">Identity &amp; Access Management</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-no-border\">\n                        <h1 class=\"w600 page-header\">\n                            Identity &amp; Access Management                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle reading-mode left\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"content--main\">\n        <div class=\"content--main__container content--main__container--overlap\">\n            <div class=\"page-body\">\n                <section id=\"about-firm\" class=\"intro-section section--top\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-rich-text fl-node-60447bbc23487 w300 title-36 primary-col m-b-40\" data-node=\"60447bbc23487\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-60447bbc23487 w300 title-36 primary-col m-b-40\" data-node=\"60447bbc23487\">\n\t<blockquote><p>WACREN allows NRENs to provide secure access for their communities across network boundaries in the region and globally by delivering interoperable services that verify user identity and grants access to resources which they are authorised to use. </p></blockquote>\n</div>\n</div>\n<div class=\"fl-module fl-module-rich-text fl-node-60449e5c5401f m-b-60\" data-node=\"60449e5c5401f\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-60449e5c5401f m-b-60\" data-node=\"60449e5c5401f\">\n\t<p>These trusted access management environments provide connectivity and content access, whether at home or abroad by using the log-in credentials of the users home institution.</p>\n</div>\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section><section class=\"section--extended section--extended-background grid-align-middle\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\" grid-x\">\n\t\t\t<div class=\"xmedium-shrink cell large-4\">\n\t<div class=\"fl-module fl-module-photo fl-node-60449e1e0e267 m-r-20 m-b-30\" data-node=\"60449e1e0e267\">\n\t\t</div></div></div></div></div></div></section></div></div></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/access-banner-min.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/services/identity-access-management/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/services/gestion-de-lacces/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/services/identity-access-management/"
+  }
+ ]
+}

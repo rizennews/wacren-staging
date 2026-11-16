@@ -1,0 +1,17 @@
+{
+  "name": "wacren-migration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "media": "node media.mjs",
+    "listings": "node listings.mjs",
+    "resources": "node resources.mjs",
+    "import:dry": "node import.mjs --dry-run",
+    "import": "node import.mjs",
+    "seed:hero": "node seed-hero.mjs"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0"
+  }
+}

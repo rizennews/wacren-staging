@@ -1,0 +1,39 @@
+{
+ "type": "project",
+ "url": "https://wacren.net/en/projects/adc/",
+ "path": "/en/projects/adc/",
+ "slug": "adc",
+ "wpId": null,
+ "title": "Africa Digital Campus",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/03/ADC-banner-for-website-01-1.png",
+ "publishedAt": "2022-03-23T16:30:00+00:00",
+ "modifiedAt": "2022-09-02T16:08:35+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/03/ADC-banner-for-website-01-1.png",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2022/03/ADC-banner-for-website-01-1.png);\">\n            </div>\n                        <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-cat item-parent- item-cat-\"><a class=\"bread-cat bread-cat- bread-cat-\" href=\"https://wacren.net/en/?p=77\" title=\"\"></a></li><li class=\"item-current item-2634\"><strong class=\"bread-current bread-2634\" title=\"Africa Digital Campus\">Africa Digital Campus</strong></li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Africa Digital Campus                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n<div class=\"kavabase-wrapper\">\n        <section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell auto\">\n\t<div class=\"fl-module fl-module-photo fl-node-623a332873a9a\" data-node=\"623a332873a9a\">\n\t\t</div></div></div></div></section></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/03/ADC-banner-for-website-01-1.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/projects/adc/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/projects/africa-digital-campus/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/projects/adc/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/projects/adc/"
+  }
+ ]
+}

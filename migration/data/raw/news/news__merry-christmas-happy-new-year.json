@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/merry-christmas-happy-new-year/",
+ "path": "/en/news/merry-christmas-happy-new-year/",
+ "slug": "merry-christmas-happy-new-year",
+ "wpId": 2026,
+ "title": "MERRY CHRISTMAS & A HAPPY NEW YEAR",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2020/12/Merry-Christmas-A-Happy-New-Year.jpg",
+ "publishedAt": "2020-12-22T16:11:37+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2020/12/Merry-Christmas-A-Happy-New-Year.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p><img decoding=\"async\" alt=\"\" src=\"/sites/default/files/Merry%20Christmas%20%26%20A%20Happy%20New%20Year%21.jpg\" style=\"width: 700px; height: 366px;\"></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fmerry-christmas-happy-new-year%2F&amp;t=MERRY%20CHRISTMAS%20%26%20A%20HAPPY%20NEW%20YEAR\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fmerry-christmas-happy-new-year%2F&amp;text=MERRY%20CHRISTMAS%20%26%20A%20HAPPY%20NEW%20YEAR\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fmerry-christmas-happy-new-year%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=MERRY%20CHRISTMAS%20%26%20A%20HAPPY%20NEW%20YEAR https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fmerry-christmas-happy-new-year%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=MERRY%20CHRISTMAS%20%26%20A%20HAPPY%20NEW%20YEAR&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fmerry-christmas-happy-new-year%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2020/12/Merry-Christmas-A-Happy-New-Year.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/merry-christmas-happy-new-year/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/joyeux-noel-une-bonne-annee/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/merry-christmas-happy-new-year/"
+  }
+ ]
+}

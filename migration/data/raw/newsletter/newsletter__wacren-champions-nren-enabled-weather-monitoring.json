@@ -1,0 +1,25 @@
+{
+ "type": "newsletter",
+ "url": "https://wacren.net/en/newsletter/wacren-champions-nren-enabled-weather-monitoring/",
+ "path": "/en/newsletter/wacren-champions-nren-enabled-weather-monitoring/",
+ "slug": "wacren-champions-nren-enabled-weather-monitoring",
+ "wpId": 3510,
+ "title": "WACREN champions NREN-enabled weather monitoring",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/08/noaa-WHLI73X8tE0-unsplash-scaled.jpg",
+ "publishedAt": "2023-08-23T14:33:45+00:00",
+ "modifiedAt": "2026-02-07T00:54:50+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "newsletter_issue-2023-q3"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/08/noaa-WHLI73X8tE0-unsplash-scaled.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2023/08/noaa-WHLI73X8tE0-unsplash-1024x666.jpg",
+ "html": "\n\n                <p>In Africa, where accurate weather data can make a critical difference in managing risks associated with extreme weather events, it is time to use alternative but appropriate means to afford accurate weather data. In this regard, the WACREN is taking significant strides to enhance weather monitoring through innovative strategies based on the Internet of Things (IoT) technology.</p>\n<p>Using low-cost weather stations based on IoT offers a practical solution to the limited weather data access in many African regions. These stations provide affordable access to accurate weather data and enable proactive measures against extreme weather events like droughts and floods. In response to the continent’s vulnerability to such events, WACREN, under the EU-funded AfricaConnect3 (AC3) project, is championing the adoption of these stations to mitigate their impact on agriculture, food security, and public health.</p>\n<p>Under AC3, WACREN aims to support its member NRENs to deploy LoRaWAN gateways and weather stations, ensuring the reliable and timely transmission of weather data for climate and weather research and research-informed decisions by meteorological agencies across the WACREN region and beyond.</p>\n<p>Read the <a href=\"https://zenodo.org/record/8198864\">White Paper on the key role NRENs can play in enhancing weather monitoring through IoT technologies</a>.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/08/noaa-WHLI73X8tE0-unsplash-scaled.jpg",
+  "https://wacren.net/wp-content/uploads/2023/08/noaa-WHLI73X8tE0-unsplash-1024x666.jpg"
+ ],
+ "alternates": []
+}

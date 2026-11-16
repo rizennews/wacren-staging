@@ -1,0 +1,42 @@
+{
+ "type": "team_member",
+ "url": "https://wacren.net/en/team_member/brahim-nagi/",
+ "path": "/en/team_member/brahim-nagi/",
+ "slug": "brahim-nagi",
+ "wpId": 4255,
+ "title": "Brahim Nagi",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2024/07/Screenshot-2024-07-24-at-12.15.48.png",
+ "publishedAt": "2024-07-24T12:17:12+00:00",
+ "modifiedAt": "2026-07-06T16:03:32+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "team_member_category-secretariat"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2024/07/Screenshot-2024-07-24-at-12.15.48.png",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2024/07/Screenshot-2024-07-24-at-12.15.48-873x1024.png",
+ "html": "\n\n                <p>Brahim NAGI is a member of the NOC team at WACREN based in Dakar, Senegal.</p>\n<p>He has worked in telecommunications in Senegal since 2014, notably for the historic and leading operator in Senegal, SONATEL. He also worked on a major project by France Telecoms for Africa called GNOC (Global Network Operations Center), where the supervision and operation of 10 Orange subsidiaries are directly managed from this NOC.</p>\n<p>This experience has allowed him to gain a solid understanding of incident management and oversight, as well as IP networks, routing protocols (ISIS, OSPF, BGP), and multi-vendor routers/switches (JUNIPER, HUAWEI, CISCO).</p>\n<p>He holds an engineering degree in telecommunications from ESMT in Dakar.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2024/07/Screenshot-2024-07-24-at-12.15.48.png",
+  "https://wacren.net/wp-content/uploads/2024/07/Screenshot-2024-07-24-at-12.15.48-873x1024.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/team_member/brahim-nagi/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/team_member/ibrahim-nagi/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/team_member/brahim-nagi/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/team_member/brahim-nagi/"
+  }
+ ]
+}

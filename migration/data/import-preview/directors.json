@@ -1,0 +1,62 @@
+[
+ {
+  "locale": "en",
+  "slug": "dr-ahmedou-haouba",
+  "name": "Dr. Ahmedou Haouba",
+  "position": null,
+  "photoId": "dry:2026/02/Dr.-Ahmedou-Haouba.png",
+  "body": "<p><span style=\"font-weight: 400;\">Dr. Ahmedou Haouba</span><span style=\"font-weight: 300;\"> is an internationally renowned Mauritanian university professor specialising in applied mathematics, decision science, and digital policy. Holding a PhD and Habilitation to Supervise Research (HDR) from France, he has served as President of the University of Nouakchott and President of the University of Science, Technology and Medicine of Mauritania. A recognised expert for the World Bank, the European Union, and the United Nations, Dr Haouba has led major projects in research and education networks, digital transformation, and innovation across Africa.</span></p>",
+  "current": true,
+  "sortOrder": 0,
+  "status": "PUBLISHED",
+  "legacyId": 5799
+ },
+ {
+  "locale": "en",
+  "slug": "dr-boonwennesom-telesphore-tiendrebeogo",
+  "name": "Dr. Boonwennesom Télésphore Tiendrebeogo",
+  "position": null,
+  "photoId": "dry:2026/02/Dr.-Boonwennesom-Telesphore-Tiendrebeogo.png",
+  "body": "<p><span style=\"font-weight: 400;\">Dr. Boonwennesom Télésphore Tiendrebeogo</span><span style=\"font-weight: 300;\"> is a Burkinabè academic and computer networking expert with nearly twenty years of experience in higher education, research, and information systems. A CAMES Senior Lecturer and holder of a PhD in Computer Networks from the University of Bordeaux, he currently serves as Executive Secretary of FasoREN. Dr. Tiendrebeogo brings valuable expertise in research and education networks, ICT governance, and the development of e-infrastructures in Africa.</span></p>",
+  "current": true,
+  "sortOrder": 1,
+  "status": "PUBLISHED",
+  "legacyId": 5803
+ },
+ {
+  "locale": "en",
+  "slug": "dr-eyouleki-t-g-palanga",
+  "name": "Dr. Eyouléki T. G. Palanga",
+  "position": "CEO",
+  "photoId": "dry:2026/02/Dr.-Eyouleki-T.-G.-Palanga.png",
+  "body": "<p><span style=\"font-weight: 400;\">Dr. Eyouléki T. G. Palanga</span><span style=\"font-weight: 300;\"> serves as Director General (CEO) of WACREN and as Rapporteur to the Board of Directors. With more than twenty-five years of experience in information technologies, higher education, and the governance of research and education networks, he played a decisive role in the creation and development of the Togolese Research and Education Network (TogoRER). A Senior Lecturer at the University of Lomé, Dr. Palanga places his strategic and institutional expertise at the service of the Board and the implementation of WACREN’s strategic orientations.</span></p>",
+  "current": true,
+  "sortOrder": 2,
+  "status": "PUBLISHED",
+  "legacyId": 5805
+ },
+ {
+  "locale": "en",
+  "slug": "dr-mahamat-barka",
+  "name": "Dr. Mahamat Barka",
+  "position": null,
+  "photoId": "dry:2026/02/Dr.-Mahamat-Barka.png",
+  "body": "<p><span style=\"font-weight: 400;\">Dr. Mahamat Barka</span><span style=\"font-weight: 300;\"> is a senior Chadian academic and higher education leader with a PhD in Energy Engineering from Claude Bernard University of Lyon, France. A Professor and Officer of the CAMES International Order of Academic Palms, he brings over two decades of experience in higher education, scientific research, and university governance. Former President of the University of N’Djamena and currently Rector of the West N’Djamena Academy, Dr. Barka contributes extensive expertise in academic leadership, institutional management, and scientific capacity development in Africa.</span></p>",
+  "current": true,
+  "sortOrder": 3,
+  "status": "PUBLISHED",
+  "legacyId": 5797
+ },
+ {
+  "locale": "en",
+  "slug": "mr-koffi-fabrice-djossou",
+  "name": "Mr. Koffi Fabrice Djossou",
+  "position": null,
+  "photoId": "dry:2026/02/Mr.-Koffi-Fabrice-Djossou.png",
+  "body": "<p><span style=\"font-weight: 400;\">Mr. Koffi Fabrice Djossou</span><span style=\"font-weight: 300;\"> is an international expert in digital technologies, innovation, and development finance, fluent in both French and English. Currently serving as Lead Innovation Expert at the West African Development Bank (BOAD), he holds an Executive MBA and degrees in telecommunications and networks. A former Special Advisor for the Chad Digital Plan and expert to the African Union Commission, Mr. Djossou brings recognised strategic expertise in digital policy, innovation, cybersecurity, and digital transformation across Africa.</span></p>",
+  "current": true,
+  "sortOrder": 4,
+  "status": "PUBLISHED",
+  "legacyId": 5798
+ }
+]

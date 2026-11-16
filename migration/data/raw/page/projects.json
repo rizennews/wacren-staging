@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/projects/",
+ "path": "/en/projects/",
+ "slug": "projects",
+ "wpId": null,
+ "title": "Projects",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-03T17:29:46+00:00",
+ "modifiedAt": "2022-07-05T17:27:15+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-624\"> Projects</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Projects                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"kavabase-wrapper section\">\n        <div class=\"grid-container wide overvap-subgrid\">\n            <ul id=\"menu-primary-menu-2\" class=\"sub-menu-grid\"><li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/africaconnect3/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/0004_AC3_logo.jpg')\"></div><div class=\"sub-menu-content\"><h2>AfricaConnect3</h2><p>AfricaConnect3 (AC3) is the third phase of the AfricaConnect project. It builds on the success of its predecessor projects: AfricaConnect and AfricaConnect2.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/adc/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2022/03/ADC-for-web-01.png')\"></div><div class=\"sub-menu-content\"><h2>Africa Digital Campus</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/tandem/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/0001_tandem-logo_small.jpg')\"></div><div class=\"sub-menu-content\"><h2>TANDEM</h2><p>The TransAfrican Network Development (TANDEM) aimed at creating the favourable conditions for WACREN.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/magic/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/0000_MAGIC-logo.jpg')\"></div><div class=\"sub-menu-content\"><h2>Magic</h2><p>Magic (Middleware for collaborative Applications and Global Virtual Communities) aims at establishing a set of agreements for participating world regions.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/sci-gaia/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/0005_Sci-GaIA_Logo.jpg')\"></div><div class=\"sub-menu-content\"><h2>Sci-GaIA</h2><p>The Energizing Scientific Endeavour through Science Gateways and e-Infrastructures in Africa (Sci-GaIA) was aimed at producing clearly structured guides.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/projects/africaconnect2/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/0003_africaconnect2logo.jpg')\"></div><div class=\"sub-menu-content\"><h2>AfricaConnect2</h2><p>AfricaConnect2 (AC2), a project funded by the European Union, aimed to support the development, consolidation and use of high-capacity national and regional research and education networks (NRENs) across Africa.</p></div></a></li>\n</ul>        </div>\n    </div>\n ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/projects/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/projets/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/projects/"
+  }
+ ]
+}

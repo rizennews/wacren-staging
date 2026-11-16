@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/reseau-deducation-et-de-recherche-du-benin/",
+ "path": "/en/member/reseau-deducation-et-de-recherche-du-benin/",
+ "slug": "reseau-deducation-et-de-recherche-du-benin",
+ "wpId": 874,
+ "title": "Réseau d'Éducation et de Recherche du Bénin",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/RerBenin.gif",
+ "publishedAt": "2021-03-08T18:25:37+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-members"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/RerBenin.gif",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/RerBenin.gif",
+ "html": "\n\n                <p>Jules Degila<br>\n2349099993765</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/RerBenin.gif"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/reseau-deducation-et-de-recherche-du-benin/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/reseau-deducation-et-de-recherche-du-benin/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/reseau-deducation-et-de-recherche-du-benin/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/reseau-deducation-et-de-recherche-du-benin/"
+  }
+ ]
+}

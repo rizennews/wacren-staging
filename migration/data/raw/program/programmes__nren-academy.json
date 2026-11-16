@@ -1,0 +1,39 @@
+{
+ "type": "program",
+ "url": "https://wacren.net/en/programmes/nren-academy/",
+ "path": "/en/programmes/nren-academy/",
+ "slug": "nren-academy",
+ "wpId": null,
+ "title": "NREN Academy",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/NREN-academy-photos-1024x630.jpeg",
+ "publishedAt": "2021-03-09T18:19:45+00:00",
+ "modifiedAt": "2024-06-04T11:02:24+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-cat item-parent- item-cat-\"><a class=\"bread-cat bread-cat- bread-cat-\" href=\"https://wacren.net/en/?p=77\" title=\"\"></a></li><li class=\"item-current item-906\"><strong class=\"bread-current bread-906\" title=\"NREN Academy\">NREN Academy</strong></li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            NREN Academy                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-6\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047bc4f95ab2\" data-node=\"6047bc4f95ab2\">\n\t\t</div></div></div></div></section></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/NREN-academy-photos-1024x630.jpeg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/programmes/nren-academy/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/programmes/nren-academy/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/programmes/nren-academy/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/programmes/nren-academy/"
+  }
+ ]
+}

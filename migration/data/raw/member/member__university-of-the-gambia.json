@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/university-of-the-gambia/",
+ "path": "/en/member/university-of-the-gambia/",
+ "slug": "university-of-the-gambia",
+ "wpId": 3384,
+ "title": "University of The Gambia",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/06/UTG.jpg",
+ "publishedAt": "2023-06-16T11:51:06+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-members"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/06/UTG.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2023/06/UTG.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/06/UTG.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/university-of-the-gambia/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/university-of-the-gambia/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/university-of-the-gambia/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/university-of-the-gambia/"
+  }
+ ]
+}

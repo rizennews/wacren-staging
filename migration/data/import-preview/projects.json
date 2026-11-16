@@ -1,0 +1,52 @@
+[
+ {
+  "locale": "en",
+  "slug": "adc",
+  "title": "Africa Digital Campus",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell auto\">\n\t<div class=\"fl-module fl-module-photo fl-node-623a332873a9a\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2022/03/ADC-banner-for-website-01-1.png",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "africaconnect2",
+  "title": "AfricaConnect2",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-3\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047bfdd073d3\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/africaconnect2logo.jpg",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "africaconnect3",
+  "title": "AfricaConnect3",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-3\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047c20d410eb\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/ac3-banner.jpg",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "magic",
+  "title": "Magic",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-3\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047c6008ca09\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/MAGIC-logo.png",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "sci-gaia",
+  "title": "Sci-GaIA",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-3\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047c6d8e1d30\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/Sci-GaIA_Logo-1.png",
+  "status": "PUBLISHED",
+  "legacyId": null
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/presentation-on-the-services-of-wacren/",
+ "path": "/en/resource/presentation-on-the-services-of-wacren/",
+ "slug": "presentation-on-the-services-of-wacren",
+ "wpId": 3569,
+ "title": "Presentation on the services of WACREN",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2023-09-18T12:46:33+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>This presentation shows the global services of WACREN and how our NRENs can deploy these services to benefit their communities. Presentation by Effah Amponsah (Communication &amp; Marketing Officer, WACREN) on 4th September in Banjul.</p>\n            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/presentation-on-the-services-of-wacren/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/presentation-on-the-services-of-wacren/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/presentation-on-the-services-of-wacren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/presentation-on-the-services-of-wacren/"
+  }
+ ]
+}

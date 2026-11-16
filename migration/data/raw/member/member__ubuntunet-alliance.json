@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/ubuntunet-alliance/",
+ "path": "/en/member/ubuntunet-alliance/",
+ "slug": "ubuntunet-alliance",
+ "wpId": 869,
+ "title": "UbuntuNet Alliance",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/ua-logo_320x84.png",
+ "publishedAt": "2021-03-08T12:39:24+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/ua-logo_320x84.png",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/ua-logo_320x84.png",
+ "html": "\n\n                <p>The UbuntuNet Alliance is the Regional Research and Education Network serves Eastern and Southern Africa. For more information about the UbuntuNet Alliance, vis</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/ua-logo_320x84.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/ubuntunet-alliance/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/alliance-ubuntunet/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/ubuntunet-alliance/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/ubuntunet-alliance/"
+  }
+ ]
+}

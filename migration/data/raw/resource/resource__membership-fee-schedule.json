@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/membership-fee-schedule/",
+ "path": "/en/resource/membership-fee-schedule/",
+ "slug": "membership-fee-schedule",
+ "wpId": 1026,
+ "title": "Membership Fee Schedule",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-11T17:49:52+00:00",
+ "modifiedAt": "2026-02-24T10:33:08+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-community-documents"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>This document contains the fees members and potential members are expected to pay to be in good standing in WACREN</p>\n            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/membership-fee-schedule/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/bareme-des-frais-dadhesion/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/membership-fee-schedule/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/membership-fee-schedule/"
+  }
+ ]
+}

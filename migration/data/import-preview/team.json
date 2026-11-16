@@ -1,0 +1,62 @@
+[
+ {
+  "locale": "en",
+  "slug": "abigail-essel",
+  "name": "Abigail Essel",
+  "position": "Project Manager",
+  "group": "SECRETARIAT",
+  "photoId": "dry:2024/06/Abigail-Essel-Pic.jpeg",
+  "body": "<p>Abigail is WACREN’s Project Manager (PM), overseeing all key projects in WACREN. She is a highly skilled project management expert with ten years of experience managing and delivering projects across various industries. Abigail is a Project Management Professional (PMP®) and has been certified in Practical Project Management (PPM) and Certified Data Protection Supervisor (CDPS). She is well-versed in data protection principles and regulatory compliance.</p>\n<p>Abigail holds a BSc in Computer Science &amp; Engineering from the University of Mines and Technology, Tarkwa and an MSc in Engineering &amp; Management from Coventry University, UK. She excels in business operations, strategy, and business process re-engineering.</p>\n<p>In her previous role as Head of IT Projects at Prudential Life, Abigail spearheaded digital transformation initiatives, significantly boosting technological capabilities and operational efficiencies. She has a robust IT background and is dedicated to driving success through meticulous project planning and strategic analysis. She is an invaluable asset to any organization committed to growth and innovation.</p>",
+  "sortOrder": 0,
+  "status": "PUBLISHED",
+  "legacyId": 4105
+ },
+ {
+  "locale": "en",
+  "slug": "alain-aina",
+  "name": "Edward Banjo",
+  "position": "Senior Networking & Infrastructure Engineer",
+  "group": "SECRETARIAT",
+  "photoId": "dry:2021/03/banjo.jpg",
+  "body": "<p>Edward leads the networking and infrastructure domain of WACREN’s operations. Having worked in the telecommunication industry for over 15 years, he has invaluable experience and rare acumen in handling networking and infrastructure.</p>\n<p>He kicked off his career at Viaoni Group as a line support engineer, and in the course of his career gleaned exposure and global best practices from leading OEMs and technologies.</p>\n<p>He understands that innovation never happens in a vacuum, this makes him value, build and sustain valuable teams and assets. Collaboration and diversity of perspective fuels his work. His avid ability to re-imagine things and the world around him gets the best of him.</p>\n<p>He holds a Bachelor of Engineering Degree in Communication and Electronic Engineering from the Manchester Metropolitan University, UK.</p>",
+  "sortOrder": 1,
+  "status": "PUBLISHED",
+  "legacyId": 714
+ },
+ {
+  "locale": "en",
+  "slug": "brahim-nagi",
+  "name": "Brahim Nagi",
+  "position": "NOC Engineer",
+  "group": "SECRETARIAT",
+  "photoId": "dry:2024/07/Screenshot-2024-07-24-at-12.15.48.png",
+  "body": "<p>Brahim NAGI is a member of the NOC team at WACREN based in Dakar, Senegal.</p>\n<p>He has worked in telecommunications in Senegal since 2014, notably for the historic and leading operator in Senegal, SONATEL. He also worked on a major project by France Telecoms for Africa called GNOC (Global Network Operations Center), where the supervision and operation of 10 Orange subsidiaries are directly managed from this NOC.</p>\n<p>This experience has allowed him to gain a solid understanding of incident management and oversight, as well as IP networks, routing protocols (ISIS, OSPF, BGP), and multi-vendor routers/switches (JUNIPER, HUAWEI, CISCO).</p>\n<p>He holds an engineering degree in telecommunications from ESMT in Dakar.</p>",
+  "sortOrder": 2,
+  "status": "PUBLISHED",
+  "legacyId": 4255
+ },
+ {
+  "locale": "en",
+  "slug": "dr-eyouleki-venant-palanga",
+  "name": "Dr Eyouléki T.G. PALANGA",
+  "position": "CEO",
+  "group": "GOVERNANCE",
+  "photoId": "dry:2021/06/Screenshot-2024-09-30-at-08.59.25.png",
+  "body": "<p>Dr Eyouléki Tcheyi Gnadi Palanga is the CEO of WACREN. Between 2000 and early 2010, he was at the heart of the University of Lomé’s digital transformation. For several years, he was the Technical Advisor in charge of digital technology for the Minister of Higher Education and Research of Togo after serving as the Deputy Director of the University of Lomé’s Computer and Computing Centre. Since 2006, he has worked for the Togo Education and Research Network (TogoRER) and was confirmed as Executive Director in 2020.</p>\n<p>He is one of the actors in developing the digital ecosystem at the university and the national level in Togo. He is a Regional Centre of Excellence for Energy Management staff member based at the University of Lomé. Dr Palanga is a teacher-researcher and lecturer at the Ecole Nationale Supérieure d’Ingénieurs of the University of Lomé. He was a member of the Board of Directors of WACREN before being elected Chairman of the Board in 2021.</p>",
+  "sortOrder": 3,
+  "status": "PUBLISHED",
+  "legacyId": 708
+ },
+ {
+  "locale": "en",
+  "slug": "dr-joshua-atah",
+  "name": "Dr. Joshua Atah",
+  "position": "CEO, NgREN",
+  "group": "GOVERNANCE",
+  "photoId": "dry:2021/03/JOSHUA-US-SOFT-4Jul18.jpg",
+  "body": "<p>Joshua Atah is the CEO of the Nigerian Research and Education Network. He also serves as the National Coordinator of the World Bank-supported Sustainable Procurement, Environmental and Social Standards Enhancement (SPESSE) and the Africa Centres of Excellence (ACE) Projects in Nigeria. He has also spent about twenty years working with the National Universities Commission in Nigeria in several capacities.</p>\n<p>In addition to several professional trainings in ICT, Project Management and Quality Assurance, he holds a Doctorate in Electronic Engineering from the University of Kent, Canterbury, United Kingdom. He is registered with the Council for the Regulation of Engineering in Nigeria (COREN) and a member of several professional bodies, including the Institute of Electrical and Electronics Engineers (IEEE), Nigerian Society of Engineers (NSE), Association for Computing Machinery (ACM), International Association of Engineers (IANG), etc. He has also published several research papers in the field of Biometrics, ICT and Electronic Engineering.</p>",
+  "sortOrder": 4,
+  "status": "PUBLISHED",
+  "legacyId": 710
+ }
+]

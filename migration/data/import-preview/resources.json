@@ -1,0 +1,57 @@
+[
+ {
+  "locale": "en",
+  "slug": "article-de-lac3-dans-au-magazine-reseaux-de-recherche-et-deducation-surmonter-les-obstacles-a-leducation-sur-le-continent-africain",
+  "title": "Article de l'AC3 dans AU Magazine - Réseaux de recherche et d'éducation : Surmonter les obstacles à l'éducation sur le continent africain",
+  "fileId": "dry:2025/02/44438-doc-AUE_2024_French.pdf",
+  "externalUrl": null,
+  "categoryId": "dry:publications",
+  "status": "PUBLISHED",
+  "publishedAt": "2025-02-27T14:14:09.000Z",
+  "legacyId": 5050
+ },
+ {
+  "locale": "en",
+  "slug": "enhancing-weather-monitoring-in-africa-the-role-of-nrens-and-iot-technologies",
+  "title": "Enhancing Weather Monitoring in Africa- The Role of NRENs and IoT Technologies",
+  "fileId": "dry:2024/06/Enhancing-Weather-Monitoring-in-Africa-The-Role-of-NRENs-and-IoT-Technologies.pdf",
+  "externalUrl": null,
+  "categoryId": "dry:publications",
+  "status": "PUBLISHED",
+  "publishedAt": "2024-06-03T11:43:06.000Z",
+  "legacyId": 3900
+ },
+ {
+  "locale": "en",
+  "slug": "extension-for-rfq-for-2mbps-internet-connectivity-with-public-ips",
+  "title": "Extension for RFQ for 2Mbps Internet Connectivity with Public IPs",
+  "fileId": "dry:2025/03/WACREN-RFQ_2Mbps-OOB_Feb2025-1.pdf",
+  "externalUrl": null,
+  "categoryId": "dry:procurement",
+  "status": "PUBLISHED",
+  "publishedAt": "2025-03-04T11:54:47.000Z",
+  "legacyId": 5060
+ },
+ {
+  "locale": "en",
+  "slug": "membership-fee-schedule",
+  "title": "Membership Fee Schedule",
+  "fileId": "dry:2021/03/WACREN-Membership-Fee-Schedule_0122_en.pdf",
+  "externalUrl": null,
+  "categoryId": "dry:community-documents",
+  "status": "PUBLISHED",
+  "publishedAt": "2021-03-11T17:49:52.000Z",
+  "legacyId": 1026
+ },
+ {
+  "locale": "en",
+  "slug": "moherst-minister-speech-at-the-multi-stakeholder-workshop-on-the-establishment-of-gamren",
+  "title": "MoHERST Minister Speech at the Multi-Stakeholder Workshop on the Establishment of GAMREN",
+  "fileId": "dry:2023/09/SPEECH-FOR-HON.-MINISTER-ON-MOHERST-GAMREN-OFFICIAL-OPENING.pdf",
+  "externalUrl": null,
+  "categoryId": "dry:speeches",
+  "status": "PUBLISHED",
+  "publishedAt": "2023-09-07T14:09:48.000Z",
+  "legacyId": 3555
+ }
+]

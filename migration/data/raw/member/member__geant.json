@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/geant/",
+ "path": "/en/member/geant/",
+ "slug": "geant",
+ "wpId": 868,
+ "title": "GÉANT",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/GEANT_logo_v2_blue.png",
+ "publishedAt": "2021-03-08T12:34:13+00:00",
+ "modifiedAt": "2026-07-10T15:02:40+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/GEANT_logo_v2_blue.png",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/GEANT_logo_v2_blue.png",
+ "html": "\n\n                <p>GÉANT is the pan-European research and education networking organisation. It is the largest and most advanced REN in the world today, connecting over 50 million users in Europe. Learn more about GÉANT.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/GEANT_logo_v2_blue.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/geant/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/geant/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/geant/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/geant/"
+  }
+ ]
+}

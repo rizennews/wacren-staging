@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/community/",
+ "path": "/en/community/",
+ "slug": "community",
+ "wpId": null,
+ "title": "Community",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-03T17:18:57+00:00",
+ "modifiedAt": "2021-06-10T18:28:31+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container full\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-page-banner fl-node-60bf68fe33f9a\" data-node=\"60bf68fe33f9a\">\n\t\t<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                    <div class=\"breadcrumbs-container\">\n                        <div class=\"breadcrumbs-wrapper\">\n                            <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-616\"> Community</li></ul>                        </div>\n                    </div>\n                    <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Community                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle-desc\">\n                                                                    <div class=\"sub-hero__subtitle\">\n                            <p>WACREN has an ever-increasing community of stakeholders. These include NREN Members and their communities (institutions, researchers, students, libraries and librarians etc.), partners, beneficiaries of programmes, initiatives and activities etc.</p>\n                        </div>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n                    \n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n<!-- /.sub-hero -->\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section><section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container full\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-section-blocks fl-node-60bf69e1c6a0a\" data-node=\"60bf69e1c6a0a\">\n\t\t<div class=\"kavabase-wrapper section\">\n    <div class=\"grid-container wide overvap-subgrid\">\n        <ul id=\"menu-primary-menu-2\" class=\"sub-menu-grid\"><li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/community/members/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/members-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Members</h2><p>WACREN designs and delivers digital infrastructure and drives its adoption for West and Central Africa’s research, education and innovation communities.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/community/partners/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/partner-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Partners</h2><p>WACREN works closely with key partners to implement the AfricaConnect projects.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/community/lists/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/list-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Lists</h2><p>WACREN maintains a list of members of our community for easy communication.</p></div></a></li>\n</ul>    </div>\n</div></div>\n</div>\n\t</div>\n\t\t</div>\n</section>",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/community/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/communaute/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/community/"
+  }
+ ]
+}

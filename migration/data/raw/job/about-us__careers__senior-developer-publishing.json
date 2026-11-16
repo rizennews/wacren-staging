@@ -1,0 +1,31 @@
+{
+ "type": "job",
+ "url": "https://wacren.net/en/about-us/careers/senior-developer-publishing/",
+ "path": "/en/about-us/careers/senior-developer-publishing/",
+ "slug": "senior-developer-publishing",
+ "wpId": 5702,
+ "title": "Senior Developer (Publishing)",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2026/02/woman-happy-and-studio-or-hiring-board-businessw-2026-01-09-09-20-03-utc-scaled.jpg",
+ "publishedAt": "2026-02-17T19:38:02+00:00",
+ "modifiedAt": "2026-04-08T17:04:46+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2026/02/woman-happy-and-studio-or-hiring-board-businessw-2026-01-09-09-20-03-utc-scaled.jpg",
+ "featuredImage": null,
+ "html": "\n                <div class=\"grid-x grid-margin-x\">\n                    <div class=\"cell\">\n                        <p>WACREN is seeking a highly skilled <em>Senior Platform Developer (Publishing)</em> who will also act as Publishing Lead, taking technical and delivery ownership of WACREN’s publishing and editorial workflow platforms. This role supports Diamond Open Access and overlay journal models across Africa.</p>\n<h4><strong>About the Role</strong></h4>\n<p>The Senior Platform Developer (Publishing)&nbsp; is responsible for backend development and delivery leadership of Kotahi-based platforms, including PublishNow and BAOBAB overlay workflows.</p>\n<p>The role works closely with:</p>\n<ul>\n<li>the Senior Platform Developer (Repositories)</li>\n<li>the Web &amp; Identity Integration Lead, and</li>\n<li>the DevOps Engineer.</li>\n</ul>\n<p>This role is critical to meeting WACREN’s obligations under AfricaConnect4, LIBSENSE, and publishing-focused collaborations.</p>\n<h4><strong>Key Responsibilities</strong></h4>\n<h5><strong>Publishing &amp; Editorial Platforms</strong></h5>\n<ul>\n<li>Lead backend development of Kotahi-based platforms (PublishNow, BAOBAB overlays).</li>\n<li>Implement submission, peer-review, editorial, and publication workflows.</li>\n<li>Support overlay journal and Diamond OA publishing models.</li>\n<li>Maintain editorial dashboards and workflow automation.</li>\n</ul>\n<h5><strong>Interoperability &amp; Integration</strong></h5>\n<ul>\n<li>Implement COAR Notify integration with repositories and review systems.</li>\n<li>Work with the Repository Lead on metadata and PID exchange.</li>\n<li>Integrate publishing platforms with PIDsLink and eduID authentication.</li>\n</ul>\n<p>Develop and maintain APIs for publishing workflows.</p>\n<h5><strong>Delivery Leadership</strong></h5>\n<ul>\n<li>Own the publishing platform roadmap and backlog.</li>\n<li>Coordinate development contributions and releases.</li>\n<li>Work with DevOps on deployments and upgrades.</li>\n<li>Ensure documentation, testing, and release quality.</li>\n</ul>\n<h4><strong>What’s in It for You?</strong></h4>\n<ul>\n<li>Lead innovative Diamond OA and overlay publishing platforms.</li>\n<li>Work at the intersection of repositories, identity, and peer review.</li>\n<li>Collaborate with international publishing and Open Science partners.</li>\n<li>Competitive remuneration and professional development opportunities.</li>\n</ul>\n<h4><strong>Eligibility Criteria</strong></h4>\n<h5><strong>Essential</strong></h5>\n<ul>\n<li>Degree in Computer Science, Software Engineering, or related field.</li>\n<li>Minimum 3–5 years’ experience in backend or platform development.</li>\n<li>Strong experience with Node.js backend development.</li>\n<li>Experience with GraphQL APIs.</li>\n<li>Familiarity with editorial and workflow-driven systems.</li>\n<li>Experience with Git-based workflows and CI pipelines.</li>\n<li>Strong communication and documentation skills.</li>\n</ul>\n<p>Fluency in English or French (working knowledge of the other is an advantage).</p>\n<h5><strong>Desirable</strong></h5>\n<ul>\n<li>Experience with <strong>Kotahi</strong> or similar publishing platforms.</li>\n<li>Familiarity with scholarly publishing workflows.</li>\n<li>Experience with COAR Notify or interoperable review systems.</li>\n</ul>\n<h4><strong>Role Details</strong></h4>\n<ul>\n<li><strong>Duration:</strong> 3 years, renewable</li>\n<li><strong>Focus Areas:</strong> Publishing workflows, editorial systems, interoperability</li>\n</ul>\n<p><strong>Compensation:</strong> Competitive salary package</p>\n<h4><strong>How to Apply</strong></h4>\n<p>Submit the following documents to <strong>vacancy@wacren.net</strong> with the subject line:<br>\n“Senior Developer (Publishing)&nbsp; – &lt;<strong>Your Name&gt;”</strong></p>\n<p>Deadline: <strong>May 8, 2026</strong></p>\n<ul>\n<li>CV outlining relevant experience.</li>\n<li>Cover letter (max. 500 words) expressing your motivation and suitability.</li>\n<li>Two professional references.</li>\n</ul>\n<h4><strong>Selection Process</strong></h4>\n<p>Shortlisted candidates will undergo technical evaluations and interviews.</p>\n<h4><strong>Why Apply?</strong></h4>\n<p>Join a team shaping Africa’s research and education infrastructure. Build, innovate, and lead with impact.</p>\n                                            </div>\n                </div>\n\n\n\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2026/02/woman-happy-and-studio-or-hiring-board-businessw-2026-01-09-09-20-03-utc-scaled.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/about-us/careers/senior-developer-publishing/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/about-us/careers/senior-developer-publishing/"
+  }
+ ]
+}

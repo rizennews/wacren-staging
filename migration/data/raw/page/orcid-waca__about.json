@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/orcid-waca/about/",
+ "path": "/en/orcid-waca/about/",
+ "slug": "about",
+ "wpId": null,
+ "title": "About ORCID-WACA",
+ "description": "Advancing research identity and visibility across West and Central Africa",
+ "ogImage": null,
+ "publishedAt": null,
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": null,
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://orcid.wacren.net/en/about"
+  },
+  {
+   "lang": "fr",
+   "url": "https://orcid.wacren.net/fr/about"
+  },
+  {
+   "lang": "pt",
+   "url": "https://orcid.wacren.net/pt/about"
+  }
+ ]
+}

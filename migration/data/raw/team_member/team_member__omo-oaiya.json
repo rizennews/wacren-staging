@@ -1,0 +1,41 @@
+{
+ "type": "team_member",
+ "url": "https://wacren.net/en/team_member/omo-oaiya/",
+ "path": "/en/team_member/omo-oaiya/",
+ "slug": "omo-oaiya",
+ "wpId": 713,
+ "title": "Omo Oaiya",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/Omo-Oaiya.jpg",
+ "publishedAt": "2021-03-04T17:03:47+00:00",
+ "modifiedAt": "2025-07-21T09:56:46+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "team_member_category-secretariat"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/Omo-Oaiya.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/Omo-Oaiya.jpg",
+ "html": "\n\n                <p>Omo is WACREN’s Chief Strategy Officer (CSO). He leads the development, execution and sustenance of WACREN business plans and initiatives. He was the pioneer Chief Technology Officer of the organisation and continues to work with development partners and sister regional networks on the technical development of high-capacity Internet network infrastructure for research and education.</p>\n<p>Before WACREN, he was CEO of&nbsp;<a href=\"https://www.datasphir.com/\">Datasphir Solutions Limited</a>, a private sector consultancy company. A certified SIM3 Auditor, he uses the model developed with the European Union Agency for Network and Information Security (ENISA) to assess the governance, performance and function of security teams and processes.</p>\n<p>Omo leads the&nbsp;<a href=\"https://spaces.wacren.net/display/LIBSENSE/Home\">LIBSENSE</a>&nbsp;programme aimed at building the information management capability of librarians and researchers, fostering communities of practice, and strengthening local services to support open science and research in Africa.</p>\n<p>He has taken courses towards a Masters in Learning Technology from&nbsp;<a href=\"http://www.bbk.ac.uk/\">Birkbeck College, University of London</a>&nbsp;and has a Pharmacy degree from the University of Benin, Nigeria.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/Omo-Oaiya.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/team_member/omo-oaiya/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/team_member/omo-oaiya/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/team_member/omo-oaiya/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/team_member/omo-oaiya/"
+  }
+ ]
+}

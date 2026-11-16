@@ -1,0 +1,31 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/adc-intro-video/",
+ "path": "/en/video/adc-intro-video/",
+ "slug": "adc-intro-video",
+ "wpId": 3513,
+ "title": "ADC intro video",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/08/v2cq2ThKAJQ_maxres.jpg",
+ "publishedAt": "2023-08-27T12:18:11+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/08/v2cq2ThKAJQ_maxres.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2023/08/v2cq2ThKAJQ_maxres.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/08/v2cq2ThKAJQ_maxres.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/adc-intro-video/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/adc-intro-video/"
+  }
+ ]
+}

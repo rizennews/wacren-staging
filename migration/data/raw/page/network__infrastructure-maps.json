@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/network/infrastructure-maps/",
+ "path": "/en/network/infrastructure-maps/",
+ "slug": "infrastructure-maps",
+ "wpId": null,
+ "title": "Infrastructure & Maps",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/noc-banner-min-1.jpg",
+ "publishedAt": "2021-04-21T12:39:07+00:00",
+ "modifiedAt": "2025-07-23T08:50:38+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-parent item-parent-14\"><a class=\"bread-parent bread-parent-14\" href=\"https://wacren.net/en/network/\" title=\"Network\">Network</a></li><li class=\"current item-1158\">Infrastructure &amp; Maps</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Infrastructure &amp; Maps                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"content--main\">\n        <div class=\"content--main__container content--main__container--overlap\">\n            <div class=\"page-body\">\n                <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-headings-titles fl-node-60801ab8e314f\" data-node=\"60801ab8e314f\">\n\t\t<h2 class=\"blog-title w700 title-28 title-separator\">\n    <span class=\"km-heading-text\">The WACREN Network Infrastructure and Maps</span>\n\t</h2></div>\n<div class=\"fl-module fl-module-rich-text fl-node-606f28b15562d w300 title-36 primary-col m-b-40\" data-node=\"606f28b15562d\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-606f28b15562d w300 title-36 primary-col m-b-40\" data-node=\"606f28b15562d\">\n\t<blockquote><p>The WACREN network connects and interconnects national research and education networks (NRENs) in West and Central Africa.</p></blockquote>\n</div>\n</div>\n<div class=\"fl-module fl-module-rich-text fl-node-606f28b15562e m-b-60\" data-node=\"606f28b15562e\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-606f28b15562e m-b-60\" data-node=\"606f28b15562e\">\n\t<p>The affordable, high speed and secured network is aimed at connecting academics, researchers and students to each other and with the rest of their colleagues across the globe, by interconnecting through the pan-European GÉANT network.</p>\n<p>As a network that has the potential to serve millions of students and researchers in the vast West and Central African region, we have in place an effective, efficient and scalable backbone technology for operations. The backbone supports the network and capacity demands of our national RENs.</p>\n</div>\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section><section class=\"section--extended section--extended-background\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-headings-titles fl-node-606f28b15563d\" data-node=\"606f28b15563d\">\n\t\t<h2 class=\"blog-title w700 title-28 title-separator title-separator--secondary\">\n    <span class=\"km-heading-text\">WACREN Network Operation Centre (NOC)</span>\n\t</h2></div>\n<div class=\"fl-module fl-module-rich-text fl-node-60801c2134758 w300 title-36 primary-col m-b-40\" data-node=\"60801c2134758\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-60801c2134758 w300 title-36 primary-col m-b-40\" data-node=\"60801c2134758\">\n\t<blockquote><p>WACREN Network Operation Centre (NOC) is the first point of call for all matters concerning the network and service emanating from it.</p></blockquote>\n</div>\n</div>\n<div class=\" grid-x\">\n\t\t\t<div class=\" cell large-4\">\n\t<div class=\"fl-module fl-module-photo fl-node-60801da7b682f p-r-30\" data-node=\"60801da7b682f\">\n\t\t</div></div></div></div></div></div></section></div></div></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/noc-banner-min-1.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/network/infrastructure-maps/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/reseau/infrastructure-et-cartes/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/network/infrastructure-maps/"
+  }
+ ]
+}

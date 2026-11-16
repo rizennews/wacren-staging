@@ -1,0 +1,33 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/updates-togo/",
+ "path": "/en/news/updates-togo/",
+ "slug": "updates-togo",
+ "wpId": 1851,
+ "title": "Updates from Togo",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2019-02-03T12:23:09+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>Prof.&nbsp;Octave Nicoué Broohm, a good friend of NRENs moves on from the role of Minister of Higher Education and Scientific Research of Togo.</p>\n<p>Some pictures from TogoRER joining AfricaConnect2 and a recent press conference:</p>\n<p>[flickr-photoset:id=72157704944945441, size=n, num=4, heading=none]<!--break--></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fupdates-togo%2F&amp;t=Updates%20from%20Togo\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fupdates-togo%2F&amp;text=Updates%20from%20Togo\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fupdates-togo%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Updates%20from%20Togo https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fupdates-togo%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Updates%20from%20Togo&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fupdates-togo%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/updates-togo/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/mises-a-jour-du-togo/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/updates-togo/"
+  }
+ ]
+}

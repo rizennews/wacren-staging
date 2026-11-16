@@ -1,0 +1,42 @@
+importing into http://localhost:4000/api/v1
+> media
+  media 100/728
+  media 200/728
+  media 300/728
+  media 400/728
+  media 500/728
+  media 600/728
+  media 700/728
+  created 725, updated 0, skipped 2, failed 1  (8.8s)
+> media-extra
+  created 32, updated 0, skipped 1, failed 1  (20.2s)
+> taxonomy
+  created 66, updated 0, skipped 22, failed 0  (0.7s)
+> pages
+  created 68, updated 0, skipped 1, failed 0  (0.6s)
+> news
+  created 294, updated 0, skipped 0, failed 0  (1.7s)
+> events
+  created 76, updated 0, skipped 0, failed 0  (0.4s)
+> newsletters
+  created 131, updated 0, skipped 0, failed 0  (0.5s)
+> jobs
+  created 21, updated 0, skipped 0, failed 0  (0.1s)
+> members
+  created 26, updated 0, skipped 0, failed 0  (0.1s)
+> team
+  created 16, updated 0, skipped 0, failed 0  (0.2s)
+> directors
+  created 9, updated 0, skipped 0, failed 0  (0.1s)
+> projects
+  created 6, updated 0, skipped 0, failed 0  (0.0s)
+> programmes
+  created 3, updated 0, skipped 0, failed 0  (0.0s)
+> resources
+  created 25, updated 0, skipped 0, failed 0  (0.1s)
+> videos
+  created 12, updated 0, skipped 0, failed 0  (0.0s)
+> redirects
+  created 25, updated 0, skipped 0, failed 0  (0.2s)
+
+Done. 6 warnings, 2 failures. Report: data/import-report.json

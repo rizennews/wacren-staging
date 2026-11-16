@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/orcid-waca/",
+ "path": "/en/orcid-waca/",
+ "slug": "orcid-waca",
+ "wpId": null,
+ "title": "Your Research Identity Matters",
+ "description": "ORCID-WACA is driving persistent identifiers across West and Central Africa — so the region’s researchers and research show up where the world is looking.",
+ "ogImage": null,
+ "publishedAt": null,
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": null,
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://orcid.wacren.net/en"
+  },
+  {
+   "lang": "fr",
+   "url": "https://orcid.wacren.net/fr"
+  },
+  {
+   "lang": "pt",
+   "url": "https://orcid.wacren.net/pt"
+  }
+ ]
+}

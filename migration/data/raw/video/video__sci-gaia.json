@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/sci-gaia/",
+ "path": "/en/video/sci-gaia/",
+ "slug": "sci-gaia",
+ "wpId": 988,
+ "title": "Sci-GaIA",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/ig67CCjvyHs_maxres-1.jpg",
+ "publishedAt": "2021-03-11T05:35:36+00:00",
+ "modifiedAt": "2022-07-06T11:28:30+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/ig67CCjvyHs_maxres-1.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/ig67CCjvyHs_maxres-1.jpg",
+ "html": "\n\n                <p><span class=\"style-scope yt-formatted-string\" dir=\"auto\">This is the final video of the EU-funded Sci-GaIA project. It presents the objectives of the project and highlights its most important results and achiements, e.g. its Open Science Platform. For more information about the Sci-GaIA project, please visit </span><a class=\"yt-simple-endpoint style-scope yt-formatted-string\" dir=\"auto\" spellcheck=\"false\" href=\"https://www.youtube.com/redirect?event=video_description&amp;redir_token=QUFFLUhqbmJpOTk0NE55V19RWnNyOHpEeUlhTkNMMGxzd3xBQ3Jtc0tsNS10OWItbGhodFBfYVJZT21zcWFFUVNwZjBuak1kVVNYLTRzay15dlBiYkJWTTFfSXVwYWNMMGxYZklnQ0hkWS1nN1NaWlVTaW42WklVX295WWxuZEwtMjRqeFYyeVpCcDkwRWtIYzJ3dU00cjZSZw&amp;q=http%3A%2F%2Fwww.sci-gaia.eu%2F&amp;v=ig67CCjvyHs\" target=\"_blank\" rel=\"nofollow noopener\">http://www.sci-gaia.eu</a></p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/ig67CCjvyHs_maxres-1.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/sci-gaia/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/sci-gaia/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/sci-gaia/"
+  }
+ ]
+}

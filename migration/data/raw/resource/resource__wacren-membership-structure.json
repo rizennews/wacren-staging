@@ -1,0 +1,39 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/wacren-membership-structure/",
+ "path": "/en/resource/wacren-membership-structure/",
+ "slug": "wacren-membership-structure",
+ "wpId": 1028,
+ "title": "WACREN Membership Structure",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2021-03-11T17:40:19+00:00",
+ "modifiedAt": "2026-02-24T10:32:52+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-community-documents"
+ ],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>This document spells out the various categories of membership, their description and the benefits enjoyed by subscribers to each category</p>\n            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/wacren-membership-structure/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/structure-des-membres-de-wacren/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/wacren-membership-structure/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/wacren-membership-structure/"
+  }
+ ]
+}

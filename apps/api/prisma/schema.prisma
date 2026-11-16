@@ -1,0 +1,374 @@
+// WACREN API – PostgreSQL schema (Prisma)
+// i18n model: every translatable entity has a `translationGroupId` shared by its EN/FR/PT versions.
+// Each row is ONE locale; (translationGroupId, locale) is unique.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Locale {
+  en
+  fr
+  pt
+}
+
+enum Status {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  AUTHOR
+}
+
+// ---------- Auth ----------
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(EDITOR)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  news         News[]
+}
+
+// ---------- Media ----------
+model Media {
+  id        String   @id @default(cuid())
+  key       String   @unique // storage key (S3 / disk)
+  url       String
+  mime      String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String?
+  legacyUrl String?  @unique // original wp-content URL, used to rewrite migrated HTML
+  createdAt DateTime @default(now())
+}
+
+// ---------- Taxonomy ----------
+model Tag {
+  id    String    @id @default(cuid())
+  slug  String
+  locale Locale   @default(en)
+  name  String
+  news  News[]
+  events Event[]
+
+  @@unique([slug, locale])
+}
+
+model ResourceCategory {
+  id        String     @id @default(cuid())
+  slug      String     @unique // annual-reports, brand-guide, community-documents, procurement, publications, speeches
+  names     Json // { en, fr, pt }
+  resources Resource[]
+}
+
+// ---------- Content (shared columns are repeated for clarity) ----------
+model Page {
+  id                 String   @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  path               String // full path without locale: "services/hosting", "ati/about-ati"
+  title              String
+  summary            String?
+  heroImageId        String?
+  body               Json // block array or sanitized HTML: { format: "html" | "blocks", content }
+  template           String? // legacy template hint
+  section            String? // "ati" | "orcid-waca" | "africaconnect4" | "women-in-wacren" | null
+  parentPath         String?
+  sortOrder          Int      @default(0)
+  seo                Json?
+  status             Status   @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([path, locale])
+  @@unique([translationGroupId, locale])
+  @@index([section])
+}
+
+model News {
+  id                 String    @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  excerpt            String?
+  body               String // sanitized HTML
+  coverImageId       String?
+  tags               Tag[]
+  authorId           String?
+  author             User?     @relation(fields: [authorId], references: [id])
+  status             Status    @default(DRAFT)
+  publishedAt        DateTime?
+  seo                Json?
+  legacyId           Int?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+  @@index([status, publishedAt])
+}
+
+model Event {
+  id                 String    @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  excerpt            String?
+  body               String
+  coverImageId       String?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  location           String?
+  registrationUrl    String?
+  tags               Tag[]
+  status             Status    @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+  @@index([startsAt])
+}
+
+model NewsletterIssue {
+  id       String       @id @default(cuid())
+  year     Int
+  month    Int? // 1-12 when issues are monthly
+  label    String // "May 2023"
+  articles Newsletter[]
+
+  @@unique([year, month])
+}
+
+model Newsletter {
+  id                 String           @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  body               String
+  coverImageId       String?
+  issueId            String?
+  issue              NewsletterIssue? @relation(fields: [issueId], references: [id])
+  status             Status           @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Job {
+  id                 String    @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  body               String
+  closesAt           DateTime?
+  applyUrl           String?
+  status             Status    @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+enum MemberKind {
+  MEMBER
+  PARTNER
+}
+
+model Member {
+  id                 String     @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  name               String
+  kind               MemberKind @default(MEMBER)
+  country            String?
+  websiteUrl         String?
+  logoId             String?
+  body               String?
+  sortOrder          Int        @default(0)
+  status             Status     @default(PUBLISHED)
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+enum TeamGroup {
+  GOVERNANCE
+  SECRETARIAT
+}
+
+model TeamMember {
+  id                 String    @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  name               String
+  position           String?
+  group              TeamGroup
+  photoId            String?
+  body               String?
+  sortOrder          Int       @default(0)
+  status             Status    @default(PUBLISHED)
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Director {
+  id                 String  @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  name               String
+  position           String?
+  country            String?
+  photoId            String?
+  body               String?
+  current            Boolean @default(true) // false => "previous board members"
+  sortOrder          Int     @default(0)
+  status             Status  @default(PUBLISHED)
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Project {
+  id                 String  @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  summary            String?
+  body               String
+  coverImageId       String?
+  status             Status  @default(DRAFT)
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Programme {
+  id                 String  @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  summary            String?
+  body               String
+  coverImageId       String?
+  status             Status  @default(DRAFT)
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Resource {
+  id                 String            @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  description        String?
+  fileId             String? // Media
+  externalUrl        String?
+  categoryId         String?
+  category           ResourceCategory? @relation(fields: [categoryId], references: [id])
+  status             Status            @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+model Video {
+  id                 String    @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  slug               String
+  title              String
+  description        String?
+  videoUrl           String // YouTube / Vimeo
+  thumbnailId        String?
+  status             Status    @default(DRAFT)
+  publishedAt        DateTime?
+  legacyId           Int?
+
+  @@unique([slug, locale])
+  @@unique([translationGroupId, locale])
+}
+
+/// Home page hero carousel: one row per slide and language (EN/FR/PT versions share translationGroupId)
+model HeroSlide {
+  id                 String   @id @default(cuid())
+  translationGroupId String
+  locale             Locale
+  title              String
+  text               String?
+  imageId            String?
+  ctaLabel           String?
+  ctaUrl             String? // "/services" (language added automatically) or "https://…"
+  sortOrder          Int      @default(0)
+  status             Status   @default(DRAFT)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([translationGroupId, locale])
+  @@index([status, sortOrder])
+}
+
+// ---------- Forms / ops ----------
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  locale    Locale   @default(en)
+  createdAt DateTime @default(now())
+}
+
+model Redirect {
+  id     String @id @default(cuid())
+  from   String @unique // old path e.g. /en/news/foo/
+  to     String
+  status Int    @default(301)
+}

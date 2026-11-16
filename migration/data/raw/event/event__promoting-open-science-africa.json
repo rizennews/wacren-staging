@@ -1,0 +1,35 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/promoting-open-science-africa/",
+ "path": "/en/event/promoting-open-science-africa/",
+ "slug": "promoting-open-science-africa",
+ "wpId": 1602,
+ "title": "Promoting Open Science in Africa",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2016/02/open_science_project_shutterstock_157634834d.png",
+ "publishedAt": "2016-02-08T21:58:05+00:00",
+ "modifiedAt": "2022-07-04T12:00:58+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2016/02/open_science_project_shutterstock_157634834d.png",
+ "featuredImage": null,
+ "html": "\n\n                <div><img decoding=\"async\" style=\"float: right; height: 365px; width: 700px;\" src=\"https://indico.wacren.net/event/20/picture/0.png\" alt=\"\">The second joint Sci-GaIA-TANDEM-MAGIC workshop is organised with the support of the European Commission (EC, DG CONNECT) and in conjunction with the WACREN 2016 Conference.</div>\n<div></div>\n<div>There is a huge amount of scientific work conducted across Africa on a daily basis. The outputs of this research (publications, grey literature, data, software, analysis, etc.) can have a major impact across the world.</div>\n<div></div>\n<div>– Is it possible to improve the visibility of these outputs by adopting open scientific approaches?</div>\n<div>– Can the quality of these outputs be improved across the research lifecycle by access to advanced Information and Communication Technologies (ICT)?</div>\n<div>– What specific ICT services are needed by different African Scientific Communities of Practice for their work and how can these be provisioned?</div>\n<div></div>\n<div>This Workshop presents the opportunity to hear the opinions of leading African Scientists and to see recent advances in Open Science services that have been developed for African Scientific Communities of Practice. &nbsp;The workshop also gives the opportunity to see how e-Infrastructures – such as computing, data and networking infrastructures – as well Science Gateways, Identity Federations, Open Access Data and Document Repositories can be integrated into easy-to-use platforms to support Open Science.</div>\n<div></div>\n<div>It will also bring out the roles that uniqueness and persistence services such as those provided by DataCite and ORCID play in improving research impact and visibility, as well as discuss the key roles that international cooperation projects such as THOR, MAGIC, TANDEM and Sci-GaIA are making to Open Science.</div>\n<div></div>\n<div>See –&nbsp;– https://indico.wacren.net/event/23/</div>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fpromoting-open-science-africa%2F&amp;t=Promoting%20Open%20Science%20in%20Africa\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fpromoting-open-science-africa%2F&amp;text=Promoting%20Open%20Science%20in%20Africa\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fpromoting-open-science-africa%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Promoting%20Open%20Science%20in%20Africa https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fpromoting-open-science-africa%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Promoting%20Open%20Science%20in%20Africa&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fpromoting-open-science-africa%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2016/02/open_science_project_shutterstock_157634834d.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/promoting-open-science-africa/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/event/promouvoir-la-science-ouverte-en-afrique/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/promoting-open-science-africa/"
+  }
+ ]
+}

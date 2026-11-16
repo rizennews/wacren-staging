@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/video-conferencing-promotion/",
+ "path": "/en/news/video-conferencing-promotion/",
+ "slug": "video-conferencing-promotion",
+ "wpId": 1983,
+ "title": "Video Conferencing Promotion",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2020/09/social-media-banner-10.jpg",
+ "publishedAt": "2020-09-29T16:49:58+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2020/09/social-media-banner-10.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p><img decoding=\"async\" alt=\"\" src=\"/sites/default/files/social%20media%20banner-10.jpg\" style=\"width: 400px; height: 400px;\"></p>\n<p>WACREN is offering members of its constituency licensed use on its Zoom service until the end of 2020 to support their need for online collaboration tools</p>\n<p>Zoom helps universities and schools improve student outcomes with secure video communication services for hybrid classrooms, office hours, administrative meetings, and more. Licensed education plans remove the 40-minute time limit experienced with free accounts and support up to 300 meeting participants.&nbsp;&nbsp;<!--break-->We want to assist member RENs in supporting lecturers and researchers and alleviating the challenges they face moving their courses and training sessions online.&nbsp; Also, to help decision-makers (VCs, DVCs, Rectors, Provosts, Directors of Research, etc.) faced with increased communication demands as they work towards resolving the crisis currently faced by higher education in the region.</p>\n<p><strong>How to Participate</strong></p>\n<ul>\n<li>NRENs that have members with existing Identity Providers (IdP) which are part of the WACREN eduID federated identity management service can enrol such users themselves</li>\n<li>WACREN will enrol members from NRENs who do not have IdPs in an IdP dedicated to the promotion.&nbsp; In this case, the NREN administrators will need to provide information about their users in a spreadsheet.&nbsp; A template will be made available.</li>\n<li>Please send an expression of interest designating an administrative and technical contact to <a href=\"mailto:zoompromo@wacren.net\">zoompromo@wacren.net</a></li>\n</ul>\n<p>All NRENs are encouraged to deploy Identity Providers for their members as soon as possible.&nbsp; Aside from providing single sign-on and helping to secure the identities of their users, it eases the process of enrolment for the promotion and accessing other WACREN federated services.&nbsp; Please contact <a href=\"mailto:noc@wacren.net\">noc@wacren.net</a> for this.</p>\n<p><strong>Terms and Conditions</strong></p>\n<ol>\n<li>The offer is limited to a maximum of <strong>300 licenses</strong> per member, with members participating in AC2/AC3 being eligible to request <strong>up to 1,000 licenses.</strong></li>\n<li>Members with Identity Providers are eligible for additional licenses.&nbsp; WACREN will consider applications on a case by case basis with Learning Management System (LMS) integration applications receiving priority.&nbsp;</li>\n<li>The promotion will last until <strong>December 31, 2020</strong>. &nbsp;</li>\n<li>After the promotion period, this service will be provided at a fee, but with a very attractive pricing that will be communicated latest in November 2020.</li>\n</ol>\n<p>WACREN is acquiring additional equipment to extend the on-premise service delivered from its Points of Presence (PoPs) in the region.&nbsp; This service is currently available in Nigeria as part of the WACREN Cloud and soon to be established in Benin, Burkina Faso, Cote d’Ivoire, Ghana, Mali and Togo</p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fvideo-conferencing-promotion%2F&amp;t=Video%20Conferencing%20Promotion\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fvideo-conferencing-promotion%2F&amp;text=Video%20Conferencing%20Promotion\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fvideo-conferencing-promotion%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Video%20Conferencing%20Promotion https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fvideo-conferencing-promotion%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Video%20Conferencing%20Promotion&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fvideo-conferencing-promotion%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2020/09/social-media-banner-10.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/video-conferencing-promotion/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/promotion-du-service-de-videoconference/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/video-conferencing-promotion/"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/design-and-operation-of-campus-networks-cerc-4-days/",
+ "path": "/en/event/design-and-operation-of-campus-networks-cerc-4-days/",
+ "slug": "design-and-operation-of-campus-networks-cerc-4-days",
+ "wpId": 3863,
+ "title": "Design and operation of campus networks (CERC) 4 Days",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2024/05/Screenshot-2023-01-30-at-15.31.29.png",
+ "publishedAt": "2023-02-06T12:03:33+00:00",
+ "modifiedAt": "2024-05-15T12:17:09+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2024/05/Screenshot-2023-01-30-at-15.31.29.png",
+ "featuredImage": null,
+ "html": "\n\n                <p><strong>Workshop themes</strong><br>\nParticipants in this course will learn about :</p>\n<ul>\n<li>The network infrastructure for research and education</li>\n<li>Best practice in the design of central campus infrastructure</li>\n<li>Campus design principles</li>\n<li>Physical infrastructure (cabling and cabling installation)</li>\n<li>Optical fibre</li>\n<li>Switching (spanning tree, VLANs, L2 best practice)</li>\n<li>Routing (static routing and OSPF)</li>\n<li>IPv4, IPv6 and deployment of a dual-stack infrastructure</li>\n<li>Choice of campus routers and switches</li>\n<li>Best practice in core network operations</li>\n<li>Campus security implementation and best practices</li>\n<li>Acceptable use policies</li>\n<li>Firewall placement monitoring</li>\n<li>Implementation of sufficient instrumentation to monitor and manage the network.</li>\n</ul>\n<p>These skills will in turn improve the usability, security and reliability of the campus network, as well as enhance the usability of the national REN to which the campus is connected, and improve connectivity and engagement with the regional R&amp;E network community.</p>\n<p>&nbsp;</p>\n<p class=\"aos-init aos-animate\" data-aos=\"fade-up\">Details of the events are&nbsp;<a class=\"aos-init aos-animate\" href=\"https://indico.wacren.net/event/164/\" target=\"_blank\" rel=\"noopener\" data-aos=\"fade-up\">here</a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fdesign-and-operation-of-campus-networks-cerc-4-days%2F&amp;t=Design%20and%20operation%20of%20campus%20networks%20%28CERC%29%204%20Days\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fdesign-and-operation-of-campus-networks-cerc-4-days%2F&amp;text=Design%20and%20operation%20of%20campus%20networks%20%28CERC%29%204%20Days\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fdesign-and-operation-of-campus-networks-cerc-4-days%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Design%20and%20operation%20of%20campus%20networks%20%28CERC%29%204%20Days https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fdesign-and-operation-of-campus-networks-cerc-4-days%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Design%20and%20operation%20of%20campus%20networks%20%28CERC%29%204%20Days&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fdesign-and-operation-of-campus-networks-cerc-4-days%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2024/05/Screenshot-2023-01-30-at-15.31.29.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/design-and-operation-of-campus-networks-cerc-4-days/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/design-and-operation-of-campus-networks-cerc-4-days/"
+  }
+ ]
+}

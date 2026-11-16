@@ -1,0 +1,33 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/orcid-waca/contact/",
+ "path": "/en/orcid-waca/contact/",
+ "slug": "contact",
+ "wpId": null,
+ "title": "Contact Us",
+ "description": "Get in touch with ORCID-WACA",
+ "ogImage": null,
+ "publishedAt": null,
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": null,
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://orcid.wacren.net/en/contact"
+  },
+  {
+   "lang": "fr",
+   "url": "https://orcid.wacren.net/fr/contact"
+  },
+  {
+   "lang": "pt",
+   "url": "https://orcid.wacren.net/pt/contact"
+  }
+ ]
+}

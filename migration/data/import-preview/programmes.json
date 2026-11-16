@@ -1,0 +1,32 @@
+[
+ {
+  "locale": "en",
+  "slug": "libsense",
+  "title": "LIBSENSE",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section bg-gray-a section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-4\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047b3e01bc6a bg-white p-40\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/32126819678_e47bb7b61f_c.jpg",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "nren-academy",
+  "title": "NREN Academy",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-6\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047bc4f95ab2\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/NREN-academy-photos-1024x630.jpeg",
+  "status": "PUBLISHED",
+  "legacyId": null
+ },
+ {
+  "locale": "en",
+  "slug": "women-in-wacren",
+  "title": "Women-in-WACREN",
+  "summary": null,
+  "body": "<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-6\">\n\t<div class=\"fl-module fl-module-photo fl-node-604742670a11c\">\n\t\t</div></div></div></div></section></div>",
+  "coverImageId": "dry:2021/03/bg-about-banner.jpg",
+  "status": "PUBLISHED",
+  "legacyId": null
+ }
+]

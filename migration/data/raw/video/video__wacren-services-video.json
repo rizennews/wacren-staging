@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/wacren-services-video/",
+ "path": "/en/video/wacren-services-video/",
+ "slug": "wacren-services-video",
+ "wpId": 2970,
+ "title": "WACREN Services Video",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/07/EuwBQNzyOHw_maxres-1.jpg",
+ "publishedAt": "2022-01-04T15:39:31+00:00",
+ "modifiedAt": "2022-07-06T10:51:31+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/07/EuwBQNzyOHw_maxres-1.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2022/07/EuwBQNzyOHw_maxres-1.jpg",
+ "html": "\n\n                <p>This video displays the various services WACREN offers and provides to its community through the national research and education networks (NRENs) in the WACREN region</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/07/EuwBQNzyOHw_maxres-1.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/wacren-services-video/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/video-des-services-wacren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/wacren-services-video/"
+  }
+ ]
+}

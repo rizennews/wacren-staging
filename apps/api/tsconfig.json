@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "commonjs", "target": "ES2022", "moduleResolution": "node",
+    "declaration": false, "outDir": "./dist", "baseUrl": "./",
+    "experimentalDecorators": true, "emitDecoratorMetadata": true,
+    "strict": true, "noImplicitAny": false, "strictPropertyInitialization": false,
+    "esModuleInterop": true, "skipLibCheck": true, "sourceMap": true, "incremental": false
+  }
+}

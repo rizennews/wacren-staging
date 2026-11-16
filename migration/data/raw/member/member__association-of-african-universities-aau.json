@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/association-of-african-universities-aau/",
+ "path": "/en/member/association-of-african-universities-aau/",
+ "slug": "association-of-african-universities-aau",
+ "wpId": 1202,
+ "title": "Association of African Universities (AAU)",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/04/aaulogo.jpg",
+ "publishedAt": "2021-04-26T17:48:34+00:00",
+ "modifiedAt": "2021-06-07T04:05:49+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/04/aaulogo.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/04/aaulogo.jpg",
+ "html": "\n\n                <p>AAU is the umbrella body for all higher education institutions across Africa. AAU members, collectively, help to shape policy for higher education, science, and innovation. AAU help to promote best practices in undergraduate and graduate education and also enhance the contributions of research universities to society.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/04/aaulogo.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/association-of-african-universities-aau/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/association-des-universites-africaines-aua/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/association-of-african-universities-aau/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/association-of-african-universities-aau/"
+  }
+ ]
+}

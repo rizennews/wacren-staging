@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/adc-project-wacren-conducts-4-day-technical-training-in-burkina-faso/",
+ "path": "/en/news/adc-project-wacren-conducts-4-day-technical-training-in-burkina-faso/",
+ "slug": "adc-project-wacren-conducts-4-day-technical-training-in-burkina-faso",
+ "wpId": 3226,
+ "title": "ADC Project: WACREN conducts 4-day technical training in Burkina Faso",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/01/ADC-training-01.png",
+ "publishedAt": "2023-01-16T06:20:00+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/01/ADC-training-01.png",
+ "featuredImage": null,
+ "html": "\n\n                <p>WACREN will conduct a 4-day training for campus network engineers at the Virtual University of Burkina Faso, from Monday, January 16 to Friday, January 19, 2023.</p>\n<p>This is part of capacity building efforts, under the Africa Digital Campus project, to upskill the engineers to be efficient and effective in administering the campus infrastructure.</p>\n<p>The skills are expected to improve the usability, security and reliability of the campus network and improve the connection between the NRENs and the campus network.</p>\n<p>Workshop topics include:</p>\n<ol>\n<li>Research and education network infrastructure</li>\n<li>Best practices for designing the core campus infrastructure</li>\n<li>Campus design principles</li>\n<li>Physical infrastructure (cabling and cable installation)</li>\n<li>Optical fibre</li>\n<li>Switching (spanning tree, VLANs, L2 best practice)</li>\n<li>Routing (static routing and OSPF)</li>\n<li>IPv4, IPv6 and deployment of a dual-stack infrastructure</li>\n<li>Choice of campus routers and switches</li>\n<li>Best practices in core network operations</li>\n<li>Campus security implementation and best practices</li>\n<li>Acceptable use policies</li>\n<li>Firewall placement monitoring</li>\n<li>Establishing sufficient instrumentation to monitor and manage the network.</li>\n</ol>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fadc-project-wacren-conducts-4-day-technical-training-in-burkina-faso%2F&amp;t=ADC%20Project%3A%20WACREN%20conducts%204-day%20technical%20training%20in%20Burkina%20Faso\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fadc-project-wacren-conducts-4-day-technical-training-in-burkina-faso%2F&amp;text=ADC%20Project%3A%20WACREN%20conducts%204-day%20technical%20training%20in%20Burkina%20Faso\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fadc-project-wacren-conducts-4-day-technical-training-in-burkina-faso%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=ADC%20Project%3A%20WACREN%20conducts%204-day%20technical%20training%20in%20Burkina%20Faso https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fadc-project-wacren-conducts-4-day-technical-training-in-burkina-faso%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=ADC%20Project%3A%20WACREN%20conducts%204-day%20technical%20training%20in%20Burkina%20Faso&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fadc-project-wacren-conducts-4-day-technical-training-in-burkina-faso%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/01/ADC-training-01.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/adc-project-wacren-conducts-4-day-technical-training-in-burkina-faso/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/projet-adc-wacren-organise-une-formation-technique-de-4-jours-au-burkina-faso/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/adc-project-wacren-conducts-4-day-technical-training-in-burkina-faso/"
+  }
+ ]
+}

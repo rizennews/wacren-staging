@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/about-us/",
+ "path": "/en/about-us/",
+ "slug": "about-us",
+ "wpId": null,
+ "title": "About WACREN",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/bg-about-banner.jpg",
+ "publishedAt": "2019-09-12T11:23:11+00:00",
+ "modifiedAt": "2024-05-09T11:49:17+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/bg-about-banner.jpg",
+ "featuredImage": null,
+ "html": "<section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container full\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-page-banner fl-node-60c2eb7ca6ba2\" data-node=\"60c2eb7ca6ba2\">\n\t\t<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/03/bg-about-banner.jpg);\">\n            </div>\n                        <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                    <div class=\"breadcrumbs-container\">\n                        <div class=\"breadcrumbs-wrapper\">\n                            <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-12\"> About WACREN</li></ul>                        </div>\n                    </div>\n                    <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            About WACREN                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle-desc\">\n                                                                    <div class=\"sub-hero__subtitle\">\n                            <p>WACREN is the West and Central African Research and Education Network which aims to provide a World-class infrastructure and services for the West and Central African Research and Education community for development.</p>\n                        </div>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n                    \n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n<!-- /.sub-hero -->\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section><section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container full\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-section-blocks fl-node-60c2eb7ca6ba6\" data-node=\"60c2eb7ca6ba6\">\n\t\t<div class=\"kavabase-wrapper section\">\n    <div class=\"grid-container wide overvap-subgrid\">\n        <ul id=\"menu-primary-menu-2\" class=\"sub-menu-grid\"><li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/about-us/corporate-information/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/corporate.jpg')\"></div><div class=\"sub-menu-content\"><h2>Corporate Information</h2><p>WACREN is the West and Central African Research and Education Network.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/directors/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/governance.jpg')\"></div><div class=\"sub-menu-content\"><h2>Governance</h2></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/about-us/secretariat/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/secretariat.jpg')\"></div><div class=\"sub-menu-content\"><h2>Secretariat</h2><p>WACREN is administered by the CEO and a team of collaborators (staff).</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/about-us/careers/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/career.jpg')\"></div><div class=\"sub-menu-content\"><h2>Careers</h2><p>Working at WACREN</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/contact/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/04/Women-in-WACREN.jpg')\"></div><div class=\"sub-menu-content\"><h2>Contact</h2><p>Contact and Support Information</p></div></a></li>\n</ul>    </div>\n</div></div>\n</div>\n\t</div>\n\t\t</div>\n</section>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/bg-about-banner.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/about-us/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/a-propos-de-wacren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/about-us/"
+  }
+ ]
+}

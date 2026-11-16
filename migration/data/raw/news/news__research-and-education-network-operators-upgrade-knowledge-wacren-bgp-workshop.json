@@ -1,0 +1,35 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/research-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop/",
+ "path": "/en/news/research-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop/",
+ "slug": "research-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop",
+ "wpId": 2012,
+ "title": "Research and education network operators upgrade knowledge at WACREN BGP Workshop",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2020/12/BGP-Workshop-landscape.jpg",
+ "publishedAt": "2020-12-15T17:52:15+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2020/12/BGP-Workshop-landscape.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p><img decoding=\"async\" alt=\"\" src=\"/sites/default/files/BGP%20Workshop%20landscape.jpg\" style=\"width: 400px; height: 209px;\"></p>\n<p>WACREN has held a two-day online BGP Workshop for the handlers of the network across the region.&nbsp;&nbsp;</p>\n<p>The 4-hour apiece sessions – held on 1 and 8 December, were a fine opportunity for participants to upgrade their knowledge on how the WACREN network works and how they can plug their networks into this bigger connection.&nbsp;<!--break-->Chief Technology Officers, network engineers, campus network administrators across REN enthusiasts in the West and Central African attended deep-dive sessions on REN Architecture, Routing, and Peering.&nbsp;</p>\n<p>Three subject-matter experts in the WACREN region – the award-winning Alain Patrick Aina of WACREN, Emmanuel Togo – the Chief Technology Officer of the Ghana Academic and Research Network (GARNET), and Arnaud Amelina (CTO for TogoRER).</p>\n<p>On day 1, topics treated included an introduction to Research and Education Networks, NRENs and RRENs Architecture and Operations Routing: IGP and BGP. On day 2, facilitators engaged participants on WACREN Routing Policy, Network Practices, and Services Cases Studies: WACREN/NRENs Interconnection (GARNET, NGREN, TogoRER, etc.) as well as Network Monitoring and Security Management.</p>\n<p>The sessions were interactive as participants asked incisive questions about networking in the region and REN operations’ latest trends across the globe.</p>\n<p>The next BGP workshop would be held as part of WACREN 2021 Conference.</p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fresearch-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop%2F&amp;t=Research%20and%20education%20network%20operators%20upgrade%20knowledge%20at%20WACREN%20BGP%20Workshop\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fresearch-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop%2F&amp;text=Research%20and%20education%20network%20operators%20upgrade%20knowledge%20at%20WACREN%20BGP%20Workshop\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fresearch-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Research%20and%20education%20network%20operators%20upgrade%20knowledge%20at%20WACREN%20BGP%20Workshop https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fresearch-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Research%20and%20education%20network%20operators%20upgrade%20knowledge%20at%20WACREN%20BGP%20Workshop&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fresearch-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2020/12/BGP-Workshop-landscape.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/research-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/les-operateurs-de-reseaux-de-recherche-et-deducation-ameliorent-leurs-connaissances-lors-de-latelier-wacren-bgp/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/research-and-education-network-operators-upgrade-knowledge-wacren-bgp-workshop/"
+  }
+ ]
+}

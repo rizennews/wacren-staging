@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/africaconnect3/",
+ "path": "/en/video/africaconnect3/",
+ "slug": "africaconnect3",
+ "wpId": 984,
+ "title": "AfricaConnect3",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/32f4lYYSOh0_maxres-2.jpg",
+ "publishedAt": "2021-03-11T05:36:13+00:00",
+ "modifiedAt": "2022-07-06T11:13:25+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/32f4lYYSOh0_maxres-2.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/03/32f4lYYSOh0_maxres-2.jpg",
+ "html": "\n\n                <p>This brief video introduces the AfricaConnect3 (AC3) project. AC3 is the third phase of the AfricaConnect project, building on the success of predecessor projects in supporting the creation, development and use of advanced, reliable internet connectivity for the teaching, learning and research communities of Africa. AfricaConnect3 is co-funded by the European Union and delivered locally by regional organisations – UbuntuNet Alliance, WACREN and ASREN, together with GÉANT.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/32f4lYYSOh0_maxres-2.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/africaconnect3/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/africaconnect3/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/africaconnect3/"
+  }
+ ]
+}

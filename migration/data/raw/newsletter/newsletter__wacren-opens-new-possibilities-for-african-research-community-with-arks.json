@@ -1,0 +1,24 @@
+{
+ "type": "newsletter",
+ "url": "https://wacren.net/en/newsletter/wacren-opens-new-possibilities-for-african-research-community-with-arks/",
+ "path": "/en/newsletter/wacren-opens-new-possibilities-for-african-research-community-with-arks/",
+ "slug": "wacren-opens-new-possibilities-for-african-research-community-with-arks",
+ "wpId": 4795,
+ "title": "WACREN Advances African Research with PIDsLink",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2024/12/WACREN-opens-new-possibilities-for-African-research-community-with-ARKs.jpg",
+ "publishedAt": "2024-12-10T19:04:18+00:00",
+ "modifiedAt": "2026-02-07T01:10:07+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "newsletter_issue-2024-q4"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2024/12/WACREN-opens-new-possibilities-for-African-research-community-with-ARKs.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2024/12/WACREN-opens-new-possibilities-for-African-research-community-with-ARKs.jpg",
+ "html": "\n\n                <p><span style=\"font-weight: 300;\">WACREN has launched </span><a href=\"https://pidslink.wacren.net\"><span style=\"font-weight: 300;\">PIDsLink</span></a><span style=\"font-weight: 300;\">, a software platform for minting and resolving Archival Resource Keys (ARKs). Built on open-source software and reflecting a commitment to collaboration, PIDsLink is accompanied by the PIDsLink Management Dashboard, a user-friendly tool that simplifies the storage, organisation, and management of ARKs and requires no technical expertise.</span></p>\n<p><span style=\"font-weight: 300;\">Adopted as part of the </span><a href=\"https://libsense.ren.africa/en/libsense-develops-a-roadmap-for-implementing-persistent-identifiers-in-africa-re-ecosystem/\"><span style=\"font-weight: 300;\">LIBSENSE initiative’s Persistent Identifiers (PIDs) roadmap</span></a><span style=\"font-weight: 300;\">, ARKs have been selected for cost-effectiveness, metadata flexibility, and decentralised management, making them a versatile choice for persistently identifying digital resources.</span></p>\n<p><span style=\"font-weight: 300;\">Integrated into BAOBAB, WACREN’s regional catchall repository platform, PIDsLink will support pilot programs with NRENs in Nigeria, Ghana, Togo, and Burkina Faso starting in 2025.&nbsp; Learn more at</span><a href=\"https://arks.org/news/2024-11-04-ark-community-highlight-wacren/\"> <span style=\"font-weight: 300;\">ARK Community Highlight: WACREN</span></a><span style=\"font-weight: 300;\">.</span></p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2024/12/WACREN-opens-new-possibilities-for-African-research-community-with-ARKs.jpg"
+ ],
+ "alternates": []
+}

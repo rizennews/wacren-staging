@@ -1,0 +1,35 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/3455/",
+ "path": "/en/event/3455/",
+ "slug": "3455",
+ "wpId": 3455,
+ "title": "Workshop on Identity Federation & Access Management",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/08/WACREN-Workshops_Parakou.png",
+ "publishedAt": "2023-08-21T11:41:53+00:00",
+ "modifiedAt": "2023-08-21T11:44:51+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/08/WACREN-Workshops_Parakou.png",
+ "featuredImage": null,
+ "html": "\n\n                <p>More than 20 participants from Benin’s various universities will be meeting to learn more about setting up and managing federated identities and access to IT resources.</p>\n<p>For three days (September 11 – 13, 2023), the IT engineers from the UAC, UP and UNSTIM, spread across the various training institutes and colleges, will be adding to the knowledge they acquired at the last workshop on setting up and managing campus networks and the practical requirements for establishing an identity federation to move towards the goal of establishing the national eduID.bj federation to join the global federation (eduGAIN) soon.</p>\n<p>This training workshop, facilitated by WACREN, is part of the e-learning infrastructure component of the ADC project financed by the Agence Française de Développement with funds delegated by the European Union and piloted by the IRD, the pilot phase of which is taking place in Benin and Burkina-Faso.</p>\n<p>The Workshop will be facilitated in French.</p>\n<p>More information here – <a href=\"https://indico.wacren.net/event/173/\">https://indico.wacren.net/event/173/ </a></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3455%2F&amp;t=Workshop%20on%20Identity%20Federation%20%26%20Access%20Management\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3455%2F&amp;text=Workshop%20on%20Identity%20Federation%20%26%20Access%20Management\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3455%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Workshop%20on%20Identity%20Federation%20%26%20Access%20Management https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3455%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Workshop%20on%20Identity%20Federation%20%26%20Access%20Management&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3455%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/08/WACREN-Workshops_Parakou.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/3455/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/event/3456/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/3455/"
+  }
+ ]
+}

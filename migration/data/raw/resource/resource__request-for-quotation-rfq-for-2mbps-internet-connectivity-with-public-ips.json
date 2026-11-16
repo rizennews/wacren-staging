@@ -1,0 +1,41 @@
+{
+ "type": "resource",
+ "url": "https://wacren.net/en/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/",
+ "path": "/en/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/",
+ "slug": "request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips",
+ "wpId": 5012,
+ "title": "Request for Quotation (RFQ) for 2Mbps Internet Connectivity with Public IPs",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2025/02/RFQ-image.jpg",
+ "publishedAt": "2025-02-18T14:46:06+00:00",
+ "modifiedAt": "2025-02-19T13:21:31+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "resource_category-procurement"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2025/02/RFQ-image.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2025/02/RFQ-image.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2025/02/RFQ-image.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/resource/request-for-quotation-rfq-for-2mbps-internet-connectivity-with-public-ips/"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "type": "project",
+ "url": "https://wacren.net/en/projects/tandem/",
+ "path": "/en/projects/tandem/",
+ "slug": "tandem",
+ "wpId": null,
+ "title": "TANDEM",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/tandem-banner.jpg",
+ "publishedAt": "2021-03-09T19:07:28+00:00",
+ "modifiedAt": "2022-07-05T16:55:11+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/tandem-banner.jpg",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/03/tandem-banner.jpg);\">\n            </div>\n                        <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-cat item-parent- item-cat-\"><a class=\"bread-cat bread-cat- bread-cat-\" href=\"https://wacren.net/en/?p=77\" title=\"\"></a></li><li class=\"item-current item-919\"><strong class=\"bread-current bread-919\" title=\"TANDEM\">TANDEM</strong></li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            TANDEM                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n<div class=\"kavabase-wrapper\">\n        <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell large-3\">\n\t<div class=\"fl-module fl-module-photo fl-node-6047c75bb8b8a\" data-node=\"6047c75bb8b8a\">\n\t\t</div></div></div></div></section></div>",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/tandem-banner.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/projects/tandem/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/projects/tandem/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/projects/tandem/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/projects/tandem/"
+  }
+ ]
+}

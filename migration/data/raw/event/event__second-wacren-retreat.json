@@ -1,0 +1,35 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/second-wacren-retreat/",
+ "path": "/en/event/second-wacren-retreat/",
+ "slug": "second-wacren-retreat",
+ "wpId": 1575,
+ "title": "Second WACREN Retreat",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2015/12/medium_wacren.png",
+ "publishedAt": "2012-07-18T05:23:46+00:00",
+ "modifiedAt": "2022-07-04T14:24:38+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2015/12/medium_wacren.png",
+ "featuredImage": null,
+ "html": "\n\n                <p>The 2012 WACREN retreat follows the first meeting of WACREN members that was held in March 2011. The March 2011 meeting culminated with the election of Boards of Directors of WACREN and the adoption of a short-term (6 months) strategic plan.</p>\n<p>The purpose of this follow up retreat is to:</p>\n<ul>\n<li>Assess the progress made in the implementation of the WACREN short term strategic plan</li>\n<li>Discuss opportunities and challenges for NREN development in the region</li>\n<li>Outline steps for a medium term strategic plan.</li>\n</ul>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fsecond-wacren-retreat%2F&amp;t=Second%20WACREN%20Retreat\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fsecond-wacren-retreat%2F&amp;text=Second%20WACREN%20Retreat\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fsecond-wacren-retreat%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=Second%20WACREN%20Retreat https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fsecond-wacren-retreat%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=Second%20WACREN%20Retreat&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fsecond-wacren-retreat%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2015/12/medium_wacren.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/second-wacren-retreat/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/event/deuxieme-retraite-de-wacren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/second-wacren-retreat/"
+  }
+ ]
+}

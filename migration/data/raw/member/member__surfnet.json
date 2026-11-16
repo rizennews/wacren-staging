@@ -1,0 +1,41 @@
+{
+ "type": "member",
+ "url": "https://wacren.net/en/member/surfnet/",
+ "path": "/en/member/surfnet/",
+ "slug": "surfnet",
+ "wpId": 1204,
+ "title": "SURFnet",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/04/SURFnet-Logo.png",
+ "publishedAt": "2021-04-26T17:49:24+00:00",
+ "modifiedAt": "2021-06-08T15:23:09+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [
+  "member_category-partners"
+ ],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/04/SURFnet-Logo.png",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2021/04/SURFnet-Logo.png",
+ "html": "\n\n                <p>SURF is a cooperative association of Dutch educational and research institutions in which the members combine their strengths. The members work together to acquire or develop the best possible digital services, and to encourage knowledge sharing through continuous innovation. </p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/04/SURFnet-Logo.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/member/surfnet/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/member/surfnet/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/member/surfnet/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/member/surfnet/"
+  }
+ ]
+}

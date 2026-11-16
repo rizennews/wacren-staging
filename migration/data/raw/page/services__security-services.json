@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/services/security-services/",
+ "path": "/en/services/security-services/",
+ "slug": "security-services",
+ "wpId": null,
+ "title": "Security Services",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/03/security-banner-min.jpg",
+ "publishedAt": "2021-03-03T15:35:41+00:00",
+ "modifiedAt": "2021-11-01T11:21:23+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/03/security-banner-min.jpg",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na\">\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-services\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/03/security-banner-min.jpg);\">\n            </div>\n            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-parent item-parent-15\"><a class=\"bread-parent bread-parent-15\" href=\"https://wacren.net/en/services/\" title=\"Services\">Services</a></li><li class=\"current item-606\">Security Services</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-no-border\">\n                        <h1 class=\"w600 page-header\">\n                            Security Services                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle reading-mode left\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"content--main\">\n        <div class=\"content--main__container content--main__container--overlap\">\n            <div class=\"page-body\">\n                <section id=\"about-firm\" class=\"intro-section section\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x grid-margin-x grid-padding-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-rich-text fl-node-6044a6c6b204a w300 title-36 primary-col m-b-40\" data-node=\"6044a6c6b204a\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-6044a6c6b204a w300 title-36 primary-col m-b-40\" data-node=\"6044a6c6b204a\">\n\t<blockquote><p>The WACREN Network Operating Centre provides threat intelligence feeds for security policy enforcement.as a standalone reporting service or for incorporation into Security Information and Event Management (SIEM) systems.</p></blockquote>\n</div>\n</div>\n<div class=\"fl-module fl-module-rich-text fl-node-6044a6c6b204c m-b-60\" data-node=\"6044a6c6b204c\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-6044a6c6b204c m-b-60\" data-node=\"6044a6c6b204c\">\n\t<p>The NOC also provides DDoS protection for NRENs through two avenues - as a direct backbone service and via NREN peering with the WACREN Blackhole Server.&nbsp;WACREN also actively supports the establishment of Cyber Security&nbsp;Incident Response Teams (CSIRTs) and enables them to prevent and respond to&nbsp;IT security incidents. It enables the regional cooperation and&nbsp;collaboration of these &nbsp;teams and interfaces with other CSIRTs worldwide&nbsp;through <a href=\"https://wacren.net/en/services/trustbroker-africa-service/\">TrustBroker Africa</a>.</p>\n</div>\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section>            </div>\n            <div class=\"sidebar\">\n                <div class=\"sidebar__body\">\n                    <nav class=\"nav--subnav\">\n                        <h2>                                 <a href=\"https://wacren.net/en/services/\">Services</a>\n                                </h2>\n                        <ul id=\"menu-primary-menu-2\" class=\"nav-items\"><li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-673\"><a href=\"https://wacren.net/en/services/connectivity-service/\">Connectivity Service</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-679\"><a href=\"https://wacren.net/en/services/video-conferencing/\">Video Conferencing</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-675\"><a href=\"https://wacren.net/en/services/identity-access-management/\">Identity &amp; Access Management</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-677\"><a href=\"https://wacren.net/en/services/network-performance/\">Network Performance</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-606 current_page_item menu-item-678\"><a href=\"https://wacren.net/en/services/security-services/\" aria-current=\"page\">Security Services</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-674\"><a href=\"https://wacren.net/en/services/hosting/\">Hosting</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-676\"><a href=\"https://wacren.net/en/services/network-operating-centre-as-a-service/\">Network Operating Centre</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-769\"><a href=\"https://wacren.net/en/services/capacity-building/\">Capacity Building</a></li>\n<li class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1234\"><a href=\"https://wacren.net/en/services/trustbroker-africa-service/\">TrustBroker Africa Service</a></li>\n</ul>                    </nav>\n\n                </div>\n            </div>\n        </div>\n    </div>\n",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/03/security-banner-min.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/services/security-services/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/services/service-de-securite/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/services/security-services/"
+  }
+ ]
+}

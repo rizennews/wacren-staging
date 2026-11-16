@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/network/",
+ "path": "/en/network/",
+ "slug": "network",
+ "wpId": null,
+ "title": "Network",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2020/11/F-Blac-Kenten-Hunu-cover-1024x1024.jpg",
+ "publishedAt": "2019-09-12T11:23:37+00:00",
+ "modifiedAt": "2025-07-23T08:47:58+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\">\n            </div>\n            <div id=\"particles-js\" style=\"z-index: 2\"></div>            <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"current item-14\"> Network</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            Network                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n    <div class=\"kavabase-wrapper section\">\n        <div class=\"grid-container wide overvap-subgrid\">\n            <ul id=\"menu-primary-menu-2\" class=\"sub-menu-grid\"><li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/network/infrastructure-maps/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/backbone-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Infrastructure &amp; Maps</h2><p>The WACREN network connects and interconnects national research and education networks (NRENs) in West and Central Africa.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/network/global-ren-operations/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/gren-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Global REN Operations</h2><p>The Global Research and Education Network (GREN) is the culmination of the operation of all RENs across the World.</p></div></a></li>\n<li class=\"sub-menu-item\"><a href=\"https://wacren.net/en/network/acceptable-use-policy-2026/\"><div class=\"sub-menu-thumb\" style=\"background-image: url('https://wacren.net/wp-content/uploads/2021/03/aup-banner-min.jpg')\"></div><div class=\"sub-menu-content\"><h2>Acceptable Use Policy</h2><p>This AUP applies to all users of the WACREN network.</p></div></a></li>\n</ul>        </div>\n    </div>\n ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2020/11/F-Blac-Kenten-Hunu-cover-1024x1024.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/network/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/reseau/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/network/"
+  }
+ ]
+}

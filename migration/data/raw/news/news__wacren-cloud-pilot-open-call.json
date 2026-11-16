@@ -1,0 +1,33 @@
+{
+ "type": "news",
+ "url": "https://wacren.net/en/news/wacren-cloud-pilot-open-call/",
+ "path": "/en/news/wacren-cloud-pilot-open-call/",
+ "slug": "wacren-cloud-pilot-open-call",
+ "wpId": 1781,
+ "title": "WACREN Cloud Pilot - Open Call",
+ "description": null,
+ "ogImage": null,
+ "publishedAt": "2016-12-12T23:47:25+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": null,
+ "featuredImage": null,
+ "html": "\n\n                <p>WACREN is seeking collaborators from its NREN community for pilots of cloud and shared services hosted in the region. &nbsp; These Infrastructure as a Service (IaaS) pilots will be based on&nbsp;<a href=\"http://www.synnefo.org\">Synnefo</a>, a complete open source cloud stack written in Python that provides Compute, Network, Image, Volume and Storage services, similar to the ones offered by AWS.&nbsp;</p>\n<div>“Synnefo manages multiple&nbsp;<a href=\"http://www.ganeti.org/\">Ganeti&nbsp;</a>clusters at the backend for handling of low-level VM operations and uses&nbsp;<a href=\"https://www.synnefo.org/docs/archipelago/latest/archipelago.html#\">Archipelago</a>&nbsp;to unify cloud storage. &nbsp;To boost 3rd-party compatibility, Synnefo exposes the OpenStack APIs to users.”</div>\n<div>&nbsp;</div>\n<div><strong>Partners</strong></div>\n<div>WACREN has signed a technical collaboration agreement with&nbsp;GRNET, the Greek National Research and Education Network and developers of the Synnefo software for its expertise in setting up and organizing a IaaS cloud computing service. &nbsp;</div>\n<div>&nbsp;</div>\n<div>WACREN encourages participation of all stakeholders in the development of the NREN business model and envisages partners in the following categories. &nbsp;</div>\n<p><!--break--></p>\n<div><strong>Hosting Partners</strong></div>\n<div>RENs in West and Central Africa with reliable datacenters or in collaboration with local datacenter operators that can act as hosts. These partners will need to provide server hardware and connectivity for their clusters. &nbsp;</div>\n<div>&nbsp;</div>\n<div> WACREN has a number of collaboration agreements with datacenter operators and the minimum requirements for server clusters to guide interested RENs.</div>\n<div>&nbsp;</div>\n<div><strong>End-user Partners</strong></div>\n<div>NRENs and Campuses interested in developing reliable and easily maintained research and education e-Infrastructure. &nbsp; Examples of these include:</div>\n<ol>\n<li>Campuses or NRENs with limited resources focused on running an robust and efficient networks and exploiting the savings in having storage and computing needs provisioned on cost-efficient infrastructure in a reliable datacenter<br>&nbsp;</li>\n<li>Better resourced campuses with good infrastructure looking for disaster recovery or exploring reliable and automated ways of building infrastructure or the cost benefits and scalability of migrating to the cloud.<br>&nbsp;</li>\n<li>Scientists and researchers needing virtual environments which support test driven development, continuous integration and continuous delivery to undertake their research.</li>\n</ol>\n<div>Hosting and End-user Partners in established pilots will benefit from training in IT infrastructure automation, agile engineering processes and management and provisioning workflows that embrace the use of Infrastructure as Code (IaC) as method.&nbsp;</div>\n<div>&nbsp;</div>\n<div><strong>Knowledge Partners</strong></div>\n<div>Organisations and persons involved in global standards and reproducible models for reliable and open infrastructure for Research and Education as well as those providing training on related technologies and practices.</div>\n<div>&nbsp;</div>\n<div><strong>Next Steps</strong></div>\n<div>For more information and expression of interest, please send e-mail to secretariat@wacren.net with a brief description of your interest and requirements.</div>\n<div>&nbsp;</div>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-cloud-pilot-open-call%2F&amp;t=WACREN%20Cloud%20Pilot%20%E2%80%93%20Open%20Call\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-cloud-pilot-open-call%2F&amp;text=WACREN%20Cloud%20Pilot%20%E2%80%93%20Open%20Call\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-cloud-pilot-open-call%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=WACREN%20Cloud%20Pilot%20%E2%80%93%20Open%20Call https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-cloud-pilot-open-call%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=WACREN%20Cloud%20Pilot%20%E2%80%93%20Open%20Call&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fnews%2Fwacren-cloud-pilot-open-call%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/news/wacren-cloud-pilot-open-call/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/news/pilotes-cloud-wacren-appel-a-candidatures/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/news/wacren-cloud-pilot-open-call/"
+  }
+ ]
+}

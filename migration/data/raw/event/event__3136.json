@@ -1,0 +1,35 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/3136/",
+ "path": "/en/event/3136/",
+ "slug": "3136",
+ "wpId": 3136,
+ "title": "- WACREN",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/09/TBA-in-Botswana-01.jpg",
+ "publishedAt": "2022-09-26T15:00:21+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/09/TBA-in-Botswana-01.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p>WACREN is announcing that <a href=\"https://www.trustbroker.africa/about.html\">TrustBroker Africa</a> (TBA) will hold its second workshop from November 28 to December, 2022 in Gaborone, Botswana.</p>\n<p>This event is a computer security incident response team (CSIRT)&nbsp; training workshop and community-building event organized by WACREN in collaboration with the Open CSIRT Foundation and Cyber4Dev with the support of the AfricaConnect3 project.</p>\n<p>The training will be hosted by the Botswana Communications Regulatory Authority (<a href=\"https://www.bocra.org.bw/\">BOCRA</a>) and <a href=\"https://www.cirt.org.bw/\">BwCIRT</a>, the Computer Incident Response Team for Botswana</p>\n<p>Please see event details here – <a href=\"https://indico.wacren.net/event/146/\">https://indico.wacren.net/event/146/</a></p>\n<p>The deadline for application is <strong><span style=\"color: #ff0000;\">28 October 2022</span>.</strong></p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3136%2F&amp;t=\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3136%2F&amp;text=\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3136%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text= https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3136%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2F3136%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/09/TBA-in-Botswana-01.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/3136/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/event/3139/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/3136/"
+  }
+ ]
+}

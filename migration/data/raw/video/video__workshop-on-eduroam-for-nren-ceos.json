@@ -1,0 +1,35 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/workshop-on-eduroam-for-nren-ceos/",
+ "path": "/en/video/workshop-on-eduroam-for-nren-ceos/",
+ "slug": "workshop-on-eduroam-for-nren-ceos",
+ "wpId": 2595,
+ "title": "Workshop on eduroam for NREN CEOs",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2022/07/kFqobVGDgLQ_maxres.jpg",
+ "publishedAt": "2022-03-16T12:35:24+00:00",
+ "modifiedAt": "2022-07-06T10:33:31+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2022/07/kFqobVGDgLQ_maxres.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2022/07/kFqobVGDgLQ_maxres.jpg",
+ "html": "\n\n                <p><a href=\"https://wacren.net/\">WACREN</a>, in collaboration with <a href=\"https://www.dfn.de/en/\">DFN</a> and <a href=\"https://www.renater.fr/en\">RENATER</a>&nbsp;held a Workshop on eduroam as part of bigger plans to equip NRENs with requisite knowledge and skills to operate eduroam in their respective jurisdictions.&nbsp;The objective of the workshop is to promote&nbsp;eduroam&nbsp;as a service of relevance for NRENs and their constituency. At the end of the Workshop, participants became more aware of the potential benefits of&nbsp;eduroam&nbsp;and will be aware of the requirements to deploy&nbsp;eduroam&nbsp;at their NREN.</p>\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2022/07/kFqobVGDgLQ_maxres.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/workshop-on-eduroam-for-nren-ceos/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/video/atelier-sur-eduroam-pour-les-pdg-de-nren/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/workshop-on-eduroam-for-nren-ceos/"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "page",
+ "url": "https://wacren.net/en/media-centre/engage-newsletter/",
+ "path": "/en/media-centre/engage-newsletter/",
+ "slug": "engage-newsletter",
+ "wpId": null,
+ "title": "eNGAGE Newsletter",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2021/09/LIBSENSE-open-science-01.png",
+ "publishedAt": "2021-09-08T00:27:40+00:00",
+ "modifiedAt": "2021-11-23T11:47:19+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2021/09/LIBSENSE-open-science-01.png",
+ "featuredImage": null,
+ "html": "<div class=\"sub-hero slick-container sub-hero--with-fixed-header\">\n    <div class=\"sub-hero__wrapper slick-wrapper\">\n        <div class=\"sub-hero__slide slick-slide-na particles-container\">\n\n\n            <div class=\"sub-hero__image sub-hero__image--full sub-hero__image--overlay-2\" style=\"background-image: url(https://wacren.net/wp-content/uploads/2021/09/LIBSENSE-open-science-01.png);\">\n            </div>\n                        <div class=\"grid-container wide\">\n                <div class=\"sub-hero__content sub-hero__content--white sub-hero__content--left\">\n\n                <div class=\"breadcrumbs-container\">\n                    <div class=\"breadcrumbs-wrapper\">\n                        <ul id=\"breadcrumbs\" class=\"breadcrumbs\"><li class=\"item-home\"><a class=\"bread-link bread-home\" href=\"https://wacren.net/en/\" title=\"Home\">Home</a></li><li class=\"item-parent item-parent-626\"><a class=\"bread-parent bread-parent-626\" href=\"https://wacren.net/en/media-centre/\" title=\"Media Centre\">Media Centre</a></li><li class=\"current item-2370\">eNGAGE Newsletter</li></ul>                    </div>\n                </div>\n                <!-- /.breadcrumb-container -->\n                    <div class=\"sub-hero__title with-border\">\n                        <h1 class=\"w600 page-header\">\n                            eNGAGE Newsletter                        </h1>\n                    </div>\n                    <!-- /.sub-hero__title -->\n                    <div class=\"sub-hero__subtitle\">\n                                                    <p class=\"no-marg lead\"></p>\n                                            </div>\n                    <!-- /.sub-hero_subtitle -->\n\n                </div>\n                <!-- /.sub-hero-content -->\n            </div>\n            <!-- /.grid-container -->\n        </div>\n        <!-- /.sub-hero__slide -->\n    </div>\n    <!-- /.sub-hero__wrapper -->\n</div>\n    <!-- /.sub-hero -->\n\n<section class=\"\">\n\t\t\t\t\t\t\t<div class=\"grid-container\">\n\t\t<div class=\" grid-x\">\n\t\t\t<div class=\" cell\">\n\t<div class=\"fl-module fl-module-rich-text fl-node-6138075641370\" data-node=\"6138075641370\">\n\t\t<div class=\"fl-module fl-module-rich-text fl-rich-text fl-node-6138075641370\" data-node=\"6138075641370\">\n\t<p>test</p>\n</div>\n</div>\n</div>\n\t</div>\n\t\t</div>\n</section>\n<div class=\"kavabase-wrapper section\">\n    <div class=\"grid-container wide container--overlap\">\n        <div class=\" news-section\">\n            <div class=\"news-index-grid news-grid grid-x grid-margin-x grid-margin-y large-up-2 xxlarge-up-3\">\n                            </div>\n            <div class=\"padd-all-s f-book p-t-60\">\n                            </div>\n            \n\n\n        </div>\n    </div>\n</div>\n",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2021/09/LIBSENSE-open-science-01.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/media-centre/engage-newsletter/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/centre-des-medias/engage-newsletter/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/media-centre/engage-newsletter/"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "type": "event",
+ "url": "https://wacren.net/en/event/ubuntunet-connect-2013/",
+ "path": "/en/event/ubuntunet-connect-2013/",
+ "slug": "ubuntunet-connect-2013",
+ "wpId": 1583,
+ "title": "UbuntuNet-Connect 2013",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2015/09/UA-logo-01-new.jpg",
+ "publishedAt": "2013-10-18T12:40:34+00:00",
+ "modifiedAt": "2022-07-04T13:51:10+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2015/09/UA-logo-01-new.jpg",
+ "featuredImage": null,
+ "html": "\n\n                <p><span style=\"color: #494949; font-family: Arial, sans-serif; line-height: 20px; background-color: #ffffff;\">UbuntuNet-Connect is the Annual Conference of UbuntuNet Alliance that focuses on research and education networking activities in Africa. It is organized by UbuntuNet Alliance and hosted by member NRENs. The Conference brings together practitioners in the research and education networking community, researchers, policy makers, academicians, connectivity providers, and a pool of expertise from across Africa and beyond. In previous years, the conference has attracted sponsorship from leading commercial companies and service providers.</span></p>\n<p>http://www.ubuntunet.net/uc2013</p>\n<div class=\"meks_ess layout-1-1 rectangle no-labels solid\"><a href=\"#\" class=\"meks_ess-item socicon-facebook\" data-url=\"http://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fubuntunet-connect-2013%2F&amp;t=UbuntuNet-Connect%202013\"><span>Facebook</span></a><a href=\"#\" class=\"meks_ess-item socicon-twitter\" data-url=\"http://twitter.com/intent/tweet?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fubuntunet-connect-2013%2F&amp;text=UbuntuNet-Connect%202013\"><span>X</span></a><a href=\"#\" class=\"meks_ess-item socicon-linkedin\" data-url=\"https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fubuntunet-connect-2013%2F\"><span>LinkedIn</span></a><a href=\"https://api.whatsapp.com/send?text=UbuntuNet-Connect%202013 https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fubuntunet-connect-2013%2F\" class=\"meks_ess-item socicon-whatsapp prevent-share-popup\"><span>WhatsApp</span></a><a href=\"mailto:?subject=UbuntuNet-Connect%202013&amp;body=https%3A%2F%2Fwacren.net%2Fen%2Fevent%2Fubuntunet-connect-2013%2F\" class=\"meks_ess-item  socicon-mail prevent-share-popup \"><span>Email</span></a></div>            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2015/09/UA-logo-01-new.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/event/ubuntunet-connect-2013/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/event/ubuntunet-connect-2013/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/event/ubuntunet-connect-2013/"
+  }
+ ]
+}

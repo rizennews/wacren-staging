@@ -1,0 +1,39 @@
+{
+ "type": "job",
+ "url": "https://wacren.net/en/about-us/careers/systems-security-engineer/",
+ "path": "/en/about-us/careers/systems-security-engineer/",
+ "slug": "systems-security-engineer",
+ "wpId": 5916,
+ "title": "Systems & Security Engineer",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2026/05/9dd645f6-0c74-4e71-a074-39dad8a1d958-2026-05-11.png",
+ "publishedAt": "2026-05-11T09:20:42+00:00",
+ "modifiedAt": "2026-05-11T09:32:05+00:00",
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2026/05/9dd645f6-0c74-4e71-a074-39dad8a1d958-2026-05-11.png",
+ "featuredImage": null,
+ "html": "\n                <div class=\"grid-x grid-margin-x\">\n                    <div class=\"cell\">\n                        <p>WACREN is recruiting a Systems &amp; Security Engineer to strengthen the operation, reliability, and security of its shared digital infrastructure serving research and education communities across West and Central Africa.<br>\nThis is a hands-on, mid-level role focused on running production systems, including WACREN’s Proxmox-based virtualisation clusters, while reinforcing baseline cybersecurity practices. You will expand a currently lean sysops team, taking direct responsibility for stabilising and operating core infrastructure.</p>\n<p>&nbsp;</p>\n<h3><strong>Role Summary</strong></h3>\n<p>You will be responsible for the day-to-day operation of WACREN’s infrastructure, including clustered virtualisation environments, distributed storage, and cloud services, while contributing to foundational security controls. Alongside infrastructure operations, you will support flagship services such as identity federation, repository hosting, and open science platforms.<br>\nThis role requires someone who can own and operate real systems, not just design them.</p>\n<p>&nbsp;</p>\n<h3><strong>Key Responsibilities</strong></h3>\n<h4><strong>Infrastructure &amp; Systems Operations</strong></h4>\n<p>● Administer Linux-based infrastructure across VMs, containers, and network services<br>\n● Operate and maintain Proxmox/KVM virtualisation clusters, including node management, clustering, and HA configurations<br>\n● Manage distributed storage systems (e.g. Ceph), backups, and disaster recovery processes<br>\n● Perform system hardening, patching, monitoring, and performance tuning<br>\n● Troubleshoot incidents across production environments</p>\n<p>&nbsp;</p>\n<p><strong>Cloud &amp; Platform Engineering</strong></p>\n<ul>\n<li>Support and evolve WACREN Cloud infrastructure, including provisioning, scaling, and lifecycle management</li>\n<li>Contribute to hybrid infrastructure design (on-prem + cloud integration)</li>\n<li>Implement automation using infrastructure-as-code and CI/CD pipelines</li>\n<li>Improve reliability, fault tolerance, and service delivery</li>\n</ul>\n<p><strong>Security Operations (Baseline)</strong></p>\n<ul>\n<li>Implement system-level security controls across infrastructure and services</li>\n<li>Support vulnerability scanning, patch management, and remediation tracking</li>\n<li>Contribute to logging, monitoring, and incident response workflows</li>\n<li>Assist in defining and enforcing operational security practices</li>\n</ul>\n<p><strong>Operational Support</strong></p>\n<ul>\n<li>Respond to incidents and support requests with clear prioritisation</li>\n<li>Maintain documentation, runbooks, and system inventories</li>\n<li>Identify recurring issues and implement structural fixes</li>\n</ul>\n<h3><strong>Requirements</strong></h3>\n<ul>\n<li>3–5 years experience in Linux systems administration and infrastructure operations</li>\n<li>Hands-on experience with Proxmox, KVM, or similar virtualisation platforms</li>\n<li>Experience with clustered environments and distributed storage (e.g. Ceph)</li>\n<li>Familiarity with containers (Docker) and networking fundamentals</li>\n<li>Exposure to cloud platforms or private cloud environments</li>\n<li>Working knowledge of automation tools (Ansible, Bash, Python)</li>\n<li>Understanding of system hardening and baseline security practices</li>\n</ul>\n<h4><strong>What This Role Offers</strong></h4>\n<ul>\n<li>Direct responsibility for core infrastructure powering regional research and education services</li>\n<li>Hands-on experience with clustered virtualisation and private cloud operations at scale</li>\n<li>Exposure to identity federation, repository hosting, and open science platforms</li>\n<li>Opportunity to shape WACREN’s foundational security posture</li>\n<li>Collaboration with a distributed, mission-driven technical team</li>\n</ul>\n<h3><strong>Engagement Details</strong></h3>\n<ul>\n<li>Duration: 24 months, renewable</li>\n<li>Location: Remote or WACREN Office (within WACREN member countries)</li>\n<li>Compensation: Competitive, based on experience</li>\n</ul>\n<h3><strong>How to Apply</strong></h3>\n<p>Send your application to <strong>vacancy@wacren.net</strong> with subject:<br>\n<strong>Systems &amp; Security Engineer – &lt;Your Name&gt;</strong></p>\n<p>Deadline: <strong>May 29, 2026</strong></p>\n<p>Include:</p>\n<ul>\n<li>CV</li>\n<li>Cover letter (max. 500 words)</li>\n<li>Two professional references</li>\n</ul>\n<h3><strong>Selection Process</strong></h3>\n<ul>\n<li>Technical assessment (practical, infrastructure-focused)</li>\n<li>Interview (scenario-based, operations-heavy)</li>\n</ul>\n<p>Applications will be reviewed on a rolling basis; shortlisted candidates will be interviewed.</p>\n<p><strong>Why Apply?</strong></p>\n<p>This role offers a unique opportunity to operate and enhance mission-critical network infrastructure serving research and education institutions across Africa, while building advanced technical expertise and contributing to regional digital transformation.</p>\n                                            </div>\n                </div>\n\n\n\n            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2026/05/9dd645f6-0c74-4e71-a074-39dad8a1d958-2026-05-11.png"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/about-us/careers/systems-security-engineer/"
+  },
+  {
+   "lang": "fr",
+   "url": "https://wacren.net/fr/about-us/careers/ingenieur-systemes-et-securite/"
+  },
+  {
+   "lang": "pt-pt",
+   "url": "https://wacren.net/pt-pt/about-us/careers/engenheiro-de-sistemas-e-seguranca/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/about-us/careers/systems-security-engineer/"
+  }
+ ]
+}

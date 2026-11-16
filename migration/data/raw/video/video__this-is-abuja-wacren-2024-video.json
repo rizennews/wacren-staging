@@ -1,0 +1,32 @@
+{
+ "type": "video",
+ "url": "https://wacren.net/en/video/this-is-abuja-wacren-2024-video/",
+ "path": "/en/video/this-is-abuja-wacren-2024-video/",
+ "slug": "this-is-abuja-wacren-2024-video",
+ "wpId": 3616,
+ "title": "This is Abuja! WACREN 2024 Video",
+ "description": null,
+ "ogImage": "https://wacren.net/wp-content/uploads/2023/12/WACREN-2024-poster-new-scaled.jpg",
+ "publishedAt": "2023-12-22T21:23:48+00:00",
+ "modifiedAt": null,
+ "template": null,
+ "tags": [],
+ "terms": [],
+ "heroImage": "https://wacren.net/wp-content/uploads/2023/12/WACREN-2024-poster-new-scaled.jpg",
+ "featuredImage": "https://wacren.net/wp-content/uploads/2023/12/WACREN-2024-poster-new-1024x576.jpg",
+ "html": "\n\n                            ",
+ "media": [
+  "https://wacren.net/wp-content/uploads/2023/12/WACREN-2024-poster-new-scaled.jpg",
+  "https://wacren.net/wp-content/uploads/2023/12/WACREN-2024-poster-new-1024x576.jpg"
+ ],
+ "alternates": [
+  {
+   "lang": "en",
+   "url": "https://wacren.net/en/video/this-is-abuja-wacren-2024-video/"
+  },
+  {
+   "lang": "x-default",
+   "url": "https://wacren.net/en/video/this-is-abuja-wacren-2024-video/"
+  }
+ ]
+}
