@@ -35,7 +35,7 @@ export async function Header({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-50 bg-white shadow-sm [--header-h:6.35rem]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2">{d.nav.skip}</a>
       <div data-topbar className="bg-navy">
-        <Container className="flex h-9 items-center justify-end gap-1">
+        <Container className="flex min-h-9 flex-wrap items-center justify-end gap-1 [&_ul]:flex-wrap [&_ul]:justify-end">
           <SocialLinks links={social} label={d.nav.social} newTab={d.nav.newTab} names={{ ...BRAND_NAMES, photos: d.nav.photos, video: d.nav.videos }} />
           {Object.values(social).some(Boolean) && <span aria-hidden className="mx-1.5 h-4 w-px bg-white/25" />}
           <AccessibilityMenu labels={d.a11y} />

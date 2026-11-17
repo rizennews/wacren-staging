@@ -64,13 +64,13 @@ export function PageHero({ title, intro, crumbs, locale, d, image }: { title: st
   );
 }
 
-export function Section({ title, action, children, tone, id }: { title?: ReactNode; action?: ReactNode; children: ReactNode; tone?: 'muted'; id?: string }) {
+export function Section({ title, action, children, tone, id, intro }: { intro?: string; title?: ReactNode; action?: ReactNode; children: ReactNode; tone?: 'muted'; id?: string }) {
   return (
-    <section id={id} className={cx('py-12 sm:py-16', tone === 'muted' && 'bg-[var(--steadymeet-workspace-secondary)]')}>
+    <section id={id} className={cx('py-14 sm:py-20', tone === 'muted' && 'bg-[var(--steadymeet-workspace-secondary)]')}>
       <Container>
         {(title || action) && (
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-            {title && <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">{title}</h2>}
+            {title && <div><span aria-hidden className="mb-4 block h-1 w-10 rounded-full bg-gold" /><h2 className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{title}</h2>{intro && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{intro}</p>}</div>}
             {action}
           </div>
         )}
@@ -82,7 +82,7 @@ export function Section({ title, action, children, tone, id }: { title?: ReactNo
 
 export function ButtonLink({ href, children, variant = 'primary', className }: { href: string; children: ReactNode; variant?: 'primary' | 'light' | 'outline'; className?: string }) {
   const v = variant === 'primary' ? 'bg-brand text-white hover:bg-brand-dark' : variant === 'light' ? 'bg-white text-navy hover:bg-sky' : 'border border-line bg-white text-ink hover:border-brand hover:text-brand-text';
-  return <Link href={href} {...extProps(href)} className={cx('inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition', v, className)}>{children}</Link>;
+  return <Link href={href} {...extProps(href)} className={cx('inline-flex items-center justify-center min-h-11 gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition', v, className)}>{children}</Link>;
 }
 
 export function Empty({ children }: { children: ReactNode }) {

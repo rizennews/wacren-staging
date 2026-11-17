@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { EventCard, FeatureCard, Grid, MemberCard, NewsCard } from '@/components/cards';
+import { ArrowRight, Network, Users, BookOpen } from 'lucide-react';
+import { EventCard, FeatureCard, Grid, NewsCard, VideoCard } from '@/components/cards';
 import { HERO_DEFAULTS, HeroCarousel, type HeroConfig, type HeroSlideData } from '@/components/HeroCarousel';
 import { MembersCarousel } from '@/components/MembersCarousel';
 import { ButtonLink, Container, Cover, Section } from '@/components/ui';
+import { ServicesShowcase } from '@/components/ServicesShowcase';
 import { StatsStrip } from '@/components/StatsStrip';
 import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
 import { apiGet, list, textOf } from '@/lib/api';
-import { getDict, isLocale, lp, LOCALES, type Locale } from '@/lib/i18n';
-import { embedUrl, hrefFor } from '@/lib/routes';
-import { NewsCarousel } from '@/components/NewsCarousel';
+import { getDict, isLocale, lp, LOCALES, fmtDate, type Locale } from '@/lib/i18n';
+import { hrefFor } from '@/lib/routes';
 import { SITE_URL } from '@/lib/api';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     list('videos', locale, { limit: 2 }),
     list('events', locale, { limit: 4, when: 'upcoming' }),
     list('events', locale, { limit: 4 }),
-    list('pages', locale, { parent: 'services', limit: 6 }),
+    list('pages', locale, { parent: 'services', limit: 30 }),
     list('programmes', locale, { limit: 3 }),
     list('projects', locale, { limit: 12 }),
     list('members', locale, { kind: 'member', limit: 30 }),
@@ -72,37 +72,39 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
+      <nav aria-label={d.search.quick} className="border-b border-line bg-white">
+        <Container><ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+          {[
+            { href: '/services', title: d.home.servicesPath, text: d.home.servicesHint, Icon: Network },
+            { href: '/community/members', title: d.home.membersPath, text: d.home.membersHint, Icon: Users },
+            { href: '/media-centre/resources', title: d.home.resourcesPath, text: d.home.resourcesHint, Icon: BookOpen },
+          ].map(({ href, title, text, Icon }) => <li key={href}><Link href={lp(locale, href)} className="group flex h-full items-start gap-4 rounded-lg px-3 py-6 transition hover:bg-sky md:px-5 md:py-8">
+            <Icon aria-hidden className="mt-1 h-6 w-6 shrink-0 text-brand-text" /><div className="flex-1"><span className="flex items-center justify-between gap-2 font-semibold text-navy">{title}<ArrowRight aria-hidden className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" /></span><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></div>
+          </Link></li>)}
+        </ul></Container>
+      </nav>
+
       {stats.length > 0 && (
-        <section aria-label={d.home.impact} className="border-b border-line bg-white py-10 sm:py-12"><Container><StatsStrip items={stats} /></Container></section>
+        <section aria-label={d.home.impact} className="border-b border-line bg-[var(--steadymeet-workspace-secondary)] py-9"><Container><StatsStrip items={stats} /></Container></section>
       )}
 
-      {services.data.length > 0 && (
-        <Section title={d.home.whatWeDo} action={<Link href={lp(locale, '/services')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
-          <Grid>{services.data.slice(0, 6).map((s) => <FeatureCard key={s.id} e={s} href={hrefFor('pages', locale, s)} />)}</Grid>
-        </Section>
-      )}
+      {services.data.length > 0 && <ServicesShowcase services={services.data} locale={locale} />}
 
-      <Section tone="muted" title={d.home.latestNews} action={<Link href={lp(locale, '/media-centre/news')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
-          <NewsCarousel label={d.home.latestNews} goTo={d.hero.goTo}>{news.data.map((n) => <NewsCard key={n.id} e={n} locale={locale} />)}</NewsCarousel>
-          {videos.data.length > 0 && (
-            <div className="space-y-5">
-              {videos.data.map((v) => {
-                const embed = embedUrl(v.videoUrl);
-                return embed ? (
-                  <figure key={v.id}>
-                    <div className="aspect-video overflow-hidden rounded-xl bg-navy shadow-md"><iframe src={embed} title={v.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="h-full w-full" /></div>
-                    <figcaption className="mt-2 line-clamp-1 text-sm font-medium text-navy">{v.title}</figcaption>
-                  </figure>
-                ) : null;
-              })}
-            </div>
-          )}
+      {news.data.length > 0 && <Section tone="muted" title={d.home.latestNews} intro={d.home.newsIntro} action={<ButtonLink href={lp(locale, '/media-centre/news')} variant="outline">{d.common.viewAll}<ArrowRight aria-hidden className="h-4 w-4" /></ButtonLink>}>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <NewsCard e={news.data[0]} locale={locale} />
+          <div className="divide-y divide-line">
+            {news.data.slice(1, 4).map((n) => <article key={n.id} className="py-5 first:pt-0 last:pb-0"><Link href={hrefFor('news', locale, n)} className="group flex items-start gap-5 rounded-lg">
+              <div className="min-w-0 flex-1"><time dateTime={n.publishedAt ?? undefined} className="text-xs font-semibold text-brand-text">{fmtDate(n.publishedAt, locale)}</time><h3 className="mt-2 text-lg font-semibold leading-snug text-navy group-hover:text-brand-text">{n.title}</h3>{n.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{textOf(n.excerpt)}</p>}</div>
+              {n.coverImage && <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg sm:h-28 sm:w-32"><Cover media={n.coverImage} /></div>}
+            </Link></article>)}
+          </div>
         </div>
-      </Section>
+        {videos.data.length > 0 && <div className="mt-10 border-t border-line pt-8"><div className="mb-5 flex items-center justify-between"><h3 className="text-lg font-semibold text-navy">{d.nav.videos}</h3><Link href={lp(locale, '/media-centre/videos')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link></div><div className="grid max-w-3xl gap-6 sm:grid-cols-2">{videos.data.map((v) => <VideoCard key={v.id} e={v} locale={locale} />)}</div></div>}
+      </Section>}
 
       {events.data.length > 0 && (
-        <Section title={d.home.latestEvents} action={<Link href={lp(locale, '/media-centre/events')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+        <Section title={upcoming.data.length ? d.home.upcomingEvents : d.home.recentEvents} action={<Link href={lp(locale, '/media-centre/events')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{events.data.map((e) => <EventCard key={e.id} e={e} locale={locale} />)}</div>
         </Section>
       )}
@@ -125,6 +127,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             items={members.data.filter((m) => m.logo).map((m) => ({ id: m.id, name: m.name ?? '', href: hrefFor('members', locale, m), logo: m.logo!.url }))} />
         </Section>
       )}
+      <section className="bg-sky py-12 sm:py-16"><Container className="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{d.home.connectTitle}</h2><p className="mt-3 max-w-2xl text-muted">{d.home.connectText}</p></div><ButtonLink href={lp(locale, '/contact')} className="shrink-0">{d.footer.getInTouch}<ArrowRight aria-hidden className="h-4 w-4" /></ButtonLink></Container></section>
     </>
   );
 }

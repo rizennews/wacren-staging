@@ -41,7 +41,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="flex min-h-screen flex-col">
         <Script id="a11y-init" strategy="beforeInteractive">{A11Y_INIT_SCRIPT}</Script>
         <Header locale={locale} />
-        <main id="main" className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1">{children}</main>
         <Footer locale={locale} />
         <ScrollReveal />
         <LinkPreviews />

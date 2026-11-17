@@ -53,11 +53,11 @@ export function SubscribeForm({ d, locale, dark }: { d: Dict; locale: string; da
   };
   if (state === 'sent') return <p role="status" className={dark ? 'font-medium text-white' : 'font-medium text-navy'}>✓ {d.forms.subscribed}</p>;
   return (
-    <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-2 sm:flex-row">
+    <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-2 sm:flex-row sm:flex-wrap">
       <label className="sr-only" htmlFor={`sub-${dark ? 'f' : 'h'}`}>{d.forms.email}</label>
-      <Input id={`sub-${dark ? 'f' : 'h'}`} name="email" type="email" required placeholder={d.forms.emailPlaceholder} autoComplete="email" />
+      <Input className="min-w-0 sm:flex-1" id={`sub-${dark ? 'f' : 'h'}`} name="email" type="email" required placeholder={d.forms.emailPlaceholder} autoComplete="email" />
       <Button type="submit" disabled={state === 'sending'} className="shrink-0">{d.forms.subscribe}</Button>
-      {state === 'error' && <p role="alert" className="text-sm text-danger-text sm:hidden">{d.forms.error}</p>}
+      {state === 'error' && <p role="alert" className="w-full rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger-text">{d.forms.error}</p>}
     </form>
   );
 }

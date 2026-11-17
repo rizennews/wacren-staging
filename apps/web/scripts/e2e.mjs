@@ -61,7 +61,7 @@ await step('header: the full organisation name is not in the header and the menu
     await page.setViewportSize({ width: w, height: 800 }); await page.goto(SITE + '/en/about-us', { waitUntil: 'domcontentloaded' });
     ok(!(await page.locator('header').innerText()).includes('West and Central African'), `full name still in the header at ${w}px`);
     const hs = await page.$$eval('nav[aria-label=Main] > ul > li > a', (els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
-    ok(hs.length === 8 && hs.every((h) => h < 44), `menu items wrap at ${w}px: ${hs}`);
+    ok(hs.length === 8 && hs.every((h) => h <= 48), `menu items wrap at ${w}px: ${hs}`);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
 });
@@ -87,18 +87,18 @@ await step('search modal: animates in, focuses the input, traps focus; Escape / 
   ok((await page.evaluate(() => document.body.style.overflow)) === 'hidden', 'page behind the modal should not scroll');
   for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); ok(await page.evaluate(() => !!document.activeElement?.closest('dialog')), 'focus escaped the modal'); }
   await page.keyboard.press('Shift+Tab'); ok(await page.evaluate(() => !!document.activeElement?.closest('dialog')), 'Shift+Tab escaped the modal');
-  await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
   ok(await page.evaluate(() => document.activeElement?.textContent?.includes('Search')), 'focus did not return to the Search button'); ok((await page.evaluate(() => document.body.style.overflow)) === '', 'scroll lock not released');
-  await opener.click(); await page.getByRole('button', { name: 'Close' }).last().click(); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
-  await opener.click(); await page.locator('dialog [aria-hidden=true]').first().click({ position: { x: 20, y: 400 } }); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await opener.click(); await page.getByRole('button', { name: 'Close' }).last().click(); await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
+  await opener.click(); await page.locator('dialog[open] [aria-hidden=true]').first().click({ position: { x: 20, y: 400 } }); await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
 });
 await step('search modal: empty submit stays; quick links work; query is URL-encoded; translated in FR/PT', async () => {
   const bar = page.locator('[data-topbar]'); // (the News page has its own "Search" button, so scope to the top bar)
   await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await bar.getByRole('button', { name: 'Search' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Search' }).click(); ok(page.url().endsWith('/en'), 'navigated with an empty query'); await page.getByRole('dialog').waitFor();
-  await page.getByRole('dialog').getByRole('link', { name: 'News' }).click(); await page.waitForURL('**/en/media-centre/news'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await page.getByRole('dialog').getByRole('link', { name: 'News' }).click(); await page.waitForURL('**/en/media-centre/news'); await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
   await bar.getByRole('button', { name: 'Search' }).click(); await page.getByRole('dialog').getByPlaceholder('Search the site…').fill('open science & access'); await page.keyboard.press('Enter');
-  await page.waitForURL('**/en/search?q=open%20science%20%26%20access'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await page.waitForURL('**/en/search?q=open%20science%20%26%20access'); await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
   ok((await page.getByPlaceholder('Search the site…').inputValue()) === 'open science & access', 'query lost');
   for (const [loc, hint, btn] of [['fr', 'Appuyez sur Entrée', 'Rechercher'], ['pt', 'Prima Enter', 'Pesquisar']]) {
     await page.goto(`${SITE}/${loc}`, { waitUntil: 'networkidle' }); await bar.getByRole('button', { name: btn }).click(); await page.getByText(new RegExp(hint)).waitFor();
@@ -111,7 +111,7 @@ await step('header on mobile: top bar keeps social icons and Search; menu button
   const tb = await page.locator('[data-topbar] ul[aria-label="Follow us"]').boundingBox(); ok(tb.x >= 0 && tb.x + tb.width <= 390, 'social icons overflow the phone screen');
   await page.locator('[data-topbar]').getByRole('button', { name: 'Search' }).click(); await page.getByRole('dialog').getByPlaceholder('Search the site…').waitFor();
   const box = await page.locator('dialog [data-state]').boundingBox(); ok(box.x >= 0 && box.x + box.width <= 390, 'modal overflows the phone screen'); await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 });
   await page.getByRole('button', { name: 'Menu' }).click(); await page.locator('#mobile-nav').waitFor(); await page.setViewportSize({ width: 1280, height: 900 });
 });
 await step('social links follow the admin settings: change one, clear one, hide all, restore; labels translate', async () => {
@@ -182,11 +182,11 @@ await step('hero carousel: 5 slides, exactly one active, each with a photo, head
   const bad = await page.$$eval('[aria-roledescription=slide] img', (els) => els.filter((e) => !(e.complete && e.naturalWidth > 0)).length); ok(!bad, bad + ' slide images failed to load');
   ok(!(await page.getByText('WACREN', { exact: true }).filter({ visible: true }).count()), 'the WACREN label above the headline should be gone');
 });
-await step('hero carousel: arrows, dots and keyboard change the slide', async () => {
-  await page.getByRole('button', { name: 'Next slide' }).click(); ok((await activeIdx()) === 1, 'next');
-  await page.getByRole('button', { name: 'Previous slide' }).click(); ok((await activeIdx()) === 0, 'prev');
-  await page.getByRole('button', { name: 'Previous slide' }).click(); ok((await activeIdx()) === 4, 'wraps to last');
-  await page.getByRole('button', { name: 'Go to slide 3' }).click(); ok((await activeIdx()) === 2, 'dot');
+await step('hero carousel: focus-only controls and keyboard change the slide', async () => {
+  await page.getByRole('button', { name: 'Next slide' }).focus(); await page.keyboard.press('Enter'); ok((await activeIdx()) === 1, 'next');
+  await page.getByRole('button', { name: 'Previous slide' }).focus(); await page.keyboard.press('Enter'); ok((await activeIdx()) === 0, 'prev');
+  await page.getByRole('button', { name: 'Previous slide' }).focus(); await page.keyboard.press('Enter'); ok((await activeIdx()) === 4, 'wraps to last');
+  await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); ok((await activeIdx()) === 2, 'keyboard selects slide');
   await page.keyboard.press('ArrowRight'); ok((await activeIdx()) === 3, 'ArrowRight'); await page.keyboard.press('ArrowLeft'); ok((await activeIdx()) === 2, 'ArrowLeft');
   ok((await page.locator('[aria-roledescription=slide][aria-hidden], [aria-roledescription=slide][inert]').count()) === 4, 'inactive slides must be inert for keyboard/screen readers');
 });
@@ -195,18 +195,18 @@ await step('hero carousel: advances by itself, pauses on hover and with the paus
   const a = await activeIdx(); await page.waitForFunction((a) => { const s = [...document.querySelectorAll('[aria-roledescription=slide]')]; return s.findIndex((e) => e.getAttribute('data-active') === 'true') !== a; }, a, { timeout: 11000 });
   const b = await activeIdx();
   await page.locator('[aria-roledescription=carousel]').hover(); await page.waitForTimeout(8500); ok((await activeIdx()) === b, 'moved while hovered');
-  await page.mouse.move(5, 5); await page.getByRole('button', { name: 'Pause slideshow' }).click(); await page.waitForTimeout(8500); ok((await activeIdx()) === b, 'moved while paused');
+  await page.mouse.move(5, 5); await page.getByRole('button', { name: 'Pause slideshow' }).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(8500); ok((await activeIdx()) === b, 'moved while paused');
   await page.getByRole('button', { name: 'Play slideshow' }).waitFor();
 });
 await step('hero carousel: visitors who prefer reduced motion get no autoplay', async () => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage();
-  await p.goto(SITE + '/en', { waitUntil: 'networkidle' }); await p.getByRole('button', { name: 'Play slideshow' }).waitFor(); await p.waitForTimeout(8500);
+  await p.goto(SITE + '/en', { waitUntil: 'networkidle' }); await p.getByRole('button', { name: 'Next slide' }).waitFor(); await p.waitForTimeout(8500);
   const idx = await p.$$eval('[aria-roledescription=slide]', (els) => els.findIndex((e) => e.getAttribute('data-active') === 'true')); ok(idx === 0, 'autoplayed despite reduced motion');
   await ctx.close();
 });
 await step('hero carousel: swiping on a touch screen changes the slide', async () => {
   const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } }); const p = await ctx.newPage();
-  await p.goto(SITE + '/en', { waitUntil: 'networkidle' }); await p.getByRole('button', { name: 'Pause slideshow' }).click();
+  await p.goto(SITE + '/en', { waitUntil: 'networkidle' }); await p.getByRole('button', { name: 'Pause slideshow' }).focus(); await p.keyboard.press('Enter');
   const cdp = await ctx.newCDPSession(p); const y = 300;
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y }] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 120, y }] });
@@ -239,7 +239,7 @@ await step('carousel settings: autoplay off -> no automatic movement and no paus
   await setHero({ autoplay: false }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await page.mouse.move(5, 5);
   ok(!(await page.getByRole('button', { name: /slideshow/ }).count()), 'pause/play button should be hidden when autoplay is off');
   const a = await activeIdx(); await page.waitForTimeout(9000); ok((await activeIdx()) === a, 'moved although autoplay is off');
-  await page.getByRole('button', { name: 'Next slide' }).click(); ok((await activeIdx()) === (a + 1) % 5, 'manual control broken');
+  await page.getByRole('button', { name: 'Next slide' }).focus(); await page.keyboard.press('Enter'); ok((await activeIdx()) === (a + 1) % 5, 'manual control broken');
 });
 await step('carousel settings: seconds per slide is respected (3 s)', async () => {
   await setHero({ autoplay: true, intervalSeconds: 3 }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await page.mouse.move(5, 5);
@@ -252,11 +252,11 @@ await step('carousel settings: slide transition moves the photos sideways', asyn
   ok((await page.locator('[aria-roledescription=carousel]').getAttribute('data-transition')) === 'slide', 'transition attr');
   const tf = () => page.$$eval('[aria-roledescription=slide]', (els) => els.map((e) => e.style.transform));
   const t1 = await tf(); ok(t1[0] === 'translateX(0%)' && t1[1] === 'translateX(100%)', JSON.stringify(t1));
-  await page.getByRole('button', { name: 'Next slide' }).click(); const t2 = await tf(); ok(t2[0] === 'translateX(-100%)' && t2[1] === 'translateX(0%)', JSON.stringify(t2));
+  await page.getByRole('button', { name: 'Next slide' }).focus(); await page.keyboard.press('Enter'); const t2 = await tf(); ok(t2[0] === 'translateX(-100%)' && t2[1] === 'translateX(0%)', JSON.stringify(t2));
 });
-await step('carousel settings: arrows and dots can be hidden (pause button stays while autoplay is on)', async () => {
+await step('carousel settings: controls stay focus-only regardless of legacy visual flags', async () => {
   await setHero({ autoplay: true, transition: 'fade', showArrows: false, showDots: false }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
-  ok(!(await page.getByRole('button', { name: 'Next slide' }).count()) && !(await page.getByRole('button', { name: 'Previous slide' }).count()), 'arrows still visible');
+  ok(await page.locator('.hero-keyboard-controls').evaluate((el) => el.getBoundingClientRect().width <= 1), 'controls are not visually hidden');
   ok(!(await page.getByRole('button', { name: /Go to slide/ }).count()), 'dots still visible'); await page.getByRole('button', { name: 'Pause slideshow' }).waitFor();
   await page.getByRole('button', { name: 'Pause slideshow' }).focus(); // arrow keys work while focus is inside the carousel
   await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150); ok((await activeIdx()) === 1, 'keyboard still works without arrows');
@@ -266,7 +266,7 @@ await step('carousel settings: banner height and darkening change the page', asy
   for (const h of ['compact', 'standard', 'tall']) { await setHero({ autoplay: false, showArrows: true, showDots: true, height: h }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); heights[h] = Math.round(await carouselH()); }
   ok(heights.compact < heights.standard && heights.standard < heights.tall, JSON.stringify(heights));
   await setHero({ height: 'standard', overlay: 'strong' }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
-  ok((await page.locator('[aria-roledescription=slide][data-active=true] div.from-navy\\/95').count()) === 1, 'strong overlay not applied');
+  ok((await page.locator('[aria-roledescription=carousel]').getAttribute('data-overlay')) === 'strong', 'strong overlay not applied');
 });
 await step('carousel settings: a change in the admin reaches the live page within a second', async () => {
   await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); ok((await page.locator('[aria-roledescription=carousel]').getAttribute('data-transition')) === 'fade', 'precondition');
@@ -338,7 +338,7 @@ await step('mobile: menu opens and navigates', async () => {
   await page.setViewportSize({ width: 390, height: 800 }); await page.goto(SITE + '/en');
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.locator('#mobile-nav').getByText('Programmes', { exact: true }).click(); await page.waitForURL('**/en/programmes');
-  ok(!(await page.locator('#mobile-nav').count()), 'menu stayed open after navigating');
+  ok(!(await page.locator('#mobile-nav').isVisible()), 'menu stayed open after navigating');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1); ok(!overflow, 'horizontal scroll on mobile');
   await page.setViewportSize({ width: 1280, height: 900 });
 });

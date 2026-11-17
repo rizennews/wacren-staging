@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 export interface StatData { value: number; suffix: string; label: string }
 
 function Counter({ value, suffix, run }: { value: number; suffix: string; run: boolean }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   useEffect(() => {
     if (!run) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(value); return; }
@@ -20,7 +20,7 @@ function Counter({ value, suffix, run }: { value: number; suffix: string; run: b
     return () => cancelAnimationFrame(raf);
   }, [run, value]);
   // the real number is always in the text for screen readers and no-JS visitors; the animated one is decorative
-  return <><span className="sr-only">{value.toLocaleString('en')}{suffix}</span><span aria-hidden>{(run ? n : 0).toLocaleString('en')}{suffix}</span></>;
+  return <><span className="sr-only">{value.toLocaleString('en')}{suffix}</span><span aria-hidden>{(run ? n : value).toLocaleString('en')}{suffix}</span></>;
 }
 
 /** Row of impact numbers that count up the first time they scroll into view. Edited in the admin: Settings -> Impact numbers. */

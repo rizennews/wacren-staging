@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Play, MapPin, Calendar, FileDown, Briefcase } from 'lucide-react';
+import { Play, MapPin, Calendar, FileDown, Briefcase, ArrowUpRight, Network, Server, ShieldCheck, GraduationCap, Activity, Radio } from 'lucide-react';
 import { textOf, type Entry } from '@/lib/api';
 import { fmtDate, type Dict, type Locale } from '@/lib/i18n';
 import { embedUrl, hrefFor } from '@/lib/routes';
@@ -62,13 +62,17 @@ export function MemberCard({ e, locale, d }: { e: Entry; locale: Locale; d: Dict
   );
 }
 
-export function FeatureCard({ e, href }: { e: Entry; href: string }) {
+export function FeatureCard({ e, href, compact = false }: { e: Entry; href: string; compact?: boolean }) {
+  const image = e.coverImage ?? e.heroImage;
+  const key = e.path ?? e.slug ?? '';
+  const Icon = /capacity|academy/.test(key) ? GraduationCap : /hosting/.test(key) ? Server : /identity|security|trust/.test(key) ? ShieldCheck : /performance/.test(key) ? Activity : /operating/.test(key) ? Radio : Network;
   return (
-    <Link href={href} className={card}>
-      <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={e.coverImage ?? e.heroImage} className="transition duration-300 group-hover:scale-105" /></div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+    <Link href={href} className={cx(card, compact && 'service-card')}>
+      {!compact && image && <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={image} className="transition duration-300 group-hover:scale-105" /></div>}
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        {(compact || !image) && <div className="mb-3 flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky text-brand-text"><Icon aria-hidden className="h-6 w-6" /></span><ArrowUpRight aria-hidden className="h-5 w-5 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-text" /></div>}
         <h3 className="text-lg font-semibold text-navy group-hover:text-brand-text">{e.title}</h3>
-        {(e.summary || e.excerpt) && <p className="line-clamp-3 text-sm text-muted">{textOf(e.summary ?? e.excerpt)}</p>}
+        {(e.summary || e.excerpt) && <p className="line-clamp-3 text-sm leading-relaxed text-muted">{textOf(e.summary ?? e.excerpt)}</p>}
       </div>
     </Link>
   );

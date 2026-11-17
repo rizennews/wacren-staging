@@ -58,6 +58,7 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
           onCancel={(e) => { e.preventDefault(); close(); }}
           onClick={(e) => { if (e.target === dlg.current) close(); }}
           onKeyDown={(e) => {
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
             // keep Tab / Shift+Tab cycling inside the modal instead of drifting out to the browser's own controls
             if (e.key !== 'Tab' || !dlg.current) return;
             const f = [...dlg.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])')];
@@ -71,15 +72,15 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
           <div data-state={visible ? 'open' : 'closed'}
             className={cx('relative mx-auto mt-[9vh] w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-black/5 transition duration-200 ease-out motion-reduce:transition-none sm:p-6',
               visible ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-5 scale-[.97] opacity-0')}>
-            <form onSubmit={submit} role="search" className="flex items-center gap-2">
-              <label className="relative flex-1">
+            <form onSubmit={submit} role="search" className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:items-center">
+              <label className="relative col-span-2 min-w-0 flex-1 sm:order-none">
                 <span className="sr-only">{labels.search}</span>
                 <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
                 <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} name="q" type="search" autoComplete="off" enterKeyHint="search" placeholder={labels.placeholder}
                   className="h-14 w-full rounded-xl border border-line bg-white pl-12 pr-4 text-lg text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15 focus-visible:outline-none" />
               </label>
-              <button type="submit" className="h-14 shrink-0 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition hover:bg-brand-dark">{labels.search}</button>
-              <button type="button" onClick={() => close()} aria-label={labels.close} className="flex h-14 w-12 shrink-0 items-center justify-center rounded-xl text-muted transition hover:bg-sky hover:text-ink"><X className="h-5 w-5" /></button>
+              <button type="submit" className="h-12 shrink-0 rounded-xl bg-brand px-5 sm:h-14 text-sm font-semibold text-white transition hover:bg-brand-dark">{labels.search}</button>
+              <button type="button" onClick={() => close()} aria-label={labels.close} className="flex h-12 w-12 shrink-0 sm:h-14 items-center justify-center rounded-xl text-muted transition hover:bg-sky hover:text-ink"><X className="h-5 w-5" /></button>
             </form>
             <p className="mt-3 text-xs text-muted">{labels.hint}</p>
             {quick.length > 0 && (
