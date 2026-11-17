@@ -19,7 +19,7 @@ export default async function EventDetail({ params }: { params: Promise<{ locale
         {e.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{e.location}</span>}
       </>}>
       {e.registrationUrl && <div className="mt-8"><ButtonLink href={e.registrationUrl}>{d.nav.events} →</ButtonLink></div>}
-      <ShareLinks url={`${SITE_URL}${hrefFor('events', locale, e)}`} title={e.title} label={d.common.share} />
+      <ShareLinks url={`${SITE_URL}${hrefFor('events', locale, e)}`} title={e.title} d={d} />
     </Detail>
   );
 }

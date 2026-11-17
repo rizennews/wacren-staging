@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Container, cx } from './ui';
+import { Container, cx, extProps } from './ui';
 
 export interface HeroSlideData { id: string; title: string; text?: string | null; imageUrl?: string | null; ctaLabel?: string | null; ctaHref?: string | null }
 export interface HeroLabels { label: string; prev: string; next: string; goTo: string; pause: string; play: string }
@@ -72,7 +72,7 @@ export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slide
                 {s.text && <p className="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{s.text}</p>}
                 {s.ctaLabel && s.ctaHref && (
                   <div className="mt-8">
-                    <Link href={s.ctaHref} className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-navy shadow transition hover:bg-sky">{s.ctaLabel}<ArrowRight className="h-4 w-4" /></Link>
+                    <Link href={s.ctaHref} {...extProps(s.ctaHref)} className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-navy shadow transition hover:bg-sky">{s.ctaLabel}<ArrowRight className="h-4 w-4" /></Link>
                   </div>
                 )}
               </Container>

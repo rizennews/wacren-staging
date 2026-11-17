@@ -44,6 +44,8 @@ function Sidebar({ role, unhandled, onNavigate }: { role: string; unhandled: num
             {g === 'Content' && <NavLink href="/media" icon="Images" label="Media library" active={is('/media')} onClick={onNavigate} />}
             {g === 'Settings' && <NavLink href="/settings/hero" icon="SlidersHorizontal" label="Carousel settings" active={is('/settings/hero')} onClick={onNavigate} />}
             {g === 'Settings' && <NavLink href="/settings/social" icon="Share2" label="Social links" active={is('/settings/social')} onClick={onNavigate} />}
+            {g === 'Settings' && <NavLink href="/settings/stats" icon="Hash" label="Impact numbers" active={is('/settings/stats')} onClick={onNavigate} />}
+            {g === 'Settings' && <NavLink href="/settings/contact" icon="Phone" label="Contact details" active={is('/settings/contact')} onClick={onNavigate} />}
             {items.map((r) => <NavLink key={r.key} href={`/${r.key}`} icon={r.icon} label={r.label} active={is(`/${r.key}`)} badge={r.key === 'contact-messages' ? unhandled : undefined} onClick={onNavigate} />)}
           </div>
         );

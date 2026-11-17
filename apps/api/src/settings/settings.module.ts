@@ -59,6 +59,60 @@ function validateSocial(v: any) {
   return out;
 }
 
+
+// Contact details shown in the website's floating contact button. Empty values are hidden.
+// Source: the footer of wacren.net (address and telephone). No public email address was found there, so it starts empty.
+export const CONTACT_DEFAULTS = {
+  email: '',
+  phone: '+233 302942873',
+  whatsapp: '',
+  address: 'WACREN Secretariat, VCG Office Complex, IPS Road, P O Box LG 1279, Accra, Ghana',
+};
+function validateContact(v: any) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new BadRequestException('Settings must be a JSON object');
+  const out = { ...CONTACT_DEFAULTS };
+  for (const k of Object.keys(CONTACT_DEFAULTS) as (keyof typeof CONTACT_DEFAULTS)[]) {
+    if (!(k in v)) continue;
+    if (typeof v[k] !== 'string') throw new BadRequestException(`${k} must be text`);
+    const t = v[k].replace(/[<>]/g, '').trim();
+    if (t.length > 300) throw new BadRequestException(`${k} is too long`);
+    if (k === 'email' && t && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) throw new BadRequestException('Enter a valid email address or leave it empty');
+    if ((k === 'phone' || k === 'whatsapp') && t && !/^\+?[0-9 ()\-.]{6,25}$/.test(t)) throw new BadRequestException(`${k === 'phone' ? 'Telephone' : 'WhatsApp'} number may only contain digits, spaces and + ( ) - .`);
+    out[k] = t;
+  }
+  return out;
+}
+
+// Impact numbers shown as animated counters on the home page. Labels exist per language.
+type StatItem = { value: number; suffix: string; label: { en: string; fr: string; pt: string } };
+export const STATS_DEFAULTS: { enabled: boolean; items: StatItem[] } = {
+  enabled: true,
+  items: [
+    { value: 20, suffix: '', label: { en: 'Member institutions', fr: 'Institutions membres', pt: 'Instituições membras' } },
+    { value: 11, suffix: '', label: { en: 'Member countries', fr: 'Pays membres', pt: 'Países membros' } },
+    { value: 7, suffix: '', label: { en: 'Projects delivered', fr: 'Projets réalisés', pt: 'Projetos realizados' } },
+  ],
+};
+function validateStats(v: any) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new BadRequestException('Settings must be a JSON object');
+  if (typeof v.enabled !== 'boolean') throw new BadRequestException('enabled must be true or false');
+  if (!Array.isArray(v.items) || v.items.length > 6) throw new BadRequestException('Add up to 6 numbers');
+  const items = v.items.map((it: any, i: number) => {
+    const n = Number(it?.value);
+    if (!Number.isFinite(n) || n < 0 || n > 1e9) throw new BadRequestException(`Number ${i + 1}: enter a value between 0 and 1,000,000,000`);
+    const suffix = typeof it.suffix === 'string' ? it.suffix.replace(/[<>]/g, '').trim().slice(0, 4) : '';
+    const label: any = {};
+    for (const l of ['en', 'fr', 'pt'] as const) {
+      const t = typeof it.label?.[l] === 'string' ? it.label[l].replace(/[<>]/g, '').trim() : '';
+      if (t.length > 60) throw new BadRequestException(`Number ${i + 1}: the ${l.toUpperCase()} label is too long (60 characters max)`);
+      label[l] = t;
+    }
+    if (!label.en) throw new BadRequestException(`Number ${i + 1}: the English label is required`);
+    return { value: n, suffix, label };
+  });
+  return { enabled: v.enabled, items };
+}
+
 /** defaults overlaid with stored values, restricted to the keys the group defines */
 const known = (defaults: object, stored: object) => {
   const merged: Record<string, unknown> = { ...defaults, ...stored };
@@ -69,6 +123,8 @@ const known = (defaults: object, stored: object) => {
 const GROUPS: Record<string, { defaults: object; validate: (v: any) => object }> = {
   hero: { defaults: HERO_DEFAULTS, validate: validateHero },
   social: { defaults: SOCIAL_DEFAULTS, validate: validateSocial },
+  contact: { defaults: CONTACT_DEFAULTS, validate: validateContact },
+  stats: { defaults: STATS_DEFAULTS, validate: validateStats },
 };
 
 @Controller()

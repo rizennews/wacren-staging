@@ -5,6 +5,7 @@ import { EventCard, FeatureCard, Grid, MemberCard, NewsCard } from '@/components
 import { HERO_DEFAULTS, HeroCarousel, type HeroConfig, type HeroSlideData } from '@/components/HeroCarousel';
 import { MembersCarousel } from '@/components/MembersCarousel';
 import { ButtonLink, Container, Cover, Section } from '@/components/ui';
+import { StatsStrip } from '@/components/StatsStrip';
 import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
 import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, LOCALES, type Locale } from '@/lib/i18n';
@@ -23,7 +24,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const d = getDict(locale);
 
   // carousel behaviour is edited in the admin; a failing settings call must never break the home page
-  const settings = await apiGet<{ hero?: Partial<HeroConfig> }>('/settings', ['settings']).catch(() => null);
+  const settings = await apiGet<{ hero?: Partial<HeroConfig>; stats?: { enabled: boolean; items: { value: number; suffix: string; label: Record<string, string> }[] } }>('/settings', ['settings']).catch(() => null);
   const heroConfig: HeroConfig = { ...HERO_DEFAULTS, ...(settings?.hero ?? {}) };
 
   const [slideRows, news, videos, upcoming, latestEvents, services, programmes, projects, members] = await Promise.all([
@@ -38,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     list('members', locale, { kind: 'member', limit: 30 }),
   ]);
   const events = upcoming.data.length ? upcoming : latestEvents;
+  const stats = settings?.stats?.enabled ? settings.stats.items.filter((s) => s.label?.en).map((s) => ({ value: s.value, suffix: s.suffix, label: s.label[locale] || s.label.en })) : [];
   // newest phase first: AfricaConnect4, AfricaConnect3, Africa Digital Campus, TANDEM, then the rest
   const PROJECT_ORDER = [/africaconnect\s*4/i, /africaconnect\s*3/i, /digital\s*campus/i, /tandem/i];
   const rank = (t: string) => { const i = PROJECT_ORDER.findIndex((r) => r.test(t)); return i < 0 ? PROJECT_ORDER.length : i; };
@@ -68,6 +70,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </Container>
         </section>
+      )}
+
+      {stats.length > 0 && (
+        <section aria-label={d.home.impact} className="border-b border-line bg-white py-10 sm:py-12"><Container><StatsStrip items={stats} /></Container></section>
       )}
 
       {services.data.length > 0 && (

@@ -18,7 +18,7 @@ const en = {
     photos: 'Photos', resources: 'Resources', newsletters: 'Newsletters', contact: 'Contact', search: 'Search', menu: 'Menu', close: 'Close', skip: 'Skip to content', social: 'Follow us', newTab: 'opens in a new tab',
   },
   common: {
-    readMore: 'Read more', highlights: 'Highlights', viewAll: 'View all', previous: 'Previous', next: 'Next', home: 'Home', back: 'Back', share: 'Share', tags: 'Tags',
+    readMore: 'Read more', copyLink: 'Copy link', copied: 'Link copied', highlights: 'Highlights', viewAll: 'View all', previous: 'Previous', next: 'Next', home: 'Home', back: 'Back', share: 'Share', tags: 'Tags',
     publishedOn: 'Published', noResults: 'Nothing to show here yet.', download: 'Download', language: 'Language', all: 'All',
     upcoming: 'Upcoming', past: 'Past', searchPlaceholder: 'Search the site…', page: 'Page', location: 'Location', date: 'Date', website: 'Website', country: 'Country',
     englishOnly: 'This content is not available in your language yet and is shown in English.', backToTop: 'Back to top', filterBy: 'Filter by', file: 'File', category: 'Category',
@@ -27,7 +27,7 @@ const en = {
     heroTitle: 'Connecting research and education across West and Central Africa',
     heroText: 'WACREN designs and delivers digital infrastructure and drives its adoption for West and Central Africa’s research, education and innovation communities.',
     ctaServices: 'Our services', ctaMembers: 'Our members',
-    whatWeDo: 'What we do', latestNews: 'Latest news', latestEvents: 'Events', programmes: 'Programmes', members: 'National research & education networks',
+    impact: 'Our impact', whatWeDo: 'What we do', latestNews: 'Latest news', latestEvents: 'Events', programmes: 'Programmes', members: 'National research & education networks',
     stayInformed: 'Stay informed', stayInformedText: 'Get WACREN news, events and opportunities in your inbox.',
   },
   footer: {
@@ -43,6 +43,7 @@ const en = {
   people: { board: 'Board of Directors', pastBoard: 'Past board members', secretariat: 'Secretariat team', position: 'Position' },
   members: { nrens: 'National research and education networks', partnersTitle: 'Partners and associate members', kind: { MEMBER: 'Member', PARTNER: 'Partner' } },
   newsletters: { issues: 'Issues', year: 'Year', quarter: 'Quarter', allIssues: 'All issues' },
+  quick: { open: 'Contact us', close: 'Close contact options', title: 'Get in touch', email: 'Email', call: 'Call', whatsapp: 'WhatsApp', visit: 'Visit us' },
   a11y: { title: 'Accessibility', open: 'Accessibility options', textSize: 'Text size', smaller: 'Smaller text', larger: 'Larger text', underline: 'Underline links', readable: 'Readable font', reset: 'Reset', mode: 'Mode', light: 'Light', dark: 'Dark', auto: 'Auto', toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
   search: { results: 'Search results', for: 'Results for', empty: 'No results found.', minChars: 'Type at least two characters.', hint: 'Press Enter to search, Esc to close', quick: 'Quick links', types: { news: 'News', events: 'Events', projects: 'Projects', programmes: 'Programmes', resources: 'Resources', jobs: 'Careers', videos: 'Videos', newsletters: 'Newsletters', pages: 'Pages' } },
   errors: { notFound: 'Page not found', notFoundText: 'The page you are looking for does not exist or has moved.', error: 'Something went wrong', errorText: 'We could not load this page. Please try again in a moment.', retry: 'Try again', backHome: 'Back to the home page' },
@@ -62,7 +63,7 @@ const fr: Dict = {
     photos: 'Photos', resources: 'Ressources', newsletters: 'Lettres d’information', contact: 'Contact', search: 'Rechercher', menu: 'Menu', close: 'Fermer', skip: 'Aller au contenu', social: 'Suivez-nous', newTab: 's’ouvre dans un nouvel onglet',
   },
   common: {
-    readMore: 'Lire la suite', highlights: 'Points clés', viewAll: 'Tout voir', previous: 'Précédent', next: 'Suivant', home: 'Accueil', back: 'Retour', share: 'Partager', tags: 'Mots-clés',
+    readMore: 'Lire la suite', copyLink: 'Copier le lien', copied: 'Lien copié', highlights: 'Points clés', viewAll: 'Tout voir', previous: 'Précédent', next: 'Suivant', home: 'Accueil', back: 'Retour', share: 'Partager', tags: 'Mots-clés',
     publishedOn: 'Publié le', noResults: 'Rien à afficher pour le moment.', download: 'Télécharger', language: 'Langue', all: 'Tous',
     upcoming: 'À venir', past: 'Passés', searchPlaceholder: 'Rechercher sur le site…', page: 'Page', location: 'Lieu', date: 'Date', website: 'Site web', country: 'Pays',
     englishOnly: 'Ce contenu n’est pas encore disponible en français et s’affiche en anglais.', backToTop: 'Retour en haut', filterBy: 'Filtrer par', file: 'Fichier', category: 'Catégorie',
@@ -71,7 +72,7 @@ const fr: Dict = {
     heroTitle: 'Relier la recherche et l’éducation en Afrique de l’Ouest et du Centre',
     heroText: 'WACREN conçoit et déploie l’infrastructure numérique et en favorise l’adoption au service des communautés de recherche, d’éducation et d’innovation d’Afrique de l’Ouest et du Centre.',
     ctaServices: 'Nos services', ctaMembers: 'Nos membres',
-    whatWeDo: 'Ce que nous faisons', latestNews: 'Dernières actualités', latestEvents: 'Événements', programmes: 'Programmes', members: 'Réseaux nationaux de recherche et d’éducation',
+    impact: 'Notre impact', whatWeDo: 'Ce que nous faisons', latestNews: 'Dernières actualités', latestEvents: 'Événements', programmes: 'Programmes', members: 'Réseaux nationaux de recherche et d’éducation',
     stayInformed: 'Restez informé', stayInformedText: 'Recevez les actualités, événements et opportunités de WACREN dans votre boîte mail.',
   },
   footer: {
@@ -87,6 +88,7 @@ const fr: Dict = {
   people: { board: 'Conseil d’administration', pastBoard: 'Anciens membres du conseil', secretariat: 'Équipe du secrétariat', position: 'Fonction' },
   members: { nrens: 'Réseaux nationaux de recherche et d’éducation', partnersTitle: 'Partenaires et membres associés', kind: { MEMBER: 'Membre', PARTNER: 'Partenaire' } },
   newsletters: { issues: 'Numéros', year: 'Année', quarter: 'Trimestre', allIssues: 'Tous les numéros' },
+  quick: { open: 'Nous contacter', close: 'Fermer les options de contact', title: 'Contactez-nous', email: 'E-mail', call: 'Appeler', whatsapp: 'WhatsApp', visit: 'Nous rendre visite' },
   a11y: { title: 'Accessibilité', open: 'Options d’accessibilité', textSize: 'Taille du texte', smaller: 'Texte plus petit', larger: 'Texte plus grand', underline: 'Souligner les liens', readable: 'Police lisible', reset: 'Réinitialiser', mode: 'Mode', light: 'Clair', dark: 'Sombre', auto: 'Auto', toDark: 'Passer en mode sombre', toLight: 'Passer en mode clair' },
   search: { results: 'Résultats de recherche', for: 'Résultats pour', empty: 'Aucun résultat.', minChars: 'Saisissez au moins deux caractères.', hint: 'Appuyez sur Entrée pour rechercher, Échap pour fermer', quick: 'Accès rapides', types: { news: 'Actualités', events: 'Événements', projects: 'Projets', programmes: 'Programmes', resources: 'Ressources', jobs: 'Carrières', videos: 'Vidéos', newsletters: 'Lettres d’information', pages: 'Pages' } },
   errors: { notFound: 'Page introuvable', notFoundText: 'La page que vous cherchez n’existe pas ou a été déplacée.', error: 'Une erreur est survenue', errorText: 'Impossible de charger cette page. Veuillez réessayer dans un instant.', retry: 'Réessayer', backHome: 'Retour à l’accueil' },
@@ -104,7 +106,7 @@ const pt: Dict = {
     photos: 'Fotos', resources: 'Recursos', newsletters: 'Boletins', contact: 'Contacto', search: 'Pesquisar', menu: 'Menu', close: 'Fechar', skip: 'Ir para o conteúdo', social: 'Siga-nos', newTab: 'abre num novo separador',
   },
   common: {
-    readMore: 'Ler mais', highlights: 'Destaques', viewAll: 'Ver tudo', previous: 'Anterior', next: 'Seguinte', home: 'Início', back: 'Voltar', share: 'Partilhar', tags: 'Etiquetas',
+    readMore: 'Ler mais', copyLink: 'Copiar ligação', copied: 'Ligação copiada', highlights: 'Destaques', viewAll: 'Ver tudo', previous: 'Anterior', next: 'Seguinte', home: 'Início', back: 'Voltar', share: 'Partilhar', tags: 'Etiquetas',
     publishedOn: 'Publicado em', noResults: 'Ainda não há nada para mostrar.', download: 'Descarregar', language: 'Idioma', all: 'Todos',
     upcoming: 'Próximos', past: 'Passados', searchPlaceholder: 'Pesquisar no site…', page: 'Página', location: 'Local', date: 'Data', website: 'Website', country: 'País',
     englishOnly: 'Este conteúdo ainda não está disponível em português e é apresentado em inglês.', backToTop: 'Voltar ao topo', filterBy: 'Filtrar por', file: 'Ficheiro', category: 'Categoria',
@@ -113,7 +115,7 @@ const pt: Dict = {
     heroTitle: 'Ligar a investigação e a educação na África Ocidental e Central',
     heroText: 'A WACREN concebe e disponibiliza infraestrutura digital e promove a sua adoção pelas comunidades de investigação, educação e inovação da África Ocidental e Central.',
     ctaServices: 'Os nossos serviços', ctaMembers: 'Os nossos membros',
-    whatWeDo: 'O que fazemos', latestNews: 'Últimas notícias', latestEvents: 'Eventos', programmes: 'Programas', members: 'Redes nacionais de investigação e educação',
+    impact: 'O nosso impacto', whatWeDo: 'O que fazemos', latestNews: 'Últimas notícias', latestEvents: 'Eventos', programmes: 'Programas', members: 'Redes nacionais de investigação e educação',
     stayInformed: 'Mantenha-se informado', stayInformedText: 'Receba as notícias, eventos e oportunidades da WACREN no seu e-mail.',
   },
   footer: {
@@ -129,6 +131,7 @@ const pt: Dict = {
   people: { board: 'Conselho de Administração', pastBoard: 'Antigos membros do conselho', secretariat: 'Equipa do secretariado', position: 'Função' },
   members: { nrens: 'Redes nacionais de investigação e educação', partnersTitle: 'Parceiros e membros associados', kind: { MEMBER: 'Membro', PARTNER: 'Parceiro' } },
   newsletters: { issues: 'Edições', year: 'Ano', quarter: 'Trimestre', allIssues: 'Todas as edições' },
+  quick: { open: 'Contacte-nos', close: 'Fechar opções de contacto', title: 'Entre em contacto', email: 'E-mail', call: 'Ligar', whatsapp: 'WhatsApp', visit: 'Visite-nos' },
   a11y: { title: 'Acessibilidade', open: 'Opções de acessibilidade', textSize: 'Tamanho do texto', smaller: 'Texto menor', larger: 'Texto maior', underline: 'Sublinhar ligações', readable: 'Tipo de letra legível', reset: 'Repor', mode: 'Modo', light: 'Claro', dark: 'Escuro', auto: 'Auto', toDark: 'Mudar para modo escuro', toLight: 'Mudar para modo claro' },
   search: { results: 'Resultados da pesquisa', for: 'Resultados para', empty: 'Nenhum resultado encontrado.', minChars: 'Escreva pelo menos dois caracteres.', hint: 'Prima Enter para pesquisar, Esc para fechar', quick: 'Ligações rápidas', types: { news: 'Notícias', events: 'Eventos', projects: 'Projetos', programmes: 'Programas', resources: 'Recursos', jobs: 'Carreiras', videos: 'Vídeos', newsletters: 'Boletins', pages: 'Páginas' } },
   errors: { notFound: 'Página não encontrada', notFoundText: 'A página que procura não existe ou foi movida.', error: 'Ocorreu um erro', errorText: 'Não foi possível carregar esta página. Tente novamente dentro de instantes.', retry: 'Tentar novamente', backHome: 'Voltar ao início' },

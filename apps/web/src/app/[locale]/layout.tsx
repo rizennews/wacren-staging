@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Poppins } from 'next/font/google';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { A11Y_INIT_SCRIPT } from '@/components/AccessibilityMenu';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { SiteContact } from '@/components/SiteContact';
+import { LinkPreviews } from '@/components/LinkPreviews';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { SITE_URL } from '@/lib/api';
@@ -35,12 +38,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   return (
     <html lang={locale} className={poppins.variable} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} /></head>
       <body className="flex min-h-screen flex-col">
+        <Script id="a11y-init" strategy="beforeInteractive">{A11Y_INIT_SCRIPT}</Script>
         <Header locale={locale} />
         <main id="main" className="flex-1">{children}</main>
         <Footer locale={locale} />
         <ScrollReveal />
+        <LinkPreviews />
+        <SiteContact locale={locale} />
         <ScrollToTop label={getDict(locale).common.backToTop} />
       </body>
     </html>

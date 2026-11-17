@@ -38,7 +38,8 @@ export function AccessibilityMenu({ labels }: { labels: A11yLabels }) {
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { const l = load(); setS(l); apply(l); }, []); // re-assert after hydration, which can reset <html>'s class
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { const l = load(); setS(l); apply(l); setMounted(true); }, []); // re-assert after hydration, which can reset <html>'s class
   // while the mode is "auto", follow the device setting live
   useEffect(() => {
     if (s.mode !== 'system') return;
@@ -47,7 +48,8 @@ export function AccessibilityMenu({ labels }: { labels: A11yLabels }) {
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, [s]);
-  const dark = typeof document !== 'undefined' && s.mode !== 'light' && (s.mode === 'dark' || (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+  // only known after mount, so the first client render matches the server HTML
+  const dark = mounted && isDark(s.mode);
   const update = useCallback((n: State) => {
     setS(n); apply(n);
     try { localStorage.setItem(A11Y_KEY, JSON.stringify(n)); } catch { /* storage blocked */ }

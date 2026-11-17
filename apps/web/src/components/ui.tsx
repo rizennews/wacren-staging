@@ -3,6 +3,24 @@ import type { ReactNode } from 'react';
 import type { Media } from '@/lib/api';
 import { lp, type Dict, type Locale } from '@/lib/i18n';
 
+const SITE_HOST = (() => { try { return new URL(process.env.SITE_URL ?? 'http://localhost:3000').host.replace(/^www\./, ''); } catch { return ''; } })();
+/** A link to another website (http/https, not this site): these always open in a new tab. */
+export function isExternal(href?: string | null): boolean {
+  if (!href || !/^https?:\/\//i.test(href)) return false;
+  try { return new URL(href).host.replace(/^www\./, '') !== SITE_HOST; } catch { return false; }
+}
+export const extProps = (href?: string | null) => (isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } as const : {});
+
+/** Adds target="_blank" to external links inside CMS HTML (links to this site are left alone). */
+export function openExternalInNewTab(html: string): string {
+  return html.replace(/<a\s[^>]*>/gi, (tag) => {
+    const href = tag.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (!isExternal(href?.[1] ?? href?.[2])) return tag;
+    let t = tag.replace(/\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
+    return t.replace(/>$/, ' target="_blank" rel="noopener noreferrer">');
+  });
+}
+
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
 export function Container({ children, className, narrow }: { children: ReactNode; className?: string; narrow?: boolean }) {
@@ -13,7 +31,7 @@ export function Prose({ html, locale, className }: { html: string; locale: Local
   // links imported from the old site are written for /en; keep the visitor's language
   // the page banner already provides the one <h1>, so any <h1> inside CMS content becomes an <h2>
   const demoted = html.replace(/<h1(\s|>)/gi, '<h2$1').replace(/<\/h1>/gi, '</h2>');
-  const out = locale === 'en' ? demoted : demoted.replace(/href="\/en(\/|")/g, `href="/${locale}$1`);
+  const out = openExternalInNewTab(locale === 'en' ? demoted : demoted.replace(/href="\/en(\/|")/g, `href="/${locale}$1`));
   return <div className={cx('prose-wacren', className)} dangerouslySetInnerHTML={{ __html: out }} />;
 }
 
@@ -64,7 +82,7 @@ export function Section({ title, action, children, tone, id }: { title?: ReactNo
 
 export function ButtonLink({ href, children, variant = 'primary', className }: { href: string; children: ReactNode; variant?: 'primary' | 'light' | 'outline'; className?: string }) {
   const v = variant === 'primary' ? 'bg-brand text-white hover:bg-brand-dark' : variant === 'light' ? 'bg-white text-navy hover:bg-sky' : 'border border-line bg-white text-ink hover:border-brand hover:text-brand-text';
-  return <Link href={href} className={cx('inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition', v, className)}>{children}</Link>;
+  return <Link href={href} {...extProps(href)} className={cx('inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition', v, className)}>{children}</Link>;
 }
 
 export function Empty({ children }: { children: ReactNode }) {

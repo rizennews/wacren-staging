@@ -14,7 +14,7 @@ export default async function NewsletterDetail({ params }: { params: Promise<{ l
     <Detail e={e} locale={locale} d={d} title={e.title}
       crumbs={[{ label: d.nav.media, href: lp(locale, '/media-centre') }, { label: d.nav.newsletters, href: lp(locale, '/newsletters') }, { label: e.title }]}
       meta={<><PublishedOn e={e} locale={locale} d={d} />{e.issue && q && <Link href={lp(locale, `/newsletters/issue/${e.issue.year}/${e.issue.year}-q${q}`)} className="rounded-full bg-sky px-2.5 py-0.5 text-xs font-medium text-navy hover:bg-brand hover:text-white">{e.issue.label}</Link>}</>}>
-      <ShareLinks url={`${SITE_URL}${hrefFor('newsletters', locale, e)}`} title={e.title} label={d.common.share} />
+      <ShareLinks url={`${SITE_URL}${hrefFor('newsletters', locale, e)}`} title={e.title} d={d} />
     </Detail>
   );
 }
