@@ -27,7 +27,7 @@ const en = {
     heroTitle: 'Connecting research and education across West and Central Africa',
     heroText: 'WACREN designs and delivers digital infrastructure and drives its adoption for West and Central Africa’s research, education and innovation communities.',
     ctaServices: 'Our services', ctaMembers: 'Our members',
-    impact: 'Our impact', whatWeDo: 'What we do', latestNews: 'Latest news', latestEvents: 'Events', programmes: 'Programmes', members: 'National research & education networks',
+    impact: 'Our impact', whatWeDo: 'Services', latestNews: 'Latest news', latestEvents: 'Events', programmes: 'Programmes', members: 'National research & education networks',
     stayInformed: 'Stay informed', stayInformedText: 'Get WACREN news, events and opportunities in your inbox.',
   },
   footer: {
@@ -72,7 +72,7 @@ const fr: Dict = {
     heroTitle: 'Relier la recherche et l’éducation en Afrique de l’Ouest et du Centre',
     heroText: 'WACREN conçoit et déploie l’infrastructure numérique et en favorise l’adoption au service des communautés de recherche, d’éducation et d’innovation d’Afrique de l’Ouest et du Centre.',
     ctaServices: 'Nos services', ctaMembers: 'Nos membres',
-    impact: 'Notre impact', whatWeDo: 'Ce que nous faisons', latestNews: 'Dernières actualités', latestEvents: 'Événements', programmes: 'Programmes', members: 'Réseaux nationaux de recherche et d’éducation',
+    impact: 'Notre impact', whatWeDo: 'Services', latestNews: 'Dernières actualités', latestEvents: 'Événements', programmes: 'Programmes', members: 'Réseaux nationaux de recherche et d’éducation',
     stayInformed: 'Restez informé', stayInformedText: 'Recevez les actualités, événements et opportunités de WACREN dans votre boîte mail.',
   },
   footer: {
@@ -115,7 +115,7 @@ const pt: Dict = {
     heroTitle: 'Ligar a investigação e a educação na África Ocidental e Central',
     heroText: 'A WACREN concebe e disponibiliza infraestrutura digital e promove a sua adoção pelas comunidades de investigação, educação e inovação da África Ocidental e Central.',
     ctaServices: 'Os nossos serviços', ctaMembers: 'Os nossos membros',
-    impact: 'O nosso impacto', whatWeDo: 'O que fazemos', latestNews: 'Últimas notícias', latestEvents: 'Eventos', programmes: 'Programas', members: 'Redes nacionais de investigação e educação',
+    impact: 'O nosso impacto', whatWeDo: 'Serviços', latestNews: 'Últimas notícias', latestEvents: 'Eventos', programmes: 'Programas', members: 'Redes nacionais de investigação e educação',
     stayInformed: 'Mantenha-se informado', stayInformedText: 'Receba as notícias, eventos e oportunidades da WACREN no seu e-mail.',
   },
   footer: {
