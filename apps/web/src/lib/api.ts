@@ -16,7 +16,7 @@ export interface Entry {
   coverImage?: Media | null; photo?: Media | null; logo?: Media | null; file?: Media | null; thumbnail?: Media | null; heroImage?: Media | null;
   highlights?: string | null; translations?: Translation[]; [k: string]: any;
 }
-export interface List<T = Entry> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number } }
+export interface List<T = Entry> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number; years?: number[] } }
 
 export class ApiDown extends Error {}
 
@@ -37,6 +37,19 @@ const qs = (q: Q) => {
   const out = s.toString();
   return out ? `?${out}` : '';
 };
+
+/**
+ * A list grouped by year, like an archive: `?year=2025` shows that year, `?year=all` everything. With no year in the URL the newest
+ * year that has content is shown (unless the visitor is searching or filtering, which spans all years).
+ */
+export async function listByYear(resource: string, locale: Locale, yearParam: string | undefined, q: Q = {}, spanAll = false): Promise<{ result: List; year: number | undefined }> {
+  let year: number | undefined = /^\d{4}$/.test(yearParam ?? '') ? Number(yearParam) : undefined;
+  if (yearParam === undefined && !spanAll) {
+    const probe = await list(resource, locale, { ...q, limit: 1 });
+    year = probe.meta.years?.[0];
+  }
+  return { result: await list(resource, locale, { ...q, year }), year };
+}
 
 export async function list(resource: string, locale: Locale, q: Q = {}): Promise<List> {
   const r = await apiGet<List>(`/${resource}${qs({ locale, ...q })}`, [resource]);

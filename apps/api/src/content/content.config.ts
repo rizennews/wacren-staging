@@ -15,6 +15,7 @@ export interface ResourceConfig {
   include?: any;
   order?: (q: Q) => any;
   filters?: (q: Q) => any;
+  yearField?: string;               // date column used by ?year=YYYY; the list's meta.years then lists the years that have content
   maxLimit?: number;
   noCreate?: boolean;               // admin POST handled elsewhere / not allowed
   noDelete?: boolean;               // admin DELETE handled elsewhere
@@ -25,11 +26,11 @@ const tagFilter = (q: Q) => (q.tag ? { tags: { some: { slug: q.tag } } } : {});
 const base = { localized: true, translated: true, status: true } as const;
 
 export const CONFIGS: ResourceConfig[] = [
-  { ...base, route: 'news', model: 'news', published: true, tags: true, slugFrom: 'title',
+  { ...base, route: 'news', model: 'news', published: true, yearField: 'publishedAt', tags: true, slugFrom: 'title',
     search: ['title', 'excerpt', 'body'], include: { tags: true },
     order: () => [{ publishedAt: { sort: 'desc', nulls: 'last' } }, { createdAt: 'desc' }], filters: tagFilter },
 
-  { ...base, route: 'events', model: 'event', published: true, tags: true, slugFrom: 'title',
+  { ...base, route: 'events', model: 'event', published: true, yearField: 'startsAt', tags: true, slugFrom: 'title',
     search: ['title', 'excerpt', 'body', 'location'], include: { tags: true },
     order: (q) => (q.when === 'upcoming' ? [{ startsAt: 'asc' }] : [{ startsAt: { sort: 'desc', nulls: 'last' } }, { createdAt: 'desc' }]),
     filters: (q) => ({

@@ -4,7 +4,8 @@ import { ArrowRight, Network, Users, BookOpen } from 'lucide-react';
 import { EventCard, FeatureCard, Grid, NewsCard, VideoCard } from '@/components/cards';
 import { HERO_DEFAULTS, HeroCarousel, type HeroConfig, type HeroSlideData } from '@/components/HeroCarousel';
 import { MembersCarousel } from '@/components/MembersCarousel';
-import { ButtonLink, Container, Cover, Section } from '@/components/ui';
+import { ButtonLink, Container, Cover, Section, SectionHead } from '@/components/ui';
+import { SECTION_HEADS } from '@/lib/sections';
 import { ServicesShowcase } from '@/components/ServicesShowcase';
 import { StatsStrip } from '@/components/StatsStrip';
 import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
@@ -39,6 +40,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     list('members', locale, { kind: 'member', limit: 30 }),
   ]);
   const events = upcoming.data.length ? upcoming : latestEvents;
+  const H = SECTION_HEADS[locale];
+  const headOf = (key: keyof typeof H, href: string) => ({ title: H[key].title, href: lp(locale, href), linkLabel: H[key].all });
   const stats = settings?.stats?.enabled ? settings.stats.items.filter((s) => s.label?.en).map((s) => ({ value: s.value, suffix: s.suffix, label: s.label[locale] || s.label.en })) : [];
   // newest phase first: AfricaConnect4, AfricaConnect3, Africa Digital Campus, TANDEM, then the rest
   const PROJECT_ORDER = [/africaconnect\s*4/i, /africaconnect\s*3/i, /digital\s*campus/i, /tandem/i];
@@ -90,7 +93,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {services.data.length > 0 && <ServicesShowcase services={services.data} locale={locale} />}
 
-      {news.data.length > 0 && <Section tone="muted" title={d.home.latestNews} intro={d.home.newsIntro} action={<ButtonLink href={lp(locale, '/media-centre/news')} variant="outline">{d.common.viewAll}<ArrowRight aria-hidden className="h-4 w-4" /></ButtonLink>}>
+      {news.data.length > 0 && <Section tone="muted" head={headOf('news', '/media-centre/news')}>
         <div className="grid gap-8 lg:grid-cols-2">
           <NewsCard e={news.data[0]} locale={locale} />
           <div className="divide-y divide-line">
@@ -100,29 +103,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Link></article>)}
           </div>
         </div>
-        {videos.data.length > 0 && <div className="mt-10 border-t border-line pt-8"><div className="mb-5 flex items-center justify-between"><h3 className="text-lg font-semibold text-navy">{d.nav.videos}</h3><Link href={lp(locale, '/media-centre/videos')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link></div><div className="grid max-w-3xl gap-6 sm:grid-cols-2">{videos.data.map((v) => <VideoCard key={v.id} e={v} locale={locale} />)}</div></div>}
+        {videos.data.length > 0 && <div className="mt-16 border-t border-line pt-14"><SectionHead title={H.videos.title} href={lp(locale, '/media-centre/videos')} linkLabel={H.videos.all} /><div className="grid max-w-3xl gap-5 sm:grid-cols-2">{videos.data.map((v) => <VideoCard key={v.id} e={v} locale={locale} />)}</div></div>}
       </Section>}
 
       {events.data.length > 0 && (
-        <Section title={upcoming.data.length ? d.home.upcomingEvents : d.home.recentEvents} action={<Link href={lp(locale, '/media-centre/events')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+        <Section head={headOf(upcoming.data.length ? 'eventsUpcoming' : 'eventsRecent', '/media-centre/events')}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{events.data.map((e) => <EventCard key={e.id} e={e} locale={locale} />)}</div>
         </Section>
       )}
 
       {projectItems.length > 0 && (
-        <Section title={d.nav.projects} action={<Link href={lp(locale, '/projects')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+        <Section head={headOf('projects', '/projects')}>
           <ProjectsShowcase readMore={d.common.readMore} items={projectItems} />
         </Section>
       )}
 
       {programmes.data.length > 0 && (
-        <Section tone="muted" title={d.home.programmes} action={<Link href={lp(locale, '/programmes')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+        <Section tone="muted" head={headOf('programmes', '/programmes')}>
           <Grid>{programmes.data.map((p) => <FeatureCard key={p.id} e={p} href={hrefFor('programmes', locale, p)} />)}</Grid>
         </Section>
       )}
 
       {members.data.length > 0 && (
-        <Section title={d.home.members} action={<Link href={lp(locale, '/community/members')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+        <Section head={headOf('members', '/community/members')}>
           <MembersCarousel
             items={members.data.filter((m) => m.logo).map((m) => ({ id: m.id, name: m.name ?? '', href: hrefFor('members', locale, m), logo: m.logo!.url }))} />
         </Section>

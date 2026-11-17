@@ -47,13 +47,13 @@ try {
     await page.keyboard.press('Enter'); assert.match(await currentSlide(), /^3 /);
     assert.equal(await page.locator('[aria-roledescription=slide]:not([inert])').count(), 1);
     const before = await currentSlide(); await page.mouse.move(0, 0); await page.locator('header a').first().focus();
-    assert(await page.locator('.hero-keyboard-controls').evaluate((el) => el.getBoundingClientRect().width <= 1));
+    await page.waitForFunction(() => document.querySelector('.hero-keyboard-controls').getBoundingClientRect().width <= 1, null, { timeout: 2000 });
     await page.waitForTimeout(8000); assert.equal(await currentSlide(), before, 'Reduced-motion autoplay');
   });
-  await test('services: featured stories, complete catalogue and responsive art', async () => {
+  await test('services: four featured stories, link to full catalogue', async () => {
     const services = page.locator('#services');
     assert.equal(await services.locator('.service-feature').count(), 4);
-    assert.equal(await services.locator('a').count(), 10); // 9 published services + catalogue link
+    assert.equal(await services.locator('a').count(), 5); // 4 featured services + catalogue link
     for (const href of await services.locator('a').evaluateAll((els) => els.map((el) => el.getAttribute('href')))) {
       assert.equal((await context.request.get(site + href)).status(), 200, href);
     }
@@ -66,11 +66,11 @@ try {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
     await p.goto(`${site}/en`);
     const hero = p.locator('.hero-carousel');
-    await hero.dispatchEvent('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
-    await hero.dispatchEvent('touchend', { changedTouches: [{ clientX: 290, clientY: 160 }] });
+    await hero.dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 300, clientY: 300 }] });
+    await hero.dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 290, clientY: 160 }] });
     assert.match(await p.locator('[data-active=true]').first().getAttribute('aria-label'), /^1 /);
-    await hero.dispatchEvent('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
-    await hero.dispatchEvent('touchend', { changedTouches: [{ clientX: 100, clientY: 310 }] });
+    await hero.dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: 300, clientY: 300 }] });
+    await hero.dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: 100, clientY: 310 }] });
     assert.match(await p.locator('[data-active=true]').first().getAttribute('aria-label'), /^2 /);
     await p.close();
   });
@@ -107,7 +107,7 @@ try {
     assert(await opener.evaluate((e) => e === document.activeElement));
   });
   await test('shared components: content routes render without overflow', async () => {
-    for (const route of ['/en/services', '/en/services/hosting', '/en/community/members', '/en/contact', '/en/media-centre/news', '/en/media-centre/events', '/en/projects', '/fr/contact', '/pt/programmes']) {
+    for (const route of ['/en/services', '/en/network', '/en/about-us', '/en/community', '/en/media-centre', '/en/media-centre/resources', '/en/services/hosting', '/en/community/members', '/en/community/partners', '/en/community/lists', '/en/contact', '/en/media-centre/news', '/en/media-centre/events', '/en/projects', '/fr/contact', '/pt/programmes']) {
       assert.equal((await page.goto(site + route)).status(), 200, route); assert.equal(await page.locator('h1').count(), 1, route); await noOverflow();
     }
   });

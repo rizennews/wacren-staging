@@ -29,7 +29,7 @@ export function MembersCarousel({ items }: { items: MemberLogo[] }) {
       <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((m) => (
           <li key={m.id} className="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)]">
-            <Link href={m.href} title={m.name} data-keep-light className="flex aspect-[3/2] items-center justify-center rounded-xl border border-line bg-white p-3 transition hover:border-brand hover:shadow-md">
+            <Link href={m.href} title={m.name} className="member-logo flex aspect-[3/2] items-center justify-center p-3 transition duration-300 hover:scale-105">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={m.logo} alt={m.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
             </Link>

@@ -160,8 +160,8 @@ button:not(:disabled), summary { cursor: pointer; }
 .service-feature-link { display: inline-flex; align-items: center; gap: .2rem; margin-top: 1.25rem; min-height: 2.75rem; font-size: .9375rem; }
 .service-feature:hover .service-feature-link { text-decoration: underline; text-underline-offset: 4px; }
 .service-art { margin-top: auto; padding-top: .5rem; overflow: hidden; }
-.service-art svg { display: block; width: 100%; height: auto; max-height: 16rem; transition: transform .45s ease; }
-.service-feature:hover .service-art svg { transform: scale(1.035); }
+.service-art > svg { display: block; width: 100%; height: auto; max-height: 16rem; transition: transform .45s ease; }
+.service-feature:hover .service-art > svg { transform: scale(1.035); }
 .service-feature-connectivity { background: radial-gradient(ellipse at 50% 115%, #1279bd, #062744 70%); color: #fff; }
 .service-art-connectivity { color: #8cdcff; }
 .service-feature-connectivity:focus-visible { outline-color: #0072bc; }
@@ -178,4 +178,35 @@ button:not(:disabled), summary { cursor: pointer; }
 .dark .service-art-hosting { color: #8bbbc2; }
 .dark .service-feature-capacity { background: #2a2540; color: #eee7ff; }
 .dark .service-art-capacity { color: #b49ce8; }
-@media (max-width: 767px) { .service-feature { border-radius: 1.25rem; } .service-art svg { max-height: 13rem; } }
+.service-feature-small { width: 100%; }
+.service-feature-small h3 { font-size: clamp(1.5rem, 2vw, 2rem); }
+.service-feature-small .service-feature-copy { padding-top: 2rem; }
+.service-feature-small .service-art > svg { max-height: 12rem; }
+.service-feature-noc { background: #e6f2f1; color: #1d4a47; } .service-art-noc { color: #2f8a84; }
+.service-feature-performance { background: #fdf0e2; color: #6a3d12; } .service-art-performance { color: #d5802a; }
+.service-feature-security { background: #e5ecf6; color: #1c2f55; } .service-art-security { color: #3d5da8; }
+.service-feature-trustbroker { background: #e8f3e6; color: #25502a; } .service-art-trustbroker { color: #3f9a49; }
+.service-feature-video { background: #fbe9ee; color: #6a2038; } .service-art-video { color: #c7456f; }
+.dark .service-feature-noc { background: #16312f; color: #d3f1ee; } .dark .service-art-noc { color: #6fcfc7; }
+.dark .service-feature-performance { background: #3a2a18; color: #ffe8d0; } .dark .service-art-performance { color: #f0a559; }
+.dark .service-feature-security { background: #1c2740; color: #dbe6ff; } .dark .service-art-security { color: #8fabee; }
+.dark .service-feature-trustbroker { background: #1c3220; color: #dbf5dc; } .dark .service-art-trustbroker { color: #7fcf88; }
+.dark .service-feature-video { background: #3a1d29; color: #ffe0ea; } .dark .service-art-video { color: #f08aab; }
+.service-feature-infrastructure { background: #e2f1f7; color: #134a63; } .service-art-infrastructure { color: #1f84ad; }
+.service-feature-gren { background: #f7f0df; color: #5b4310; } .service-art-gren { color: #b2851f; }
+.service-feature-aup { background: #f3e8f5; color: #50215f; } .service-art-aup { color: #9a4fb0; }
+.dark .service-feature-infrastructure { background: #153441; color: #d6f0fb; } .dark .service-art-infrastructure { color: #6cc4e8; }
+.dark .service-feature-gren { background: #382f18; color: #fff0cc; } .dark .service-art-gren { color: #e8be5c; }
+.dark .service-feature-aup { background: #301f38; color: #f6e2fb; } .dark .service-art-aup { color: #d08ae6; }
+@media (max-width: 767px) { .service-feature { border-radius: 1.25rem; } .service-art > svg { max-height: 13rem; } }
+
+/* Homepage member logos sit directly on the page; dark mode keeps a light backing so dark logos stay legible. */
+.dark .member-logo { background: #fff; border-radius: 1rem; }
+
+/* Members page: intro lists use the same soft tinted panels as the service cards. */
+.member-panel { border-radius: 1.75rem; padding: 2rem; }
+.member-panel-nren { background: #e2f1f7; color: #134a63; }
+.member-panel-premium { background: #f7f0df; color: #5b4310; }
+.dark .member-panel-nren { background: #153441; color: #d6f0fb; }
+.dark .member-panel-premium { background: #382f18; color: #fff0cc; }
+@media (max-width: 767px) { .member-panel { border-radius: 1.25rem; padding: 1.5rem; } }

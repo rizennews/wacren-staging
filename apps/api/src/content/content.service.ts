@@ -64,7 +64,17 @@ export class ContentService {
         and.push({ OR: [{ locale }, { locale: 'en', translationGroupId: { notIn: have.map((h: any) => h.translationGroupId) } }] });
       } else and.push({ locale });
     }
-    const out = await this.run(cfg, q, { AND: and });
+    // Years that have content (ignores the year filter itself, so a year switcher can always show every year).
+    const yearsWhere = cfg.yearField ? { AND: [...and] } : null;
+    if (cfg.yearField && /^\d{4}$/.test(q.year ?? '')) {
+      const y = Number(q.year);
+      and.push({ [cfg.yearField]: { gte: new Date(Date.UTC(y, 0, 1)), lt: new Date(Date.UTC(y + 1, 0, 1)) } });
+    }
+    const out: any = await this.run(cfg, q, { AND: and });
+    if (cfg.yearField && yearsWhere) {
+      const rows = await this.d(cfg).findMany({ where: yearsWhere, select: { [cfg.yearField]: true } });
+      out.meta.years = [...new Set<number>(rows.map((r: any) => (r[cfg.yearField!] ? new Date(r[cfg.yearField!]).getUTCFullYear() : 0)).filter(Boolean))].sort((a, b) => b - a);
+    }
     await this.attachMedia(out.data);
     return out;
   }

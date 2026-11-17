@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 type Preview = { url: string; title: string; description: string; image: string; siteName: string; favicon: string };
-const TTL = 6 * 3600_000, MAX_CACHE = 500, MAX_BYTES = 512 * 1024, TIMEOUT = 4000, MAX_REDIRECTS = 3;
+const TTL = 6 * 3600_000, MAX_CACHE = 500, MAX_BYTES = 512 * 1024, TIMEOUT = 10_000, MISS_TTL = 10 * 60_000, MAX_REDIRECTS = 3;
 const cache = new Map<string, { at: number; v: Preview | null }>();
 const hits = new Map<string, { at: number; n: number }>();
 
@@ -44,7 +44,7 @@ function meta(html: string, ...names: string[]) {
   }
   return '';
 }
-const absolute = (v: string, base: string) => { try { const u = new URL(v, base); return /^https?:$/.test(u.protocol) ? u.toString() : ''; } catch { return ''; } };
+const absolute = (v: string, base: string) => { if (!v) return ''; try { const u = new URL(v, base); return /^https?:$/.test(u.protocol) ? u.toString() : ''; } catch { return ''; } };
 
 async function readLimited(res: Response) {
   const reader = res.body?.getReader();
@@ -63,7 +63,7 @@ async function build(start: string): Promise<Preview | null> {
   let url = new URL(start);
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
     await assertPublic(url);
-    const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT), headers: { 'user-agent': 'WACREN-LinkPreview/1.0', accept: 'text/html,application/xhtml+xml' } });
+    const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT), headers: { 'user-agent': 'Mozilla/5.0 (compatible; WACREN-LinkPreview/1.0; +https://wacren.net)', accept: 'text/html,application/xhtml+xml' } });
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) { url = new URL(res.headers.get('location')!, url); continue; }
     if (!res.ok || !/text\/html|application\/xhtml/i.test(res.headers.get('content-type') ?? '')) return null;
     const html = (await readLimited(res)).slice(0, MAX_BYTES);
@@ -93,7 +93,7 @@ export async function GET(req: NextRequest) {
   try { u = new URL(raw); await assertPublic(u); } catch { return NextResponse.json({ message: 'Bad url' }, { status: 400 }); }
 
   const key = u.toString(), hit = cache.get(key);
-  if (hit && now - hit.at < TTL) return hit.v ? NextResponse.json(hit.v, { headers: { 'cache-control': 'public, max-age=3600' } }) : NextResponse.json({ message: 'No preview' }, { status: 404 });
+  if (hit && now - hit.at < (hit.v ? TTL : MISS_TTL)) return hit.v ? NextResponse.json(hit.v, { headers: { 'cache-control': 'public, max-age=3600' } }) : NextResponse.json({ message: 'No preview' }, { status: 404 });
   let v: Preview | null = null;
   try { v = await build(key); } catch { v = null; }
   if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value as string);

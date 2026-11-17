@@ -5,16 +5,17 @@ import { fmtDate, type Dict, type Locale } from '@/lib/i18n';
 import { embedUrl, hrefFor } from '@/lib/routes';
 import { Cover, cx } from './ui';
 
-const card = 'group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg';
+// Same language as the service panels: soft tinted surface, generous radius, no hard border, gentle lift.
+const card = 'group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-sky transition duration-300 hover:-translate-y-[3px] hover:shadow-[0_14px_40px_-22px_#00395e60] focus-visible:outline-offset-4 max-md:rounded-[1.25rem]';
 
-export function NewsCard({ e, locale, resource = 'news' }: { e: Entry; locale: Locale; resource?: 'news' | 'newsletters' }) {
+export function NewsCard({ e, locale, resource = 'news', featured = false }: { e: Entry; locale: Locale; resource?: 'news' | 'newsletters'; featured?: boolean }) {
   return (
-    <Link href={hrefFor(resource, locale, e)} className={card}>
-      <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={e.coverImage} className="transition duration-300 group-hover:scale-105" /></div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+    <Link href={hrefFor(resource, locale, e)} className={cx(card, featured && 'md:flex-row sm:col-span-2')}>
+      <div className={cx('overflow-hidden bg-sky', featured ? 'aspect-[16/9] md:aspect-auto md:w-1/2 md:min-h-[20rem]' : 'aspect-[16/9]')}><Cover media={e.coverImage} className="transition duration-500 group-hover:scale-105" /></div>
+      <div className={cx('flex flex-1 flex-col gap-2', featured ? 'justify-center p-7 md:p-9' : 'p-6')}>
         <time dateTime={e.publishedAt ?? undefined} className="text-xs font-semibold uppercase tracking-wide text-brand-text">{fmtDate(e.publishedAt, locale)}</time>
-        <h3 className="line-clamp-3 text-lg font-semibold leading-snug text-navy group-hover:text-brand-text">{e.title}</h3>
-        {e.excerpt && <p className="line-clamp-3 text-sm text-muted">{e.excerpt}</p>}
+        <h3 className={cx('font-semibold tracking-tight text-navy group-hover:text-brand-text', featured ? 'line-clamp-6 text-2xl leading-tight md:text-[1.75rem]' : 'line-clamp-3 text-lg leading-snug')}>{e.title}</h3>
+        {e.excerpt && <p className={cx('text-muted', featured ? 'line-clamp-4 text-base leading-relaxed' : 'line-clamp-3 text-sm')}>{e.excerpt}</p>}
       </div>
     </Link>
   );
@@ -34,8 +35,8 @@ export function EventCard({ e, locale }: { e: Entry; locale: Locale }) {
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="line-clamp-3 font-semibold leading-snug text-navy group-hover:text-brand-text">{e.title}</h3>
+      <div className="flex flex-1 flex-col gap-1 p-5">
+        <h3 className="line-clamp-3 text-lg font-semibold leading-snug tracking-tight text-navy group-hover:text-brand-text">{e.title}</h3>
         {e.location && <p className="flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5" />{e.location}</p>}
         {e.excerpt && <p className="line-clamp-2 text-sm text-muted">{e.excerpt}</p>}
       </div>
@@ -56,8 +57,8 @@ export function PersonCard({ e, href, locale }: { e: Entry; href: string; locale
 export function MemberCard({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
   return (
     <Link href={hrefFor('members', locale, e)} className={card}>
-      <div data-keep-light className="flex aspect-[3/2] items-center justify-center bg-white p-2">{e.logo ? <Cover media={e.logo} contain /> : <span className="px-4 text-center text-lg font-bold text-brand/50">{e.name}</span>}</div>
-      <div className="border-t border-line p-4"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.name}</h3>{e.country && <p className="mt-0.5 text-sm text-muted">{e.country}</p>}</div>
+      <div data-keep-light className="m-3 flex aspect-[3/2] items-center justify-center rounded-2xl bg-white p-3">{e.logo ? <Cover media={e.logo} contain /> : <span className="px-4 text-center text-lg font-bold text-brand/50">{e.name}</span>}</div>
+      <div className="px-5 pb-5 pt-2"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.name}</h3>{e.country && <p className="mt-0.5 text-sm text-muted">{e.country}</p>}</div>
     </Link>
   );
 }
@@ -71,7 +72,7 @@ export function FeatureCard({ e, href, compact = false }: { e: Entry; href: stri
       {!compact && image && <div className="aspect-[16/9] overflow-hidden bg-sky"><Cover media={image} className="transition duration-300 group-hover:scale-105" /></div>}
       <div className="flex flex-1 flex-col gap-3 p-6">
         {(compact || !image) && <div className="mb-3 flex items-center justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky text-brand-text"><Icon aria-hidden className="h-6 w-6" /></span><ArrowUpRight aria-hidden className="h-5 w-5 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-text" /></div>}
-        <h3 className="text-lg font-semibold text-navy group-hover:text-brand-text">{e.title}</h3>
+        <h3 className="text-xl font-semibold tracking-tight text-navy group-hover:text-brand-text">{e.title}</h3>
         {(e.summary || e.excerpt) && <p className="line-clamp-3 text-sm leading-relaxed text-muted">{textOf(e.summary ?? e.excerpt)}</p>}
       </div>
     </Link>
@@ -85,7 +86,7 @@ export function VideoCard({ e, locale }: { e: Entry; locale: Locale }) {
         <Cover media={e.thumbnail} className="transition duration-300 group-hover:scale-105" />
         <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg"><Play className="ml-0.5 h-6 w-6 fill-current" /></span></span>
       </div>
-      <div className="p-4"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.title}</h3><time className="mt-1 block text-xs text-muted">{fmtDate(e.publishedAt, locale)}</time></div>
+      <div className="p-5"><h3 className="line-clamp-2 text-lg font-semibold tracking-tight text-navy group-hover:text-brand-text">{e.title}</h3><time className="mt-1 block text-xs text-muted">{fmtDate(e.publishedAt, locale)}</time></div>
     </Link>
   );
 }
@@ -94,8 +95,8 @@ export function ResourceRow({ e, locale, d }: { e: Entry; locale: Locale; d: Dic
   const url = e.file?.url ?? e.externalUrl;
   const catName = e.category?.names?.[locale] || e.category?.names?.en;
   return (
-    <li className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-white p-4 transition hover:border-brand">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky text-brand"><FileDown className="h-5 w-5" /></span>
+    <li className="flex flex-wrap items-center gap-4 rounded-2xl bg-sky p-4 transition duration-300 hover:-translate-y-px hover:shadow-[0_10px_30px_-20px_#00395e60]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand"><FileDown className="h-5 w-5" /></span>
       <div className="min-w-0 flex-1">
         <Link href={hrefFor('resources', locale, e)} className="font-semibold text-navy hover:text-brand-text">{e.title}</Link>
         <p className="text-sm text-muted">{[catName, e.file ? `${e.file.mime.split('/').pop()?.toUpperCase()} · ${(e.file.size / 1048576 >= 1 ? (e.file.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(e.file.size / 1024)) + ' KB')}` : null].filter(Boolean).join(' · ')}</p>
@@ -108,8 +109,8 @@ export function ResourceRow({ e, locale, d }: { e: Entry; locale: Locale; d: Dic
 export function JobRow({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
   return (
     <li>
-      <Link href={hrefFor('jobs', locale, e)} className="flex items-center gap-4 rounded-xl border border-line bg-white p-4 transition hover:border-brand">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky text-brand"><Briefcase className="h-5 w-5" /></span>
+      <Link href={hrefFor('jobs', locale, e)} className="flex items-center gap-4 rounded-2xl bg-sky p-4 transition duration-300 hover:-translate-y-px hover:shadow-[0_10px_30px_-20px_#00395e60]">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand"><Briefcase className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1"><h3 className="font-semibold text-navy">{e.title}</h3><p className="text-sm text-muted">{d.careers.posted} {fmtDate(e.publishedAt, locale)}{e.closesAt ? ` · ${d.careers.closes} ${fmtDate(e.closesAt, locale)}` : ''}</p></div>
       </Link>
     </li>

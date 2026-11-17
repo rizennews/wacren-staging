@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { ChevronRight } from 'lucide-react';
 import type { Media } from '@/lib/api';
 import { lp, type Dict, type Locale } from '@/lib/i18n';
 
@@ -64,11 +65,22 @@ export function PageHero({ title, intro, crumbs, locale, d, image }: { title: st
   );
 }
 
-export function Section({ title, action, children, tone, id, intro }: { intro?: string; title?: ReactNode; action?: ReactNode; children: ReactNode; tone?: 'muted'; id?: string }) {
+/** Section header shared with the services showcase: large headline, quiet "Explore all" link. */
+export function SectionHead({ title, href, linkLabel, id }: { title: string; href?: string; linkLabel?: string; id?: string }) {
   return (
-    <section id={id} className={cx('py-14 sm:py-20', tone === 'muted' && 'bg-[var(--steadymeet-workspace-secondary)]')}>
+    <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div><h2 id={id} className="max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight text-navy sm:text-4xl lg:text-5xl">{title}</h2></div>
+      {href && linkLabel && <Link href={href} className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base font-medium text-brand-text hover:underline lg:self-end">{linkLabel}<ChevronRight aria-hidden className="h-4 w-4" /></Link>}
+    </div>
+  );
+}
+
+export function Section({ title, action, children, tone, id, intro, head }: { intro?: string; title?: ReactNode; action?: ReactNode; children: ReactNode; tone?: 'muted'; id?: string; head?: { title: string; href: string; linkLabel: string } }) {
+  return (
+    <section id={id} className={cx(head ? 'py-16 sm:py-24' : 'py-14 sm:py-20', tone === 'muted' && 'bg-[var(--steadymeet-workspace-secondary)]')}>
       <Container>
-        {(title || action) && (
+        {head && <SectionHead {...head} />}
+        {!head && (title || action) && (
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             {title && <div><span aria-hidden className="mb-4 block h-1 w-10 rounded-full bg-gold" /><h2 className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{title}</h2>{intro && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{intro}</p>}</div>}
             {action}
@@ -90,12 +102,28 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export function Chips({ items, active, hrefOf, allLabel, allHref }: { items: { key: string; label: string }[]; active?: string; hrefOf: (key: string) => string; allLabel: string; allHref: string }) {
-  const base = 'rounded-full border px-3.5 py-1.5 text-sm font-medium transition';
+  const base = 'inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition';
+  const on = 'bg-navy text-white', off = 'bg-sky text-navy hover:bg-brand hover:text-white';
   return (
-    <ul className="mb-8 flex flex-wrap gap-2">
-      <li><Link href={allHref} className={cx(base, !active ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand')}>{allLabel}</Link></li>
-      {items.map((i) => <li key={i.key}><Link href={hrefOf(i.key)} className={cx(base, active === i.key ? 'border-brand bg-brand text-white' : 'border-line bg-white hover:border-brand')}>{i.label}</Link></li>)}
+    <ul className="mb-5 flex flex-wrap gap-2">
+      <li><Link href={allHref} className={cx(base, !active ? on : off)}>{allLabel}</Link></li>
+      {items.map((i) => <li key={i.key}><Link href={hrefOf(i.key)} className={cx(base, active === i.key ? on : off)}>{i.label}</Link></li>)}
     </ul>
+  );
+}
+
+/** Year switcher for archive-style lists: "All" plus one pill per year that has content. */
+export function YearTabs({ years, active, hrefOf, allLabel, label }: { years: number[]; active?: number; hrefOf: (year: number | 'all') => string; allLabel: string; label: string }) {
+  if (years.length < 2) return null;
+  const base = 'inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold tabular-nums transition';
+  const on = 'bg-navy text-white', off = 'bg-sky text-navy hover:bg-brand hover:text-white';
+  return (
+    <nav aria-label={label} className="mb-10">
+      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <li className="shrink-0"><Link href={hrefOf('all')} aria-current={active === undefined ? 'true' : undefined} className={cx(base, active === undefined ? on : off)}>{allLabel}</Link></li>
+        {years.map((y) => <li key={y} className="shrink-0"><Link href={hrefOf(y)} aria-current={active === y ? 'true' : undefined} className={cx(base, active === y ? on : off)}>{y}</Link></li>)}
+      </ul>
+    </nav>
   );
 }
 

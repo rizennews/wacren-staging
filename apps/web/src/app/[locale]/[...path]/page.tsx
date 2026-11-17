@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
+import { MailingLists } from '@/components/CommunityPages';
+import { NetworkShowcase, SectionPanels, ServicesShowcase, type PanelItem } from '@/components/ServicesShowcase';
 import { Container, FallbackNotice, PageHero, Prose, cx } from '@/components/ui';
 import { bodyHtml, list, pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { findRedirect } from '@/lib/redirects';
+import { CMS_PANELS } from '@/lib/indexPanels';
+import { hrefFor } from '@/lib/routes';
 import { buildMetadata } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: string; path: string[] }> };
@@ -35,6 +39,49 @@ export default async function CmsPage({ params }: P) {
   const crumbs = [...(parent ? [{ label: parent.title, href: lp(locale, `/${parent.path}`) }] : []), { label: page.title }];
   const nav = siblings?.data.filter((s) => s.parentPath === page.section || s.path === page.section || s.parentPath === page.parentPath || s.path === page.parentPath) ?? [];
   const showNav = nav.length > 1;
+  const isServicesIndex = page.path === 'services';
+  const isNetworkIndex = page.path === 'network';
+  const networkPages = isNetworkIndex ? await list('pages', locale, { parent: 'network', limit: 30 }) : null;
+  const cmsIndex = page.path === 'about-us' ? 'about' : page.path === 'community' ? 'community' : null;
+  const cmsKids = cmsIndex ? await list('pages', locale, { parent: page.path, limit: 30 }) : null;
+  const cmsItems: PanelItem[] = cmsIndex && cmsKids ? CMS_PANELS[cmsIndex].flatMap((def) => {
+    const e = cmsKids.data.find((k) => (k.path ?? k.slug ?? '').includes(def.match));
+    if (e) return [{ id: e.id, href: hrefFor('pages', locale, e), title: e.title, key: def.key, tone: def.tone, art: def.art }];
+    return def.fallback ? [{ id: def.key, href: lp(locale, def.fallback), title: d.nav.contact, key: def.key, tone: def.tone, art: def.art }] : [];
+  }) : [];
+  const services = isServicesIndex ? await list('pages', locale, { parent: 'services', limit: 30 }) : null;
+
+  if (page.path === 'community/lists') return (
+    <>
+      <PageHero title={page.title} locale={locale} d={d} crumbs={crumbs} image={page.heroImage} />
+      {page.locale !== locale && <Container className="pt-6"><FallbackNotice show d={d} /></Container>}
+      <MailingLists html={bodyHtml(page)} locale={locale} />
+    </>
+  );
+
+  if (cmsIndex && cmsItems.length > 0) return (
+    <>
+      <PageHero title={page.title} locale={locale} d={d} crumbs={crumbs} image={page.heroImage} />
+      {page.locale !== locale && <Container className="pt-6"><FallbackNotice show d={d} /></Container>}
+      <SectionPanels items={cmsItems} index={cmsIndex} locale={locale} />
+    </>
+  );
+
+  if (networkPages && networkPages.data.length > 0) return (
+    <>
+      <PageHero title={page.title} locale={locale} d={d} crumbs={crumbs} image={page.heroImage} />
+      {page.locale !== locale && <Container className="pt-6"><FallbackNotice show d={d} /></Container>}
+      <NetworkShowcase pages={networkPages.data} locale={locale} />
+    </>
+  );
+
+  if (services && services.data.length > 0) return (
+    <>
+      <PageHero title={page.title} locale={locale} d={d} crumbs={crumbs} image={page.heroImage} />
+      {page.locale !== locale && <Container className="pt-6"><FallbackNotice show d={d} /></Container>}
+      <ServicesShowcase services={services.data} locale={locale} hideAll />
+    </>
+  );
 
   return (
     <>

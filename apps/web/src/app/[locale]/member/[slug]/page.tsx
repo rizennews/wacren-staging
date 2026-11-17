@@ -19,7 +19,7 @@ export default async function MemberDetail({ params }: { params: Promise<{ local
           <dl>
             <Fact label={d.common.category}>{d.members.kind[e.kind ?? 'MEMBER']}</Fact>
             {e.country && <Fact label={d.common.country}>{e.country}</Fact>}
-            {e.websiteUrl && <Fact label={d.common.website}><a href={e.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text underline">{new URL(e.websiteUrl).hostname}<ExternalLink className="h-3.5 w-3.5" /></a></Fact>}
+            {e.websiteUrl && <Fact label={d.common.website}><a href={e.websiteUrl} data-link-preview target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text underline">{new URL(e.websiteUrl).hostname}<ExternalLink className="h-3.5 w-3.5" /></a></Fact>}
           </dl>
         </InfoCard>
       } />
