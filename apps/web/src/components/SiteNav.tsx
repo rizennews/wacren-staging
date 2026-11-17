@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { lp, type Locale } from '@/lib/i18n';
 import type { NavItem } from '@/lib/nav';
 import { cx } from './ui';
@@ -25,7 +25,7 @@ export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; loca
           {nav.map((i) => (
             <li key={i.href} className="group relative">
               <Link href={lp(locale, i.href)} aria-current={itemActive(i) ? 'true' : undefined}
-                className={cx('flex items-center gap-1 rounded-lg px-3 py-2 text-[0.95rem] font-medium text-navy transition hover:bg-sky hover:text-brand-text', itemActive(i) && 'text-brand-text')}>
+                className={cx('flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[0.95rem] font-medium text-navy transition hover:bg-sky hover:text-brand-text', itemActive(i) && 'text-brand-text')}>
                 {i.label}{i.children && i.children.length > 0 && <ChevronDown aria-hidden className="h-3.5 w-3.5 transition group-hover:rotate-180 group-focus-within:rotate-180" />}
               </Link>
               {i.children && i.children.length > 0 && (
@@ -48,10 +48,6 @@ export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; loca
       </button>
       {open && (
         <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[var(--header-h,4.5rem)] z-40 overflow-y-auto bg-white p-4 xl:hidden">
-          <form action={lp(locale, '/search')} method="get" role="search" className="relative mb-4">
-            <input name="q" type="search" placeholder={labels.placeholder} aria-label={labels.search} className="w-full rounded-lg border border-line px-4 py-3 pr-11 text-sm" />
-            <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-muted"><Search className="h-5 w-5" /><span className="sr-only">{labels.search}</span></button>
-          </form>
           <ul className="space-y-1">
             {nav.map((i) => (
               <li key={i.href}>

@@ -33,4 +33,4 @@ async function handler(req: NextRequest, ctx: { params: Promise<{ path: string[]
   return out;
 }
 
-export { handler as GET, handler as POST, handler as PATCH, handler as DELETE };
+export { handler as GET, handler as POST, handler as PUT, handler as PATCH, handler as DELETE };

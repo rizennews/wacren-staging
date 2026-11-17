@@ -55,6 +55,121 @@ for (const r of ROUTES) {
   });
 }
 
+// ------------------------------------------------------------------ header: top bar (social + search), no long name, search modal
+await step('header: the full organisation name is not in the header and the menu never wraps to two lines', async () => {
+  for (const w of [1280, 1440, 1890]) {
+    await page.setViewportSize({ width: w, height: 800 }); await page.goto(SITE + '/en/about-us', { waitUntil: 'domcontentloaded' });
+    ok(!(await page.locator('header').innerText()).includes('West and Central African'), `full name still in the header at ${w}px`);
+    const hs = await page.$$eval('nav[aria-label=Main] > ul > li > a', (els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    ok(hs.length === 8 && hs.every((h) => h < 44), `menu items wrap at ${w}px: ${hs}`);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+});
+await step('header: social icons and Search sit at the right of the top bar and open in a new tab', async () => {
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' });
+  const bar = page.locator('[data-topbar]'); const social = bar.getByRole('list', { name: 'Follow us' }).getByRole('link');
+  ok((await social.count()) === 7, 'expected 7 social links'); const hrefs = await social.evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  ok(JSON.stringify(hrefs) === JSON.stringify(['https://www.facebook.com/WACRENinfo', 'https://twitter.com/wacren', 'https://www.linkedin.com/company/west-and-central-african-research-and-education-network/', 'https://bsky.app/profile/wacren.bsky.social', 'https://mastodon.social/@WACREN', 'https://photos.wacren.net/', 'https://video.wacren.net/']), 'wrong links/order: ' + hrefs);
+  ok(JSON.stringify(await social.evaluateAll((a) => a.map((x) => x.getAttribute('title')))) === JSON.stringify(['Facebook', 'X', 'LinkedIn', 'Bluesky', 'Mastodon', 'Photos', 'Videos']), 'icon names');
+  for (const l of await social.all()) { ok((await l.getAttribute('target')) === '_blank' && /noopener/.test(await l.getAttribute('rel')) && /^https:\/\//.test(await l.getAttribute('href')), 'unsafe social link'); }
+  const vw = page.viewportSize().width; const sb = await social.first().boundingBox(); const search = await bar.getByRole('button', { name: 'Search' }).boundingBox();
+  ok(sb.x > vw * 0.6, 'social icons are not at the right'); ok(search.x > sb.x, 'Search should sit right of the social icons'); ok(search.x + search.width > vw - 60, 'Search is not at the right edge');
+  ok(/facebook\.com\/WACRENinfo/.test(await social.first().getAttribute('href')), 'facebook url');
+});
+await step('search modal: animates in, focuses the input, traps focus; Escape / X / backdrop close it and restore focus', async () => {
+  await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
+  const opener = page.getByRole('button', { name: 'Search' }); await opener.click();
+  const panel = page.locator('dialog[open] [data-state]'); await panel.waitFor();
+  const early = await panel.evaluate((e) => Number(getComputedStyle(e).opacity)); // mid-transition, just after opening
+  await page.waitForFunction(() => document.querySelector('dialog[open] [data-state=open]') && Number(getComputedStyle(document.querySelector('dialog[open] [data-state]')).opacity) === 1, null, { timeout: 2000 });
+  ok(early < 1, 'panel did not animate (opacity was already 1 right after opening)');
+  ok(await page.evaluate(() => document.activeElement?.tagName === 'INPUT' && !!document.activeElement.closest('dialog')), 'input is not focused');
+  ok((await page.evaluate(() => document.body.style.overflow)) === 'hidden', 'page behind the modal should not scroll');
+  for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); ok(await page.evaluate(() => !!document.activeElement?.closest('dialog')), 'focus escaped the modal'); }
+  await page.keyboard.press('Shift+Tab'); ok(await page.evaluate(() => !!document.activeElement?.closest('dialog')), 'Shift+Tab escaped the modal');
+  await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  ok(await page.evaluate(() => document.activeElement?.textContent?.includes('Search')), 'focus did not return to the Search button'); ok((await page.evaluate(() => document.body.style.overflow)) === '', 'scroll lock not released');
+  await opener.click(); await page.getByRole('button', { name: 'Close' }).last().click(); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await opener.click(); await page.locator('dialog [aria-hidden=true]').first().click({ position: { x: 20, y: 400 } }); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+});
+await step('search modal: empty submit stays; quick links work; query is URL-encoded; translated in FR/PT', async () => {
+  const bar = page.locator('[data-topbar]'); // (the News page has its own "Search" button, so scope to the top bar)
+  await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await bar.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Search' }).click(); ok(page.url().endsWith('/en'), 'navigated with an empty query'); await page.getByRole('dialog').waitFor();
+  await page.getByRole('dialog').getByRole('link', { name: 'News' }).click(); await page.waitForURL('**/en/media-centre/news'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await bar.getByRole('button', { name: 'Search' }).click(); await page.getByRole('dialog').getByPlaceholder('Search the site…').fill('open science & access'); await page.keyboard.press('Enter');
+  await page.waitForURL('**/en/search?q=open%20science%20%26%20access'); await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  ok((await page.getByPlaceholder('Search the site…').inputValue()) === 'open science & access', 'query lost');
+  for (const [loc, hint, btn] of [['fr', 'Appuyez sur Entrée', 'Rechercher'], ['pt', 'Prima Enter', 'Pesquisar']]) {
+    await page.goto(`${SITE}/${loc}`, { waitUntil: 'networkidle' }); await bar.getByRole('button', { name: btn }).click(); await page.getByText(new RegExp(hint)).waitFor();
+    await page.getByRole('dialog').getByPlaceholder(/…/).fill('wacren'); await page.keyboard.press('Enter'); await page.waitForURL(`**/${loc}/search?q=wacren`);
+  }
+});
+await step('header on mobile: top bar keeps social icons and Search; menu button still works', async () => {
+  await page.setViewportSize({ width: 390, height: 800 }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
+  ok((await page.locator('[data-topbar]').getByRole('list', { name: 'Follow us' }).getByRole('link').count()) === 7, 'social icons missing on mobile');
+  const tb = await page.locator('[data-topbar] ul[aria-label="Follow us"]').boundingBox(); ok(tb.x >= 0 && tb.x + tb.width <= 390, 'social icons overflow the phone screen');
+  await page.locator('[data-topbar]').getByRole('button', { name: 'Search' }).click(); await page.getByRole('dialog').getByPlaceholder('Search the site…').waitFor();
+  const box = await page.locator('dialog [data-state]').boundingBox(); ok(box.x >= 0 && box.x + box.width <= 390, 'modal overflows the phone screen'); await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 });
+  await page.getByRole('button', { name: 'Menu' }).click(); await page.locator('#mobile-nav').waitFor(); await page.setViewportSize({ width: 1280, height: 900 });
+});
+await step('social links follow the admin settings: change one, clear one, hide all, restore; labels translate', async () => {
+  const before = (await adm('GET', 'admin/settings/social')).json; const titles = async (loc = 'en') => { await page.goto(`${SITE}/${loc}`, { waitUntil: 'domcontentloaded' }); return page.locator('[data-topbar] ul[aria-label] a').evaluateAll((a) => a.map((x) => x.getAttribute('title'))); };
+  await adm('PUT', 'admin/settings/social', { mastodon: '', video: 'https://video.wacren.net/c/test', facebook: '' }); await page.waitForTimeout(500);
+  const t = await titles(); ok(!t.includes('Mastodon') && !t.includes('Facebook') && t.length === 5, 'icons did not follow settings: ' + t);
+  ok((await page.locator('[data-topbar] a[title=Videos]').getAttribute('href')) === 'https://video.wacren.net/c/test', 'changed link not used');
+  await adm('PUT', 'admin/settings/social', Object.fromEntries(Object.keys(before).map((k) => [k, '']))); await page.waitForTimeout(500);
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' }); ok(!(await page.locator('[data-topbar] ul[aria-label="Follow us"]').count()) && !(await page.locator('[data-topbar] span.w-px').count()), 'empty social settings should hide the icons and the divider');
+  await adm('PUT', 'admin/settings/social', before); await page.waitForTimeout(500);
+  ok((await titles()).length === 7, 'not restored');
+  await page.goto(SITE + '/fr', { waitUntil: 'domcontentloaded' }); ok((await page.locator('[data-topbar] a[title=Photos]').getAttribute('aria-label')) === 'Photos (s’ouvre dans un nouvel onglet)', 'French label: ' + await page.locator('[data-topbar] a[title=Photos]').getAttribute('aria-label'));
+  await page.goto(SITE + '/pt', { waitUntil: 'domcontentloaded' }); ok((await page.locator('[data-topbar] a[title=Vídeos]').getAttribute('aria-label')) === 'Vídeos (abre num novo separador)', 'Portuguese label');
+});
+
+// ------------------------------------------------------------------ footer
+await step('footer: same 7 social links as the header (same order, new tab, translated labels), icons on one row', async () => {
+  await page.goto(SITE + '/en/contact', { waitUntil: 'domcontentloaded' });
+  const head = await page.locator('[data-topbar] ul[aria-label] a').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  const foot = page.locator('footer ul[aria-label="Follow us"] a'); const hrefs = await foot.evaluateAll((a) => a.map((x) => x.getAttribute('href')));
+  ok(hrefs.length === 7 && JSON.stringify(hrefs) === JSON.stringify(head), 'footer links differ from header: ' + hrefs);
+  for (const a of await foot.all()) ok((await a.getAttribute('target')) === '_blank' && /noopener/.test(await a.getAttribute('rel')) && /\(opens in a new tab\)$/.test(await a.getAttribute('aria-label')), 'unsafe or unlabelled link');
+  const ys = new Set((await foot.evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().y))))); ok(ys.size === 1, 'icons wrap onto several rows: ' + [...ys]);
+  const w = await foot.first().evaluate((e) => e.getBoundingClientRect().width); ok(w >= 40, 'footer icons should be larger than the header ones: ' + w);
+  await page.goto(SITE + '/fr/contact', { waitUntil: 'domcontentloaded' }); await page.locator('footer').getByRole('heading', { name: 'Suivez-nous' }).waitFor();
+  ok((await page.locator('footer a[title=Photos]').getAttribute('aria-label')) === 'Photos (s’ouvre dans un nouvel onglet)', 'french label');
+});
+await step('footer: social section follows the admin settings (hidden entirely when every link is empty)', async () => {
+  const before = (await adm('GET', 'admin/settings/social')).json;
+  await adm('PUT', 'admin/settings/social', { mastodon: '', bluesky: '' }); await page.waitForTimeout(500);
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' }); ok((await page.locator('footer ul[aria-label="Follow us"] a').count()) === 5, 'footer did not follow settings');
+  await adm('PUT', 'admin/settings/social', Object.fromEntries(Object.keys(before).map((k) => [k, '']))); await page.waitForTimeout(500);
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' }); ok(!(await page.locator('footer').getByRole('heading', { name: 'Follow us' }).count()), 'empty social settings should hide the whole section');
+  await adm('PUT', 'admin/settings/social', before); await page.waitForTimeout(500);
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' }); ok((await page.locator('footer ul[aria-label="Follow us"] a').count()) === 7, 'not restored');
+});
+await step('footer: columns, CMS services, legal bar, and every internal link resolves (no broken links)', async () => {
+  await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' });
+  const f = page.locator('footer');
+  for (const h of ['About us', 'Network', 'Services', 'Community', 'Media centre', 'More']) await f.getByRole('heading', { name: h, exact: true }).waitFor();
+  const services = await f.locator('h2:has-text("Services") + ul a').allInnerTexts(); ok(services.length >= 9 && services.includes('Hosting'), 'services column: ' + services);
+  ok((await f.innerText()).includes(`© ${new Date().getFullYear()} WACREN`), 'copyright');
+  const hrefs = [...new Set(await f.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href'))))];
+  ok(hrefs.length > 25, 'too few footer links: ' + hrefs.length);
+  const bad = []; for (const h of hrefs) { const r = await fetch(SITE + h, { redirect: 'follow' }); if (!r.ok) bad.push(`${h} -> ${r.status}`); }
+  ok(!bad.length, 'broken footer links: ' + bad.join(', '));
+  ok((await (await fetch(SITE + '/en/feed.xml')).text()).startsWith('<?xml'), 'rss');
+});
+await step('footer: stays at the bottom of short pages and nothing overflows on phone, laptop, wide', async () => {
+  await page.goto(SITE + '/en/does-not-exist', { waitUntil: 'domcontentloaded' });
+  ok(await page.evaluate(() => document.querySelector('footer').getBoundingClientRect().bottom >= window.innerHeight - 1), 'footer floats mid-page on a short page');
+  for (const w of [390, 1280, 1890]) {
+    await page.setViewportSize({ width: w, height: 800 }); await page.goto(SITE + '/en', { waitUntil: 'domcontentloaded' });
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `horizontal overflow at ${w}px`);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+});
+
 // ------------------------------------------------------------------ hero carousel
 const slideState = () => page.$$eval('[aria-roledescription=slide]', (els) => els.map((e) => e.getAttribute('data-active') === 'true'));
 const activeIdx = async () => (await slideState()).indexOf(true);
@@ -116,6 +231,75 @@ await step('hero carousel: an unpublished slide never appears; with no slides th
   await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); ok((await page.locator('[aria-roledescription=carousel]').count()) === 1, 'carousel did not come back');
 });
 
+// ------------------------------------------------------------------ carousel settings (editable in the admin) + back to top
+const heroBefore = (await adm('GET', 'admin/settings/hero')).json;
+const setHero = async (v) => { await adm('PUT', 'admin/settings/hero', v); await page.waitForTimeout(500); };
+const carouselH = async () => page.locator('[aria-roledescription=carousel] > div').first().evaluate((e) => e.getBoundingClientRect().height);
+await step('carousel settings: autoplay off -> no automatic movement and no pause button', async () => {
+  await setHero({ autoplay: false }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await page.mouse.move(5, 5);
+  ok(!(await page.getByRole('button', { name: /slideshow/ }).count()), 'pause/play button should be hidden when autoplay is off');
+  const a = await activeIdx(); await page.waitForTimeout(9000); ok((await activeIdx()) === a, 'moved although autoplay is off');
+  await page.getByRole('button', { name: 'Next slide' }).click(); ok((await activeIdx()) === (a + 1) % 5, 'manual control broken');
+});
+await step('carousel settings: seconds per slide is respected (3 s)', async () => {
+  await setHero({ autoplay: true, intervalSeconds: 3 }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); await page.mouse.move(5, 5);
+  const t0 = Date.now(); await page.waitForFunction(() => document.querySelector('[aria-roledescription=slide][data-active=true]') !== document.querySelectorAll('[aria-roledescription=slide]')[0], null, { timeout: 6500 });
+  const dt = Date.now() - t0; ok(dt < 5500, `took ${dt} ms for a 3 s interval`);
+  console.log(`     (advanced after ${dt} ms)`);
+});
+await step('carousel settings: slide transition moves the photos sideways', async () => {
+  await setHero({ autoplay: false, transition: 'slide' }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
+  ok((await page.locator('[aria-roledescription=carousel]').getAttribute('data-transition')) === 'slide', 'transition attr');
+  const tf = () => page.$$eval('[aria-roledescription=slide]', (els) => els.map((e) => e.style.transform));
+  const t1 = await tf(); ok(t1[0] === 'translateX(0%)' && t1[1] === 'translateX(100%)', JSON.stringify(t1));
+  await page.getByRole('button', { name: 'Next slide' }).click(); const t2 = await tf(); ok(t2[0] === 'translateX(-100%)' && t2[1] === 'translateX(0%)', JSON.stringify(t2));
+});
+await step('carousel settings: arrows and dots can be hidden (pause button stays while autoplay is on)', async () => {
+  await setHero({ autoplay: true, transition: 'fade', showArrows: false, showDots: false }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
+  ok(!(await page.getByRole('button', { name: 'Next slide' }).count()) && !(await page.getByRole('button', { name: 'Previous slide' }).count()), 'arrows still visible');
+  ok(!(await page.getByRole('button', { name: /Go to slide/ }).count()), 'dots still visible'); await page.getByRole('button', { name: 'Pause slideshow' }).waitFor();
+  await page.getByRole('button', { name: 'Pause slideshow' }).focus(); // arrow keys work while focus is inside the carousel
+  await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150); ok((await activeIdx()) === 1, 'keyboard still works without arrows');
+});
+await step('carousel settings: banner height and darkening change the page', async () => {
+  const heights = {};
+  for (const h of ['compact', 'standard', 'tall']) { await setHero({ autoplay: false, showArrows: true, showDots: true, height: h }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); heights[h] = Math.round(await carouselH()); }
+  ok(heights.compact < heights.standard && heights.standard < heights.tall, JSON.stringify(heights));
+  await setHero({ height: 'standard', overlay: 'strong' }); await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
+  ok((await page.locator('[aria-roledescription=slide][data-active=true] div.from-navy\\/95').count()) === 1, 'strong overlay not applied');
+});
+await step('carousel settings: a change in the admin reaches the live page within a second', async () => {
+  await page.goto(SITE + '/en', { waitUntil: 'networkidle' }); ok((await page.locator('[aria-roledescription=carousel]').getAttribute('data-transition')) === 'fade', 'precondition');
+  const t0 = Date.now(); await adm('PUT', 'admin/settings/hero', { transition: 'slide' }); await page.waitForTimeout(350);
+  await page.goto(SITE + '/en'); await page.waitForFunction(() => document.querySelector('[aria-roledescription=carousel]')?.getAttribute('data-transition') === 'slide', null, { timeout: 3000 });
+  console.log(`     (live ${Date.now() - t0} ms after saving)`);
+});
+await adm('PUT', 'admin/settings/hero', heroBefore); await page.waitForTimeout(400);
+
+const topBtn = (name = 'Back to top') => page.getByRole('button', { name });
+await step('back to top: hidden at the top, appears after scrolling, returns to the top and hides', async () => {
+  await page.goto(SITE + '/en/media-centre/news', { waitUntil: 'networkidle' });
+  ok(!(await topBtn().isVisible()), 'visible at the top of the page');
+  await page.evaluate(() => window.scrollTo(0, 1500)); await topBtn().waitFor({ state: 'visible' });
+  await topBtn().click(); await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 4000 });
+  await topBtn().waitFor({ state: 'hidden' });
+  ok(await page.evaluate(() => document.activeElement === document.body), 'focus should move to the document so the button can hide safely');
+  await page.keyboard.press('Tab'); ok(await page.evaluate(() => !!document.activeElement?.closest('header')), 'Tab after going back to the top should start at the top (skip link / header)');
+});
+await step('back to top: present on every kind of page', async () => {
+  for (const r of ['/en', '/en/news/' + news.slug, '/en/services/hosting', '/en/community/members', '/en/contact', '/en/search?q=wacren', '/en/about-us/careers']) {
+    await page.goto(SITE + r, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => window.scrollTo(0, 2500)); await page.waitForTimeout(150);
+    const scrollable = await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 600);
+    if (scrollable) ok(await topBtn().isVisible(), `no back-to-top button on ${r}`);
+  }
+});
+await step('back to top: label is translated; reduced-motion visitors jump instantly', async () => {
+  for (const [loc, label] of [['fr', 'Retour en haut'], ['pt', 'Voltar ao topo']]) { await page.goto(`${SITE}/${loc}/media-centre/news`, { waitUntil: 'networkidle' }); await page.evaluate(() => window.scrollTo(0, 1500)); await topBtn(label).waitFor({ state: 'visible' }); }
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage();
+  await p.goto(SITE + '/en/media-centre/news', { waitUntil: 'networkidle' }); await p.evaluate(() => window.scrollTo(0, 1500)); await p.getByRole('button', { name: 'Back to top' }).click();
+  ok((await p.evaluate(() => window.scrollY)) === 0, 'did not jump straight to the top'); await ctx.close();
+});
+
 // ------------------------------------------------------------------ images
 await step('home page: every image loads (after scrolling)', async () => {
   await page.goto(SITE + '/en', { waitUntil: 'networkidle' });
@@ -136,7 +320,6 @@ await step('nav link navigates and marks the active section', async () => {
 });
 await step('language dropdown (in the nav bar, with flags): FR and PT translate the interface and keep the page', async () => {
   await page.goto(SITE + '/en/contact');
-  ok(!(await page.locator('header .bg-navy').count()), 'the old top bar is still there');
   const trigger = page.getByRole('button', { name: /^Language: English/ }); ok(await trigger.locator('svg').count(), 'no flag on the trigger');
   await trigger.click(); ok((await page.getByRole('menu').locator('svg[viewBox="0 0 60 40"]').count()) === 3, 'expected a flag for each of the 3 languages');
   await page.getByRole('menuitem', { name: 'Français' }).click(); await page.waitForURL('**/fr/contact');
@@ -166,10 +349,11 @@ await step('news list: pagination works and pages differ', async () => {
   await page.getByRole('link', { name: 'Next →' }).click(); await page.waitForURL('**page=2'); ok((await page.locator('main h3').first().innerText()) !== a, 'same first item on page 2');
   ok((await page.locator('main h3').count()) === 12, 'expected 12 cards');
 });
-await step('search icon in the header opens search and finds the Hosting service page', async () => {
-  await page.goto(SITE + '/en'); await page.getByRole('link', { name: 'Search', exact: true }).first().click(); await page.waitForURL('**/en/search');
-  await page.getByPlaceholder('Search the site…').fill('hosting'); await page.keyboard.press('Enter');
+await step('search modal: opens from the top bar, submitting leads to the search page with results', async () => {
+  await page.goto(SITE + '/en'); await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('dialog').getByPlaceholder('Search the site…').fill('hosting'); await page.keyboard.press('Enter');
   await page.waitForURL('**/en/search?q=hosting'); await page.getByRole('link', { name: 'Hosting', exact: true }).first().click(); await page.waitForURL('**/en/services/hosting');
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 3000 });
 });
 await step('video page embeds the video player', async () => {
   await page.goto(`${SITE}/en/video/${video.slug}`); const src = await page.locator('main iframe').first().getAttribute('src'); ok(/youtube-nocookie\.com\/embed\//.test(src), 'no youtube embed: ' + src);

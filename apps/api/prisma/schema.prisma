@@ -268,6 +268,7 @@ model Project {
   slug               String
   title              String
   summary            String?
+  highlights         String? // one highlight per line
   body               String
   coverImageId       String?
   status             Status  @default(DRAFT)
@@ -346,6 +347,13 @@ model HeroSlide {
 
   @@unique([translationGroupId, locale])
   @@index([status, sortOrder])
+}
+
+/// Site-wide settings, one row per settings group (e.g. "hero" for the home carousel). Values are validated by the API.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
 }
 
 // ---------- Forms / ops ----------

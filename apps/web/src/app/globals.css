@@ -18,12 +18,12 @@
 .ui-btn-primary { color: #fff; }
 
 html { scroll-behavior: smooth; }
-body { background: #fff; color: var(--color-ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--steadymeet-canvas); color: var(--color-ink); font-family: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-brand-text); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 /* ---------- article / page typography ---------- */
-.prose-wacren { line-height: 1.75; font-size: 1.0625rem; color: #1f2933; overflow-wrap: anywhere; }
+.prose-wacren { line-height: 1.75; font-size: 1.0625rem; color: var(--color-ink); overflow-wrap: anywhere; }
 .prose-wacren > :first-child { margin-top: 0; }
 .prose-wacren h1, .prose-wacren h2, .prose-wacren h3, .prose-wacren h4 { color: var(--color-navy); font-weight: 700; line-height: 1.25; margin: 2rem 0 .75rem; }
 .prose-wacren h1 { font-size: 2rem; } .prose-wacren h2 { font-size: 1.6rem; } .prose-wacren h3 { font-size: 1.3rem; } .prose-wacren h4 { font-size: 1.1rem; }
@@ -75,3 +75,41 @@ body { background: #fff; color: var(--color-ink); font-family: ui-sans-serif, sy
 .prose-wacren .elementor-button:hover, .prose-wacren a.button:hover { background: var(--color-brand-dark); color: #fff; }
 .prose-wacren .elementor-heading-title { margin: 0 0 .5rem; }
 .prose-wacren .elementor-widget-image img { margin-inline: auto; }
+
+/* body receives programmatic focus after "back to top"; it should not draw a ring around the whole page */
+body[tabindex='-1']:focus, body[tabindex='-1']:focus-visible { outline: none; }
+
+/* ---- scroll reveal (see components/ScrollReveal.tsx) ---- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal.reveal-in { opacity: 1; transform: none; }
+.reveal .grid > *, .reveal ul.grid > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal.reveal-in .grid > * { opacity: 1; transform: none; }
+.reveal.reveal-in .grid > *:nth-child(2) { transition-delay: .08s; }
+.reveal.reveal-in .grid > *:nth-child(3) { transition-delay: .16s; }
+.reveal.reveal-in .grid > *:nth-child(4) { transition-delay: .24s; }
+.reveal.reveal-in .grid > *:nth-child(5) { transition-delay: .32s; }
+.reveal.reveal-in .grid > *:nth-child(n+6) { transition-delay: .4s; }
+@media (prefers-reduced-motion: reduce) { .reveal, .reveal .grid > * { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* ---- accessibility options (components/AccessibilityMenu.tsx) ---- */
+html.a11y-underline a:not(.ui-btn) { text-decoration: underline; text-underline-offset: 3px; }
+html.a11y-readable body, html.a11y-readable :is(button, input, textarea, select) { font-family: Verdana, Arial, Helvetica, sans-serif !important; letter-spacing: .01em; }
+
+/* ---- dark mode: WACREN blue stays the brand; surfaces, text and tints are remapped (toggle in components/AccessibilityMenu.tsx) ---- */
+html.dark { color-scheme: dark;
+  --steadymeet-canvas: #0b141c; --steadymeet-panel: #12202c; --steadymeet-paper: #0b141c; --steadymeet-inset: #0f1b26;
+  --steadymeet-workspace-secondary: #0f1c27; --steadymeet-line: #26394a; --steadymeet-hover: #172a3a;
+  --steadymeet-ink: #e6edf3; --steadymeet-muted: #9fb0c0;
+  --steadymeet-brand-text: #7cc4f2; --steadymeet-brand-dark: #0a86d8; }
+.dark .bg-white { background-color: var(--steadymeet-panel); }
+.dark .bg-sky, .dark .hover\:bg-sky:hover { background-color: #17304a; }
+.dark .bg-sky\/60 { background-color: rgb(23 48 74 / .6); }
+.dark .text-navy { color: #e6edf3; }
+.dark .bg-navy { background-color: #06223a; }
+.dark .from-sky { --tw-gradient-from: #17304a; }
+.dark .to-white { --tw-gradient-to: var(--steadymeet-panel); }
+.dark [data-keep-light] { background: #fff !important; }
+.dark header img[src*="wacren-logo"] { background: #fff; border-radius: .5rem; padding: 2px 8px; }
+.dark .prose-wacren h1, .dark .prose-wacren h2, .dark .prose-wacren h3, .dark .prose-wacren h4, .dark .prose-wacren a:hover { color: #e6edf3; }
+.dark .prose-wacren blockquote, .dark .prose-wacren th { background: #17304a; }
+.dark .prose-wacren img { background: transparent; }

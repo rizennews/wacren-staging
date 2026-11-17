@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { Grid, NewsCard } from '@/components/cards';
+import { LatestVideos } from '@/components/aside';
+import { NewsCard } from '@/components/cards';
 import { Container, Empty, PageHero, Pager } from '@/components/ui';
 import { list } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
@@ -29,8 +30,13 @@ export default async function NewsList({ params, searchParams }: { params: Promi
           <button className="rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">{d.nav.search}</button>
         </form>
         {tag && <p className="mb-6 text-sm">{d.common.tags}: <strong>{tag}</strong> · <Link className="text-brand-text underline" href={base}>{d.common.all}</Link></p>}
-        {r.data.length ? <Grid>{r.data.map((n) => <NewsCard key={n.id} e={n} locale={locale} />)}</Grid> : <Empty>{d.common.noResults}</Empty>}
-        <Pager page={r.meta.page} totalPages={r.meta.totalPages} d={d} hrefOf={(p) => withQuery(base, { q, tag, page: p })} />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div>
+            {r.data.length ? <div className="grid gap-6 sm:grid-cols-2">{r.data.map((n) => <NewsCard key={n.id} e={n} locale={locale} />)}</div> : <Empty>{d.common.noResults}</Empty>}
+            <Pager page={r.meta.page} totalPages={r.meta.totalPages} d={d} hrefOf={(p) => withQuery(base, { q, tag, page: p })} />
+          </div>
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start"><LatestVideos locale={locale} d={d} /></aside>
+        </div>
       </Container>
     </>
   );

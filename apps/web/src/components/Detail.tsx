@@ -4,9 +4,9 @@ import { fmtDate, type Dict, type Locale } from '@/lib/i18n';
 import { Container, Cover, FallbackNotice, PageHero, Prose } from './ui';
 
 /** Shared layout of every single-item page: hero banner, optional cover, body, optional sidebar. */
-export function Detail({ e, locale, d, title, crumbs, meta, cover = true, aside, children, hero }: {
+export function Detail({ e, locale, d, title, crumbs, meta, cover = true, aside, children, hero, lead }: {
   e: Entry; locale: Locale; d: Dict; title: string; crumbs: { label: string; href?: string }[];
-  meta?: ReactNode; cover?: boolean; aside?: ReactNode; children?: ReactNode; hero?: Entry['heroImage'];
+  meta?: ReactNode; cover?: boolean; aside?: ReactNode; children?: ReactNode; hero?: Entry['heroImage']; lead?: ReactNode;
 }) {
   const html = bodyHtml(e);
   return (
@@ -18,6 +18,7 @@ export function Detail({ e, locale, d, title, crumbs, meta, cover = true, aside,
           <article>
             {meta && <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">{meta}</div>}
             {cover && e.coverImage && <div className="mb-8 overflow-hidden rounded-xl bg-sky"><Cover media={e.coverImage} className="max-h-[28rem] !object-contain" /></div>}
+            {lead}
             {html && <Prose html={html} locale={locale} />}
             {children}
           </article>

@@ -2,39 +2,51 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Container, cx } from './ui';
 
 export interface HeroSlideData { id: string; title: string; text?: string | null; imageUrl?: string | null; ctaLabel?: string | null; ctaHref?: string | null }
 export interface HeroLabels { label: string; prev: string; next: string; goTo: string; pause: string; play: string }
+/** Editable in the admin (Settings → Carousel settings) */
+export interface HeroConfig { autoplay: boolean; intervalSeconds: number; transition: 'fade' | 'slide'; height: 'compact' | 'standard' | 'tall'; overlay: 'soft' | 'medium' | 'strong'; showArrows: boolean; showDots: boolean }
+export const HERO_DEFAULTS: HeroConfig = { autoplay: true, intervalSeconds: 7, transition: 'fade', height: 'standard', overlay: 'medium', showArrows: true, showDots: true };
 
-const INTERVAL = 7000;
+const HEIGHT: Record<HeroConfig['height'], string> = {
+  compact: 'h-[26rem] sm:h-[28rem] lg:h-[30rem]',
+  standard: 'h-[34rem] sm:h-[37rem] lg:h-[40rem]',
+  tall: 'h-[38rem] sm:h-[42rem] lg:h-[calc(100svh-4.1rem)] lg:max-h-[54rem] lg:min-h-[40rem]',
+};
+const OVERLAY: Record<HeroConfig['overlay'], string> = {
+  soft: 'from-navy/75 via-navy/40 to-transparent',
+  medium: 'from-navy/90 via-navy/65 to-navy/15',
+  strong: 'from-navy/95 via-navy/80 to-navy/45',
+};
 
-export function HeroCarousel({ slides, labels }: { slides: HeroSlideData[]; labels: HeroLabels }) {
+export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slides: HeroSlideData[]; labels: HeroLabels; config?: HeroConfig }) {
   const n = slides.length;
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [hover, setHover] = useState(false);
   const [focusIn, setFocusIn] = useState(false);
   const touchX = useRef<number | null>(null);
+  const [reduced, setReduced] = useState(false);
+  const playing = config.autoplay && !reduced;
 
-  // visitors who prefer reduced motion get a still slideshow they can step through
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) setPlaying(false);
-  }, []);
+  // visitors who prefer reduced motion get a still slideshow (swipe / arrow keys still work)
+  useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setReduced(true); }, []);
 
   const go = useCallback((to: number) => setI(((to % n) + n) % n), [n]);
 
   useEffect(() => {
     if (!playing || hover || focusIn || n < 2) return;
-    const t = setTimeout(() => setI((x) => (x + 1) % n), INTERVAL);
+    const t = setTimeout(() => setI((x) => (x + 1) % n), config.intervalSeconds * 1000);
     return () => clearTimeout(t);
-  }, [i, playing, hover, focusIn, n]);
+  }, [i, playing, hover, focusIn, n, config.intervalSeconds]);
+
+  const slide = config.transition === 'slide';
 
   return (
     <section
-      aria-roledescription="carousel" aria-label={labels.label}
+      aria-roledescription="carousel" aria-label={labels.label} data-transition={config.transition}
       className="relative overflow-hidden bg-navy text-white"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocus={() => setFocusIn(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocusIn(false); }}
@@ -42,17 +54,18 @@ export function HeroCarousel({ slides, labels }: { slides: HeroSlideData[]; labe
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }}
     >
-      <div className="relative h-[34rem] sm:h-[37rem] lg:h-[40rem]" aria-live={playing ? 'off' : 'polite'}>
+      <div className={cx('relative', HEIGHT[config.height])} aria-live={playing ? 'off' : 'polite'}>
         {slides.map((s, idx) => {
           const active = idx === i;
           return (
             <div key={s.id} role="group" aria-roledescription="slide" aria-label={`${idx + 1} / ${n}`} data-active={active} inert={!active}
-              className={cx('absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none', active ? 'opacity-100' : 'pointer-events-none opacity-0')}>
+              style={slide ? { transform: `translateX(${(idx - i) * 100}%)` } : undefined}
+              className={cx('absolute inset-0 motion-reduce:transition-none', slide ? 'transition-transform duration-700 ease-in-out' : cx('transition-opacity duration-700', active ? 'opacity-100' : 'pointer-events-none opacity-0'))}>
               {s.imageUrl
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={s.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" {...(idx === 0 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} decoding="async" />
                 : <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-navy to-brand" />}
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/15" />
+              <div aria-hidden className={cx('absolute inset-0 bg-gradient-to-r', OVERLAY[config.overlay])} />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/70 to-transparent" />
               <Container className="relative flex h-full flex-col justify-center pb-16 pt-8">
                 <h2 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight drop-shadow-sm sm:text-5xl lg:text-6xl">{s.title}</h2>
@@ -67,29 +80,6 @@ export function HeroCarousel({ slides, labels }: { slides: HeroSlideData[]; labe
           );
         })}
       </div>
-
-      {n > 1 && (
-        <>
-          <button type="button" onClick={() => go(i - 1)} aria-label={labels.prev} className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur transition hover:bg-black/55 sm:flex lg:left-5"><ChevronLeft className="h-6 w-6" /></button>
-          <button type="button" onClick={() => go(i + 1)} aria-label={labels.next} className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur transition hover:bg-black/55 sm:flex lg:right-5"><ChevronRight className="h-6 w-6" /></button>
-          <div className="absolute inset-x-0 bottom-5">
-            <Container className="flex items-center gap-4">
-              <ul className="flex items-center gap-2">
-                {slides.map((s, idx) => (
-                  <li key={s.id}>
-                    <button type="button" onClick={() => go(idx)} aria-label={`${labels.goTo} ${idx + 1}`} aria-current={idx === i ? 'true' : undefined}
-                      className="group flex h-6 items-center"><span className={cx('block h-1.5 rounded-full transition-all', idx === i ? 'w-9 bg-white' : 'w-5 bg-white/45 group-hover:bg-white/80')} /></button>
-                  </li>
-                ))}
-              </ul>
-              <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? labels.pause : labels.play} title={playing ? labels.pause : labels.play}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur transition hover:bg-black/55">
-                {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              </button>
-            </Container>
-          </div>
-        </>
-      )}
     </section>
   );
 }

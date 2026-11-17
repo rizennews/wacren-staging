@@ -32,3 +32,6 @@ body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
 .prose-editor img { max-width: 100%; height: auto; border-radius: .5rem; margin: .5rem 0; }
 .prose-editor pre { background: var(--color-inset); padding: .7rem; border-radius: .5rem; overflow-x: auto; }
 .prose-editor .ProseMirror { outline: none; min-height: 18rem; padding: .9rem 1rem; }
+
+/* body receives programmatic focus after "back to top"; it should not draw a ring around the whole page */
+body[tabindex='-1']:focus, body[tabindex='-1']:focus-visible { outline: none; }

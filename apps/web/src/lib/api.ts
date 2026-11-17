@@ -14,7 +14,7 @@ export interface Entry {
   path?: string; section?: string | null; parentPath?: string | null; sortOrder?: number;
   tags?: { name: string; slug: string }[]; issue?: { id: string; year: number; month: number | null; label: string } | null; category?: { slug: string; names: Record<string, string> } | null;
   coverImage?: Media | null; photo?: Media | null; logo?: Media | null; file?: Media | null; thumbnail?: Media | null; heroImage?: Media | null;
-  translations?: Translation[]; [k: string]: any;
+  highlights?: string | null; translations?: Translation[]; [k: string]: any;
 }
 export interface List<T = Entry> { data: T[]; meta: { page: number; limit: number; total: number; totalPages: number } }
 

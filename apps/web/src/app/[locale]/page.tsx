@@ -2,11 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { EventCard, FeatureCard, Grid, MemberCard, NewsCard } from '@/components/cards';
-import { HeroCarousel, type HeroSlideData } from '@/components/HeroCarousel';
+import { HERO_DEFAULTS, HeroCarousel, type HeroConfig, type HeroSlideData } from '@/components/HeroCarousel';
+import { MembersCarousel } from '@/components/MembersCarousel';
 import { ButtonLink, Container, Cover, Section } from '@/components/ui';
-import { list } from '@/lib/api';
+import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
+import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, LOCALES, type Locale } from '@/lib/i18n';
-import { hrefFor } from '@/lib/routes';
+import { embedUrl, hrefFor } from '@/lib/routes';
+import { NewsCarousel } from '@/components/NewsCarousel';
 import { SITE_URL } from '@/lib/api';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -19,16 +22,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
 
-  const [slideRows, news, upcoming, latestEvents, services, programmes, members] = await Promise.all([
+  // carousel behaviour is edited in the admin; a failing settings call must never break the home page
+  const settings = await apiGet<{ hero?: Partial<HeroConfig> }>('/settings', ['settings']).catch(() => null);
+  const heroConfig: HeroConfig = { ...HERO_DEFAULTS, ...(settings?.hero ?? {}) };
+
+  const [slideRows, news, videos, upcoming, latestEvents, services, programmes, projects, members] = await Promise.all([
     list('hero-slides', locale, { limit: 10 }),
     list('news', locale, { limit: 6 }),
+    list('videos', locale, { limit: 2 }),
     list('events', locale, { limit: 4, when: 'upcoming' }),
     list('events', locale, { limit: 4 }),
     list('pages', locale, { parent: 'services', limit: 6 }),
     list('programmes', locale, { limit: 3 }),
+    list('projects', locale, { limit: 12 }),
     list('members', locale, { kind: 'member', limit: 30 }),
   ]);
   const events = upcoming.data.length ? upcoming : latestEvents;
+  // newest phase first: AfricaConnect4, AfricaConnect3, Africa Digital Campus, TANDEM, then the rest
+  const PROJECT_ORDER = [/africaconnect\s*4/i, /africaconnect\s*3/i, /digital\s*campus/i, /tandem/i];
+  const rank = (t: string) => { const i = PROJECT_ORDER.findIndex((r) => r.test(t)); return i < 0 ? PROJECT_ORDER.length : i; };
+  const projectItems: ProjectItem[] = [...projects.data].sort((a, b) => rank(a.title) - rank(b.title))
+    .map((p) => ({ id: p.id, title: p.title, summary: textOf(p.summary ?? p.excerpt), highlights: (p.highlights ?? '').split('\n').map((h: string) => h.trim()).filter(Boolean), href: hrefFor('projects', locale, p), image: (p.coverImage ?? p.heroImage)?.url }));
   // slide links are stored language-less ("/services"); external links start with http
   const slides: HeroSlideData[] = slideRows.data.map((s) => ({
     id: s.id, title: s.title, text: s.text, imageUrl: s.image?.url, ctaLabel: s.ctaLabel,
@@ -40,7 +54,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {slides.length > 0 ? (
         <>
           <h1 className="sr-only">WACREN – {d.footer.tagline}</h1>
-          <HeroCarousel slides={slides} labels={d.hero} />
+          <HeroCarousel slides={slides} labels={d.hero} config={heroConfig} />
         </>
       ) : (
         <section className="relative overflow-hidden bg-navy text-white">
@@ -63,12 +77,33 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       )}
 
       <Section tone="muted" title={d.home.latestNews} action={<Link href={lp(locale, '/media-centre/news')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
-        <Grid>{news.data.map((n) => <NewsCard key={n.id} e={n} locale={locale} />)}</Grid>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
+          <NewsCarousel label={d.home.latestNews} goTo={d.hero.goTo}>{news.data.map((n) => <NewsCard key={n.id} e={n} locale={locale} />)}</NewsCarousel>
+          {videos.data.length > 0 && (
+            <div className="space-y-5">
+              {videos.data.map((v) => {
+                const embed = embedUrl(v.videoUrl);
+                return embed ? (
+                  <figure key={v.id}>
+                    <div className="aspect-video overflow-hidden rounded-xl bg-navy shadow-md"><iframe src={embed} title={v.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="h-full w-full" /></div>
+                    <figcaption className="mt-2 line-clamp-1 text-sm font-medium text-navy">{v.title}</figcaption>
+                  </figure>
+                ) : null;
+              })}
+            </div>
+          )}
+        </div>
       </Section>
 
       {events.data.length > 0 && (
         <Section title={d.home.latestEvents} action={<Link href={lp(locale, '/media-centre/events')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
-          <div className="grid gap-5 md:grid-cols-2">{events.data.map((e) => <EventCard key={e.id} e={e} locale={locale} />)}</div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{events.data.map((e) => <EventCard key={e.id} e={e} locale={locale} />)}</div>
+        </Section>
+      )}
+
+      {projectItems.length > 0 && (
+        <Section title={d.nav.projects} action={<Link href={lp(locale, '/projects')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
+          <ProjectsShowcase readMore={d.common.readMore} items={projectItems} />
         </Section>
       )}
 
@@ -80,11 +115,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {members.data.length > 0 && (
         <Section title={d.home.members} action={<Link href={lp(locale, '/community/members')} className="text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>}>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-            {members.data.filter((m) => m.logo).slice(0, 12).map((m) => (
-              <li key={m.id}><Link href={hrefFor('members', locale, m)} title={m.name} className="flex aspect-[3/2] items-center justify-center rounded-xl border border-line bg-white p-3 transition hover:border-brand hover:shadow-md"><Cover media={m.logo} contain className="!p-0" /></Link></li>
-            ))}
-          </ul>
+          <MembersCarousel
+            items={members.data.filter((m) => m.logo).map((m) => ({ id: m.id, name: m.name ?? '', href: hrefFor('members', locale, m), logo: m.logo!.url }))} />
         </Section>
       )}
     </>

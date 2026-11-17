@@ -57,7 +57,7 @@ await step('auth cookie is httpOnly (not readable from JS)', async () => {
 });
 
 // ------------------------------------------------------------------ every section loads
-const SECTIONS = ['hero-slides', 'news', 'events', 'newsletters', 'newsletter-issues', 'pages', 'jobs', 'videos', 'resources', 'resource-categories', 'tags', 'members', 'team', 'directors', 'projects', 'programmes', 'contact-messages', 'subscribers', 'redirects', 'users', 'media'];
+const SECTIONS = ['hero-slides', 'settings/hero', 'settings/social', 'news', 'events', 'newsletters', 'newsletter-issues', 'pages', 'jobs', 'videos', 'resources', 'resource-categories', 'tags', 'members', 'team', 'directors', 'projects', 'programmes', 'contact-messages', 'subscribers', 'redirects', 'users', 'media'];
 for (const s of SECTIONS) {
   await step(`section /${s} loads without errors`, async () => {
     await page.goto(`${URL_}/${s}`);
@@ -224,6 +224,41 @@ await step('hero slide: create with image from the picker, publish, appears on t
   ok(mine && mine.image?.url && mine.ctaUrl === '/services' && mine.sortOrder === 999, 'slide not public / no image: ' + JSON.stringify(mine));
   await page.getByRole('link', { name: '+ FR' }).click(); await page.getByText(/Translating into Français/).waitFor();
 });
+await step('carousel settings: edit, save, validate, reset (and the public site receives them)', async () => {
+  const before = await (await fetch('http://localhost:4000/api/v1/settings')).json();
+  await page.goto(URL_ + '/hero-slides'); await page.getByRole('link', { name: 'Carousel settings' }).first().click(); await page.waitForURL('**/settings/hero');
+  await page.getByRole('heading', { name: 'Carousel settings' }).waitFor();
+  await page.locator('#interval').fill('2'); await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByRole('alert').filter({ hasText: 'between 3 and 30' }).waitFor();
+  await page.locator('#interval').fill('12'); await pickById('transition', 'Slide (photos move sideways)'); await pickById('height', 'Tall (almost full screen)');
+  await page.getByRole('switch', { name: 'Show slide indicator dots' }).click();
+  await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByText('Carousel settings saved').waitFor();
+  const after = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).hero;
+  ok(after.intervalSeconds === 12 && after.transition === 'slide' && after.height === 'tall' && after.showDots === false, 'not saved: ' + JSON.stringify(after));
+  await page.reload(); ok((await page.locator('#interval').inputValue()) === '12', 'did not persist across reload');
+  await page.getByRole('button', { name: 'Reset to defaults' }).click(); await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByText('Carousel settings saved').waitFor();
+  const reset = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).hero; ok(JSON.stringify(reset) === JSON.stringify(before.hero), 'reset did not restore defaults');
+});
+await step('social links: edit, validate (rejects unsafe links), save, public site receives them', async () => {
+  const before = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).social;
+  await page.goto(URL_ + '/settings/social'); await page.getByRole('heading', { name: 'Social links' }).waitFor();
+  ok((await page.locator('input[id^=soc-]').count()) === 7, 'expected 7 social fields');
+  ok((await page.locator('#soc-bluesky').inputValue()) === 'https://bsky.app/profile/wacren.bsky.social' && (await page.locator('#soc-photos').inputValue()) === 'https://photos.wacren.net/', 'defaults not shown');
+  await page.locator('#soc-mastodon').fill('javascript:alert(1)'); await page.getByRole('button', { name: 'Save links' }).click(); await page.getByRole('alert').filter({ hasText: 'https://' }).waitFor();
+  ok((await (await fetch('http://localhost:4000/api/v1/settings')).json()).social.mastodon === before.mastodon, 'unsafe link was saved');
+  await page.locator('#soc-mastodon').fill('https://mastodon.social/@e2e'); await page.locator('#soc-bluesky').fill('https://bsky.app/profile/e2e.test'); await page.locator('#soc-video').fill('');
+  await page.getByRole('button', { name: 'Save links' }).click(); await page.getByText('Social links saved').waitFor();
+  const after = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).social;
+  ok(after.mastodon === 'https://mastodon.social/@e2e' && after.bluesky === 'https://bsky.app/profile/e2e.test' && after.video === '', 'not saved: ' + JSON.stringify(after));
+  await page.reload(); ok((await page.locator('#soc-mastodon').inputValue()) === 'https://mastodon.social/@e2e', 'not persisted');
+  for (const k of Object.keys(before)) await page.locator(`#soc-${k}`).fill(before[k]); await page.getByRole('button', { name: 'Save links' }).click(); await page.getByText('Social links saved').waitFor();
+  ok(JSON.stringify((await (await fetch('http://localhost:4000/api/v1/settings')).json()).social) === JSON.stringify(before), 'not restored');
+});
+await step('back to top button appears on long admin pages and returns to the top', async () => {
+  await page.goto(URL_ + '/news'); await page.locator('table tbody tr a').first().waitFor();
+  ok(!(await page.getByRole('button', { name: 'Back to top' }).isVisible()), 'visible at top');
+  await page.evaluate(() => window.scrollTo(0, 1800)); await page.getByRole('button', { name: 'Back to top' }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Back to top' }).click(); await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 4000 });
+});
 await step('event: datetime field round-trips', async () => {
   await page.goto(URL_ + '/events/new');
   await page.getByLabel(new RegExp('^Title\\*?$')).fill(`E2E event ${sfx}`);
@@ -274,6 +309,8 @@ await step('Author account: can sign in, cannot see Users, cannot delete, status
   await p2.goto(URL_ + '/news'); await p2.locator('table tbody tr').first().waitFor();
   ok(!(await p2.getByRole('button', { name: 'Delete' }).count()), 'delete visible to author');
   await p2.goto(URL_ + '/news/new'); await p2.getByText(/As an Author you can save drafts/).waitFor();
+  await p2.goto(URL_ + '/settings/social'); await p2.getByText('Only Editors and Admins can change these links.').waitFor(); ok(!(await p2.getByRole('button', { name: 'Save links' }).count()), 'save visible to author');
+  await p2.goto(URL_ + '/settings/hero'); await p2.getByText('Only Editors and Admins can change these settings.').waitFor(); ok(!(await p2.getByRole('button', { name: 'Save settings' }).count()), 'save button visible to author');
   await ctx2.close();
 });
 await step('change password screen validates mismatches', async () => {

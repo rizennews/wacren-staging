@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { GROUPS, LOCALES, RESOURCES, type LocaleKey } from '@/lib/resources';
 import { MeProvider, useLocale, useMe, type Me } from './Providers';
 import { Icon } from './ui';
+import { ScrollToTop } from './ScrollToTop';
 
 function NavLink({ href, icon, label, active, badge, onClick }: { href: string; icon: string; label: string; active: boolean; badge?: number; onClick?: () => void }) {
   return (
@@ -41,6 +42,8 @@ function Sidebar({ role, unhandled, onNavigate }: { role: string; unhandled: num
           <div key={g} className="space-y-0.5">
             <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">{g}</p>
             {g === 'Content' && <NavLink href="/media" icon="Images" label="Media library" active={is('/media')} onClick={onNavigate} />}
+            {g === 'Settings' && <NavLink href="/settings/hero" icon="SlidersHorizontal" label="Carousel settings" active={is('/settings/hero')} onClick={onNavigate} />}
+            {g === 'Settings' && <NavLink href="/settings/social" icon="Share2" label="Social links" active={is('/settings/social')} onClick={onNavigate} />}
             {items.map((r) => <NavLink key={r.key} href={`/${r.key}`} icon={r.icon} label={r.label} active={is(`/${r.key}`)} badge={r.key === 'contact-messages' ? unhandled : undefined} onClick={onNavigate} />)}
           </div>
         );
@@ -99,6 +102,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           </header>
           <main className="mx-auto max-w-7xl p-4 sm:p-6">{children}</main>
+          <ScrollToTop />
         </div>
       </div>
     </MeProvider>

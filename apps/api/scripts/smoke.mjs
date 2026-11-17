@@ -139,6 +139,47 @@ const s = await call('GET', `/search?q=Smoke`);
 console.log(s.results.length >= 8 ? `PASS search returned ${s.results.length} results across types` : 'FAIL search'); s.results.length >= 8 ? pass++ : fail++;
 await call('GET', '/search?q=a');
 
+// ---- site settings (hero carousel)
+const st0 = await call('GET', '/settings', { auth: false });
+const defOk = st0.hero && typeof st0.hero.autoplay === 'boolean' && st0.hero.intervalSeconds >= 3;
+console.log(defOk ? 'PASS public settings expose hero defaults' : 'FAIL settings defaults ' + JSON.stringify(st0)); defOk ? pass++ : fail++;
+const before = await call('GET', '/admin/settings/hero');
+const put = await call('PUT', '/admin/settings/hero', { body: { intervalSeconds: 11, transition: 'slide', showDots: false } });
+const putOk = put.intervalSeconds === 11 && put.transition === 'slide' && put.showDots === false && put.autoplay === before.autoplay && put.height === before.height;
+console.log(putOk ? 'PASS partial update changes only the given keys' : 'FAIL partial update ' + JSON.stringify(put)); putOk ? pass++ : fail++;
+const st1 = await call('GET', '/settings', { auth: false });
+console.log(st1.hero.intervalSeconds === 11 && st1.hero.transition === 'slide' ? 'PASS public settings reflect the change' : 'FAIL public settings stale'); st1.hero.intervalSeconds === 11 ? pass++ : fail++;
+await call('PUT', '/admin/settings/hero', { body: { intervalSeconds: 2 }, expect: 400 });
+await call('PUT', '/admin/settings/hero', { body: { intervalSeconds: 31 }, expect: 400 });
+await call('PUT', '/admin/settings/hero', { body: { transition: 'spin' }, expect: 400 });
+await call('PUT', '/admin/settings/hero', { body: { autoplay: 'yes' }, expect: 400 });
+await call('PUT', '/admin/settings/hero', { body: [1], expect: 400 });
+await call('PUT', '/admin/settings/nope', { body: {}, expect: 404 });
+await call('GET', '/admin/settings/nope', { expect: 404 });
+await call('PUT', '/admin/settings/hero', { auth: false, body: { autoplay: false }, expect: 401 });
+const stAfterBad = await call('GET', '/settings', { auth: false });
+console.log(stAfterBad.hero.intervalSeconds === 11 ? 'PASS rejected values were not saved' : 'FAIL invalid value was stored'); stAfterBad.hero.intervalSeconds === 11 ? pass++ : fail++;
+const authorSet = (await call('POST', '/admin/users', { body: { email: `set-author-${sfx}@test.dev`, name: 'A', password: 'Author#12345', role: 'AUTHOR' } }));
+const aTok = (await call('POST', '/auth/login', { auth: false, body: { email: authorSet.email, password: 'Author#12345' } })).accessToken;
+const adminTok = token; token = aTok; await call('PUT', '/admin/settings/hero', { body: { autoplay: false }, expect: 403 }); token = adminTok;
+await call('DELETE', `/admin/users/${authorSet.id}`);
+await call('PUT', '/admin/settings/hero', { body: before }); // restore
+const restored = await call('GET', '/settings', { auth: false });
+console.log(JSON.stringify(restored.hero) === JSON.stringify(before) ? 'PASS settings restored' : 'FAIL restore'); JSON.stringify(restored.hero) === JSON.stringify(before) ? pass++ : fail++;
+
+// ---- site settings (social links)
+const soc0 = await call('GET', '/settings', { auth: false });
+const want = { facebook: 'facebook.com/WACRENinfo', x: 'twitter.com/wacren', linkedin: 'linkedin.com/company/west-and-central', bluesky: 'bsky.app/profile/wacren.bsky.social', mastodon: 'mastodon.social/@WACREN', photos: 'photos.wacren.net', video: 'video.wacren.net' };
+const socDef = Object.keys(soc0.social ?? {}).join() === Object.keys(want).join() && Object.entries(want).every(([k, v]) => soc0.social[k].includes(v));
+console.log(socDef ? 'PASS public settings expose exactly the 7 WACREN social links' : 'FAIL social defaults ' + JSON.stringify(soc0.social)); socDef ? pass++ : fail++;
+const socBefore = await call('GET', '/admin/settings/social');
+const socPut = await call('PUT', '/admin/settings/social', { body: { video: ' https://video.wacren.net/c/example ', mastodon: '' } });
+console.log(socPut.video === 'https://video.wacren.net/c/example' && socPut.mastodon === '' && socPut.facebook === socBefore.facebook ? 'PASS social update trims, can clear a link, keeps the others' : 'FAIL social update ' + JSON.stringify(socPut)); socPut.video === 'https://video.wacren.net/c/example' ? pass++ : fail++;
+for (const bad of [{ facebook: 'javascript:alert(1)' }, { x: 'not a link' }, { linkedin: 5 }, { photos: 'https://a b.com' }, { bluesky: 'https://x.com/' + 'a'.repeat(300) }]) await call('PUT', '/admin/settings/social', { body: bad, expect: 400 });
+const socUnknown = await call('PUT', '/admin/settings/social', { body: { flickr: 'https://flickr.com/x' } });
+console.log(!('flickr' in socUnknown) ? 'PASS unknown networks are ignored, not stored' : 'FAIL unknown network kept'); !('flickr' in socUnknown) ? pass++ : fail++;
+await call('PUT', '/admin/settings/social', { body: socBefore }); // restore
+
 // ---- redirects, tags admin, categories, issues
 const rd = await call('POST', '/admin/redirects', { body: { from: `/en/old-${sfx}/`, to: '/new/' } });
 await call('GET', '/redirects');

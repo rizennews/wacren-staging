@@ -108,6 +108,7 @@ export function ResourceList({ resource }: { resource: string }) {
         title={def.label}
         description={def.description}
         actions={<>
+          {def.actions?.map((a) => <Link key={a.href} href={a.href} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium hover:bg-hover"><Icon name={a.icon} />{a.label}</Link>)}
           {def.csvExport && <a href={`/api/proxy/${def.csvExport}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium hover:bg-hover"><Icon name="Download" />Export CSV</a>}
           {!def.noCreate && <Link href={`/${resource}/new`} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"><Icon name="Plus" />New {def.singular}</Link>}
         </>}

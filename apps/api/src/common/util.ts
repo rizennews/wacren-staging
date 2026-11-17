@@ -38,7 +38,7 @@ const decodeEntities = (s: string) =>
 export const cleanText = (t: string) => decodeEntities(sanitizeHtml(t, { allowedTags: [], allowedAttributes: {} })).trim();
 
 const RICH_FIELDS = ['body'];
-const TEXT_FIELDS = ['excerpt', 'description', 'summary'];
+const TEXT_FIELDS = ['excerpt', 'description', 'summary', 'highlights'];
 
 /** Sanitize rich-text fields (HTML) and plain-text fields on write. */
 export function sanitizeData(data: Record<string, any>) {

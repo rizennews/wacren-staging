@@ -43,6 +43,7 @@ export interface ResourceDef {
   adminOnly?: boolean;
   csvExport?: string;
   description?: string;
+  actions?: { label: string; href: string; icon: string }[]; // extra buttons in the list header
 }
 
 export const LOCALES = [
@@ -83,6 +84,7 @@ export const RESOURCES: ResourceDef[] = [
   flow({
     key: 'hero-slides', label: 'Hero slides', singular: 'hero slide', group: 'Content', icon: 'GalleryHorizontal', titleField: 'title',
     description: 'The rotating banner at the top of the home page. Only published slides appear, lowest sort order first.',
+    actions: [{ label: 'Carousel settings', href: '/settings/hero', icon: 'SlidersHorizontal' }],
     columns: [COL.title, COL.status, COL.locale, { key: 'sortOrder', label: 'Order' }],
     fields: [
       { name: 'title', label: 'Headline', type: 'text', required: true },
@@ -256,6 +258,7 @@ export const RESOURCES: ResourceDef[] = [
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
       { name: 'summary', label: 'Summary', type: 'textarea' },
+      { name: 'highlights', label: 'Highlights (one per line)', type: 'textarea', help: 'Short key points shown as a checklist on the homepage, e.g. "EU-funded, 2023–2027". Up to 4 are shown.' },
       body(), status, slug, cover(),
     ],
   }),

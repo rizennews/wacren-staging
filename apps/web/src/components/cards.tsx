@@ -23,9 +23,16 @@ export function NewsCard({ e, locale, resource = 'news' }: { e: Entry; locale: L
 export function EventCard({ e, locale }: { e: Entry; locale: Locale }) {
   const d = e.startsAt ? new Date(e.startsAt) : null;
   return (
-    <Link href={hrefFor('events', locale, e)} className={cx(card, 'flex-row')}>
-      <div className="flex w-20 shrink-0 flex-col items-center justify-center bg-navy px-2 py-4 text-white">
-        {d ? <><span className="text-2xl font-bold leading-none">{d.getDate()}</span><span className="mt-1 text-xs uppercase tracking-wide">{new Intl.DateTimeFormat(locale, { month: 'short' }).format(d)}</span><span className="text-xs text-white/70">{d.getFullYear()}</span></> : <Calendar className="h-6 w-6" />}
+    <Link href={hrefFor('events', locale, e)} className={card}>
+      <div className="relative aspect-[16/9] overflow-hidden bg-sky">
+        <Cover media={e.coverImage} className="transition duration-300 group-hover:scale-105" />
+        {d && (
+          <div className="absolute left-3 top-3 flex min-w-14 flex-col items-center rounded-lg bg-navy px-2.5 py-1.5 text-white shadow-md">
+            <span className="text-xl font-bold leading-none">{d.getDate()}</span>
+            <span className="mt-0.5 text-xs uppercase tracking-wide">{new Intl.DateTimeFormat(locale, { month: 'short' }).format(d)}</span>
+            <span className="text-[10px] text-white/70">{d.getFullYear()}</span>
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="line-clamp-3 font-semibold leading-snug text-navy group-hover:text-brand-text">{e.title}</h3>
@@ -49,7 +56,7 @@ export function PersonCard({ e, href, locale }: { e: Entry; href: string; locale
 export function MemberCard({ e, locale, d }: { e: Entry; locale: Locale; d: Dict }) {
   return (
     <Link href={hrefFor('members', locale, e)} className={card}>
-      <div className="flex aspect-[3/2] items-center justify-center bg-white p-2">{e.logo ? <Cover media={e.logo} contain /> : <span className="px-4 text-center text-lg font-bold text-brand/50">{e.name}</span>}</div>
+      <div data-keep-light className="flex aspect-[3/2] items-center justify-center bg-white p-2">{e.logo ? <Cover media={e.logo} contain /> : <span className="px-4 text-center text-lg font-bold text-brand/50">{e.name}</span>}</div>
       <div className="border-t border-line p-4"><h3 className="line-clamp-2 font-semibold text-navy group-hover:text-brand-text">{e.name}</h3>{e.country && <p className="mt-0.5 text-sm text-muted">{e.country}</p>}</div>
     </Link>
   );

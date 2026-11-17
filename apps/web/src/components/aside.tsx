@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Play } from 'lucide-react';
+import { Cover } from './ui';
 import { list, type Entry } from '@/lib/api';
 import { fmtDate, lp, type Dict, type Locale } from '@/lib/i18n';
 import { hrefFor } from '@/lib/routes';
@@ -16,6 +18,30 @@ export async function LatestNews({ locale, d, exclude }: { locale: Locale; d: Di
         ))}
       </ul>
       <Link href={lp(locale, '/media-centre/news')} className="mt-4 inline-block text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>
+    </section>
+  );
+}
+
+export async function LatestVideos({ locale, d }: { locale: Locale; d: Dict }) {
+  const r = await list('videos', locale, { limit: 3 });
+  if (!r.data.length) return null;
+  return (
+    <section className="rounded-xl border border-line bg-white p-5">
+      <h2 className="mb-4 text-lg font-bold text-navy">{d.nav.videos}</h2>
+      <ul className="space-y-4">
+        {r.data.map((v) => (
+          <li key={v.id}>
+            <Link href={hrefFor('videos', locale, v)} className="group block">
+              <div className="relative aspect-video overflow-hidden rounded-lg bg-navy">
+                <Cover media={v.thumbnail} className="transition duration-300 group-hover:scale-105" />
+                <span className="absolute inset-0 flex items-center justify-center"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg"><Play className="ml-0.5 h-5 w-5 fill-current" /></span></span>
+              </div>
+              <span className="mt-2 line-clamp-2 block text-sm font-medium leading-snug text-navy group-hover:text-brand-text">{v.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link href={lp(locale, '/media-centre/videos')} className="mt-4 inline-block text-sm font-semibold text-brand-text hover:underline">{d.common.viewAll} →</Link>
     </section>
   );
 }

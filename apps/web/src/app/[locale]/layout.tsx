@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Poppins } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { A11Y_INIT_SCRIPT } from '@/components/AccessibilityMenu';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { ScrollReveal } from '@/components/ScrollReveal';
+import { ScrollToTop } from '@/components/ScrollToTop';
 import { SITE_URL } from '@/lib/api';
 import { getDict, isLocale, LOCALES } from '@/lib/i18n';
 import '../globals.css';
+
+const poppins = Poppins({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600', '700'], display: 'swap', variable: '--font-poppins' });
 
 // content comes from the API at request time (cached per fetch and refreshed on publish)
 export const dynamic = 'force-dynamic';
@@ -28,11 +34,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale}>
+    <html lang={locale} className={poppins.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} /></head>
       <body className="flex min-h-screen flex-col">
         <Header locale={locale} />
         <main id="main" className="flex-1">{children}</main>
         <Footer locale={locale} />
+        <ScrollReveal />
+        <ScrollToTop label={getDict(locale).common.backToTop} />
       </body>
     </html>
   );
