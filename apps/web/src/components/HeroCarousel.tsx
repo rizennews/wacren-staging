@@ -9,7 +9,7 @@ export interface HeroSlideData { id: string; title: string; text?: string | null
 export interface HeroLabels { label: string; prev: string; next: string; goTo: string; pause: string; play: string; instructions: string }
 /** Editable in the admin (Settings → Carousel settings). */
 export interface HeroConfig { autoplay: boolean; intervalSeconds: number; transition: 'fade' | 'slide'; height: 'compact' | 'standard' | 'tall'; overlay: 'soft' | 'medium' | 'strong'; showArrows: boolean; showDots: boolean }
-export const HERO_DEFAULTS: HeroConfig = { autoplay: true, intervalSeconds: 7, transition: 'fade', height: 'standard', overlay: 'medium', showArrows: true, showDots: true };
+export const HERO_DEFAULTS: HeroConfig = { autoplay: true, intervalSeconds: 7, transition: 'fade', height: 'standard', overlay: 'medium', showArrows: false, showDots: false };
 const HEIGHT = { compact: 'min-h-[24rem]', standard: 'min-h-[29rem] lg:min-h-[31rem]', tall: 'min-h-[36rem] lg:min-h-[38rem]' };
 
 export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slides: HeroSlideData[]; labels: HeroLabels; config?: HeroConfig }) {
@@ -81,6 +81,13 @@ export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slide
       </div>
       {n > 1 && <>
         <p id={hintId} className="sr-only">{labels.instructions}</p>
+        {config.showArrows && n > 1 && <>
+          <button type="button" className="hero-arrow hero-arrow-prev" aria-label={labels.prev} onClick={() => { setPaused(true); go(i - 1); }}><ChevronLeft aria-hidden className="h-6 w-6" /></button>
+          <button type="button" className="hero-arrow hero-arrow-next" aria-label={labels.next} onClick={() => { setPaused(true); go(i + 1); }}><ChevronRight aria-hidden className="h-6 w-6" /></button>
+        </>}
+        {config.showDots && n > 1 && <div className="hero-dots" role="group" aria-label={labels.label}>
+          {slides.map((sl, k) => <button key={sl.id} type="button" aria-label={`${labels.goTo} ${k + 1}`} aria-current={k === i ? 'true' : undefined} onClick={() => { setPaused(true); go(k); }}><span aria-hidden /></button>)}
+        </div>}
         <div className="hero-keyboard-controls">
           <button type="button" className={control} aria-label={labels.prev} onClick={() => { setPaused(true); go(i - 1); }}><ChevronLeft aria-hidden className="h-5 w-5" /></button>
           <button type="button" className={control} aria-label={labels.next} onClick={() => { setPaused(true); go(i + 1); }}><ChevronRight aria-hidden className="h-5 w-5" /></button>

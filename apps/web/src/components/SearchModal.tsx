@@ -6,8 +6,9 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { lp, type Locale } from '@/lib/i18n';
 import { cx } from './ui';
+import { Highlight, useSuggest } from './SearchSuggest';
 
-export interface SearchLabels { search: string; placeholder: string; hint: string; close: string; quick: string }
+export interface SearchLabels { search: string; placeholder: string; hint: string; close: string; quick: string; empty: string; resultsFor: string; types: Record<string, string> }
 
 /** "Search" button for the top bar. Opens an animated modal; submitting continues on the search page with the query. */
 export function SearchModal({ locale, labels, quick }: { locale: Locale; labels: SearchLabels; quick: { label: string; href: string }[] }) {
@@ -19,6 +20,7 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
   const input = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [active, setActive] = useState(-1);
 
   // mount -> showModal() -> next frames: flip `visible` so the CSS transition has a starting state to animate from
   useEffect(() => {
@@ -38,10 +40,14 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
   };
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  const sugg = useSuggest(q, locale);
+  useEffect(() => setActive(-1), [q]);
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const term = q.trim();
     if (!term) { input.current?.focus(); return; }
+    if (active >= 0 && sugg?.[active]) { router.push(sugg[active].href); close(false); return; }
     router.push(`${lp(locale, '/search')}?q=${encodeURIComponent(term)}`);
     close(false);
   };
@@ -77,13 +83,38 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
                 <span className="sr-only">{labels.search}</span>
                 <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
                 <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} name="q" type="search" autoComplete="off" enterKeyHint="search" placeholder={labels.placeholder}
+                  role="combobox" aria-expanded={!!sugg?.length} aria-controls="search-suggestions" aria-autocomplete="list" aria-activedescendant={active >= 0 ? `sugg-${active}` : undefined}
+                  onKeyDown={(e) => {
+                    const n = sugg?.length ?? 0;
+                    if (e.key === 'ArrowDown' && n) { e.preventDefault(); setActive((a) => (a + 1) % n); }
+                    else if (e.key === 'ArrowUp' && n) { e.preventDefault(); setActive((a) => (a <= 0 ? n - 1 : a - 1)); }
+                  }}
                   className="h-14 w-full rounded-xl border border-line bg-white pl-12 pr-4 text-lg text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15 focus-visible:outline-none" />
               </label>
               <button type="submit" className="h-12 shrink-0 rounded-xl bg-brand px-5 sm:h-14 text-sm font-semibold text-white transition hover:bg-brand-dark">{labels.search}</button>
               <button type="button" onClick={() => close()} aria-label={labels.close} className="flex h-12 w-12 shrink-0 sm:h-14 items-center justify-center rounded-xl text-muted transition hover:bg-sky hover:text-ink"><X className="h-5 w-5" /></button>
             </form>
-            <p className="mt-3 text-xs text-muted">{labels.hint}</p>
-            {quick.length > 0 && (
+            <div aria-live="polite" className="sr-only">{sugg ? (sugg.length ? `${sugg.length}` : labels.empty) : ''}</div>
+            {sugg && (
+              <div className="mt-3 border-t border-line pt-3">
+                {sugg.length === 0 ? <p className="px-2 py-3 text-sm text-muted">{labels.empty}</p> : (
+                  <ul id="search-suggestions" role="listbox" aria-label={labels.search} className="max-h-[42vh] overflow-y-auto">
+                    {sugg.map((r, i) => (
+                      <li key={r.href} id={`sugg-${i}`} role="option" aria-selected={i === active}>
+                        <Link href={r.href} tabIndex={-1} onClick={() => close(false)} onMouseEnter={() => setActive(i)}
+                          className={cx('flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 transition', i === active ? 'bg-sky' : 'hover:bg-sky')}>
+                          <span className="min-w-0 truncate font-medium text-navy"><Highlight text={r.title} term={q.trim()} /></span>
+                          <span className="shrink-0 rounded-full bg-sky px-2.5 py-0.5 text-xs font-semibold text-brand-text">{labels.types[r.type] ?? r.type}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sugg.length > 0 && <Link href={`${lp(locale, '/search')}?q=${encodeURIComponent(q.trim())}`} onClick={() => close(false)} className="mt-2 flex min-h-11 items-center gap-1 px-3 text-sm font-semibold text-brand-text hover:underline">{labels.resultsFor} “{q.trim()}” →</Link>}
+              </div>
+            )}
+            {!sugg && <p className="mt-3 text-xs text-muted">{labels.hint}</p>}
+            {quick.length > 0 && !sugg && (
               <div className="mt-5 border-t border-line pt-4">
                 <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-brand-text">{labels.quick}</h2>
                 <ul className="flex flex-wrap gap-2">
@@ -97,3 +128,4 @@ export function SearchModal({ locale, labels, quick }: { locale: Locale; labels:
     </>
   );
 }
+

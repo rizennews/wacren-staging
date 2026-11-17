@@ -100,10 +100,10 @@ try {
   await test('320px search: input size, query submission and focus restoration', async () => {
     await page.setViewportSize({ width: 320, height: 740 }); await page.goto(`${site}/fr`);
     const opener = page.locator('[data-topbar]').getByRole('button', { name: 'Rechercher', exact: true }); await opener.click();
-    const search = page.getByRole('dialog', { name: 'Rechercher', exact: true }); const input = search.getByRole('searchbox');
+    const search = page.getByRole('dialog', { name: 'Rechercher', exact: true }); const input = search.getByRole('combobox');
     assert((await input.boundingBox()).width >= 220); await noOverflow();
     await input.fill('hosting'); await input.press('Enter'); await page.waitForURL('**/fr/search?q=hosting'); await search.waitFor({ state: 'hidden' });
-    await opener.click(); await search.getByRole('searchbox').waitFor(); await page.keyboard.press('Escape'); await search.waitFor({ state: 'hidden' });
+    await opener.click(); await search.getByRole('combobox').waitFor(); await page.keyboard.press('Escape'); await search.waitFor({ state: 'hidden' });
     assert(await opener.evaluate((e) => e === document.activeElement));
   });
   await test('shared components: content routes render without overflow', async () => {

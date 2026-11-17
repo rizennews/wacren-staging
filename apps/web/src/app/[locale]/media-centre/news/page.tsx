@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Search } from 'lucide-react';
 import { LatestVideos } from '@/components/aside';
+import { SearchField } from '@/components/SearchSuggest';
 import { NewsCard } from '@/components/cards';
 import { Container, Empty, PageHero, Pager, YearTabs } from '@/components/ui';
 import { listByYear } from '@/lib/api';
@@ -24,12 +24,7 @@ export default async function NewsList({ params, searchParams }: { params: Promi
     <>
       <PageHero title={d.nav.news} locale={locale} d={d} crumbs={[{ label: d.nav.media, href: lp(locale, '/media-centre') }, { label: d.nav.news }]} />
       <Container className="py-10">
-        <form action={base} method="get" role="search" className="mb-8 flex max-w-xl gap-2">
-          <label className="relative flex-1"><span className="sr-only">{d.nav.search}</span>
-            <input name="q" defaultValue={q} type="search" placeholder={d.common.searchPlaceholder} className="w-full rounded-lg border border-line py-2.5 pl-10 pr-3" />
-            <Search aria-hidden className="absolute left-3 top-3 h-4.5 w-4.5 text-muted" /></label>
-          <button className="rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">{d.nav.search}</button>
-        </form>
+        <SearchField locale={locale} action={base} variant="inline" types="news" defaultValue={q} label={d.nav.search} placeholder={d.common.searchPlaceholder} buttonLabel={d.nav.search} labels={{ empty: d.search.empty, resultsFor: d.search.for, types: d.search.types }} />
         {tag && <p className="mb-6 text-sm">{d.common.tags}: <strong>{tag}</strong> · <Link className="text-brand-text underline" href={base}>{d.common.all}</Link></p>}
         <YearTabs years={r.meta.years ?? []} active={year} allLabel={d.common.all} label={d.nav.news} hrefOf={(y) => withQuery(base, { q, tag, year: y })} />
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">

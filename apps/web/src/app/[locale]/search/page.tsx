@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Search } from 'lucide-react';
+import { SearchField } from '@/components/SearchSuggest';
 import { Container, Empty, PageHero } from '@/components/ui';
 import { search } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
@@ -23,12 +23,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
     <>
       <PageHero title={d.search.results} locale={locale} d={d} crumbs={[{ label: d.nav.search }]} />
       <Container narrow className="py-10">
-        <form action={lp(locale, '/search')} method="get" role="search" className="mb-10 flex gap-2">
-          <label className="relative flex-1"><span className="sr-only">{d.nav.search}</span>
-            <input name="q" defaultValue={q} type="search" autoFocus={!q} placeholder={d.common.searchPlaceholder} className="w-full rounded-lg border border-line py-3 pl-11 pr-3 text-lg" />
-            <Search aria-hidden className="absolute left-3.5 top-4 h-5 w-5 text-muted" /></label>
-          <button className="rounded-lg bg-brand px-6 font-semibold text-white hover:bg-brand-dark">{d.nav.search}</button>
-        </form>
+        <SearchField locale={locale} action={lp(locale, '/search')} variant="page" defaultValue={q} autoFocus={!q} label={d.nav.search} placeholder={d.common.searchPlaceholder} buttonLabel={d.nav.search} labels={{ empty: d.search.empty, resultsFor: d.search.for, types: d.search.types }} />
         {q.length > 0 && q.length < 2 && <p className="text-muted">{d.search.minChars}</p>}
         {res && !res.results.length && <Empty>{d.search.empty}</Empty>}
         {[...groups.entries()].map(([type, items]) => (

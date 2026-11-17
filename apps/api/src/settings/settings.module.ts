@@ -9,8 +9,8 @@ export const HERO_DEFAULTS = {
   transition: 'fade' as 'fade' | 'slide',
   height: 'standard' as 'compact' | 'standard' | 'tall',
   overlay: 'medium' as 'soft' | 'medium' | 'strong',
-  showArrows: true,
-  showDots: true,
+  showArrows: false,
+  showDots: false,
 };
 type Hero = typeof HERO_DEFAULTS;
 

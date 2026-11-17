@@ -7,8 +7,9 @@ import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { lp, type Locale } from '@/lib/i18n';
 import type { NavItem } from '@/lib/nav';
 import { cx } from './ui';
+import { SearchField, type SuggestLabels } from './SearchSuggest';
 
-export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; locale: Locale; labels: { menu: string; close: string; search: string; placeholder: string }; actions?: React.ReactNode }) {
+export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; locale: Locale; labels: { menu: string; close: string; search: string; placeholder: string; suggest: SuggestLabels }; actions?: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -84,9 +85,7 @@ export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; loca
         className="mobile-menu fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto border-0 bg-white p-0 text-ink">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white px-5 py-4"><span className="text-lg font-semibold text-navy">{labels.menu}</span><button type="button" autoFocus onClick={close} aria-label={labels.close} className="flex h-11 w-11 items-center justify-center rounded-lg text-navy hover:bg-sky"><X aria-hidden className="h-6 w-6" /></button></div>
         <nav aria-label={labels.menu} className="px-4 py-5" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) close(); }}>
-          <form role="search" action={lp(locale, '/search')} className="mb-5 flex gap-2">
-            <label className="min-w-0 flex-1"><span className="sr-only">{labels.search}</span><input name="q" type="search" placeholder={labels.placeholder} required minLength={2} className="h-12 w-full rounded-lg border border-line bg-white px-4 text-ink" /></label><button type="submit" aria-label={labels.search} className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand text-white"><Search aria-hidden className="h-5 w-5" /></button>
-          </form>
+          <SearchField locale={locale} action={lp(locale, '/search')} variant="menu" label={labels.search} placeholder={labels.placeholder} buttonLabel={labels.search} labels={labels.suggest} />
           <ul className="divide-y divide-line">
             {nav.map((item) => <li key={item.href}>
               {item.children?.length ? <details open={itemActive(item)} className="group">

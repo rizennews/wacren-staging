@@ -9,7 +9,7 @@ import { useMe } from '@/components/Providers';
 import { Alert, Card, FieldWrap, Icon, PageHeader } from '@/components/ui';
 
 interface Hero { autoplay: boolean; intervalSeconds: number; transition: 'fade' | 'slide'; height: 'compact' | 'standard' | 'tall'; overlay: 'soft' | 'medium' | 'strong'; showArrows: boolean; showDots: boolean }
-const DEFAULTS: Hero = { autoplay: true, intervalSeconds: 7, transition: 'fade', height: 'standard', overlay: 'medium', showArrows: true, showDots: true };
+const DEFAULTS: Hero = { autoplay: true, intervalSeconds: 7, transition: 'fade', height: 'standard', overlay: 'medium', showArrows: false, showDots: false };
 
 export default function HeroSettingsPage() {
   const me = useMe();
@@ -67,8 +67,8 @@ export default function HeroSettingsPage() {
             <SelectField id="overlay" value={v.overlay} onChange={(x) => set('overlay', x as Hero['overlay'])} disabled={readOnly}
               options={[{ value: 'soft', label: 'Soft' }, { value: 'medium', label: 'Medium' }, { value: 'strong', label: 'Strong' }]} />
           </FieldWrap>
-          <Switch checked={v.showArrows} onChange={(c) => set('showArrows', c)} label="Show previous / next arrows" disabled={readOnly} />
-          <Switch checked={v.showDots} onChange={(c) => set('showDots', c)} label="Show slide indicator dots" disabled={readOnly} />
+          <Switch checked={v.showArrows} onChange={(c) => set('showArrows', c)} label="Show previous / next arrows" description="Buttons on the left and right of the banner. Off by default: visitors can still swipe or use the keyboard." disabled={readOnly} />
+          <Switch checked={v.showDots} onChange={(c) => set('showDots', c)} label="Show slide indicator dots" description="A row of dots at the bottom showing which slide is on screen; each dot jumps to its slide." disabled={readOnly} />
         </Card>
       </div>
     </div>

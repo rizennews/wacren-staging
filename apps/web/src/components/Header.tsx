@@ -39,7 +39,7 @@ export async function Header({ locale }: { locale: Locale }) {
           <SocialLinks links={social} label={d.nav.social} newTab={d.nav.newTab} names={{ ...BRAND_NAMES, photos: d.nav.photos, video: d.nav.videos }} />
           {Object.values(social).some(Boolean) && <span aria-hidden className="mx-1.5 h-4 w-px bg-white/25" />}
           <AccessibilityMenu labels={d.a11y} />
-          <SearchModal locale={locale} quick={quick} labels={{ search: d.nav.search, placeholder: d.common.searchPlaceholder, hint: d.search.hint, close: d.nav.close, quick: d.search.quick }} />
+          <SearchModal locale={locale} quick={quick} labels={{ search: d.nav.search, placeholder: d.common.searchPlaceholder, hint: d.search.hint, close: d.nav.close, quick: d.search.quick, empty: d.search.empty, resultsFor: d.search.for, types: d.search.types }} />
         </Container>
       </div>
       <Container className="flex items-center justify-between gap-4 py-2">
@@ -48,7 +48,7 @@ export async function Header({ locale }: { locale: Locale }) {
           <img src="/wacren-logo.png" alt="" width={68} height={48} className="h-12 w-auto" />
         </Link>
         <div className="ml-auto flex items-center gap-1">
-          <SiteNav nav={nav} locale={locale} labels={{ menu: d.nav.menu, close: d.nav.close, search: d.nav.search, placeholder: d.common.searchPlaceholder }}
+          <SiteNav nav={nav} locale={locale} labels={{ menu: d.nav.menu, close: d.nav.close, search: d.nav.search, placeholder: d.common.searchPlaceholder, suggest: { empty: d.search.empty, resultsFor: d.search.for, types: d.search.types } }}
             actions={<Suspense fallback={<span className="h-10 w-16" />}><LangMenu locale={locale} label={d.common.language} /></Suspense>} />
         </div>
       </Container>

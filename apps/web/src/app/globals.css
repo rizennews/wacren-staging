@@ -210,3 +210,13 @@ button:not(:disabled), summary { cursor: pointer; }
 .dark .member-panel-nren { background: #153441; color: #d6f0fb; }
 .dark .member-panel-premium { background: #382f18; color: #fff0cc; }
 @media (max-width: 767px) { .member-panel { border-radius: 1.25rem; padding: 1.5rem; } }
+
+/* Optional persistent carousel controls (Admin → Carousel settings → arrows / dots). Off by default: the quiet look relies on swipe, keys and focus-only controls. */
+.hero-arrow { position: absolute; z-index: 10; bottom: 1.25rem; display: flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #ffffff4d; background: #00395e66; color: #fff; backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+.hero-arrow:hover { background: #00395eb3; transform: scale(1.06); }
+.hero-arrow-prev { left: 1rem; } .hero-arrow-next { right: 1rem; }
+@media (min-width: 768px) { .hero-arrow { top: 50%; bottom: auto; margin-top: -1.375rem; } .hero-arrow-prev { left: 1.25rem; } .hero-arrow-next { right: 1.25rem; } }
+.hero-dots { position: absolute; z-index: 10; bottom: 1.1rem; left: 50%; display: flex; transform: translateX(-50%); }
+.hero-dots button { display: flex; height: 1.75rem; width: 1.75rem; align-items: center; justify-content: center; }
+.hero-dots button span { display: block; height: .625rem; width: .625rem; border-radius: 9999px; background: #ffffff80; transition: width .25s, background .25s; }
+.hero-dots button[aria-current=true] span { width: 1.5rem; background: #fff; }

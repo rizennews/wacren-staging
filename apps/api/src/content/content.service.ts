@@ -146,7 +146,7 @@ export class ContentService {
 
   async create(cfg: ResourceConfig, body: any, role: string) {
     const row = await this.d(cfg).create({ data: this.prepare(cfg, body, role, true), include: cfg.include });
-    this.reval.trigger(cfg.route);
+    this.reval.trigger(cfg.route, { locale: row.locale, slug: row.slug, path: row.path });
     return row;
   }
   async update(cfg: ResourceConfig, id: string, body: any, role: string) {
@@ -157,12 +157,12 @@ export class ContentService {
       data.publishedAt = cur?.publishedAt ?? new Date();
     }
     const row = await this.d(cfg).update({ where: { id }, data, include: cfg.include });
-    this.reval.trigger(cfg.route);
+    this.reval.trigger(cfg.route, { locale: row.locale, slug: row.slug, path: row.path });
     return row;
   }
   async remove(cfg: ResourceConfig, id: string) {
-    await this.d(cfg).delete({ where: { id } });
-    this.reval.trigger(cfg.route);
+    const row = await this.d(cfg).delete({ where: { id } });
+    this.reval.trigger(cfg.route, { locale: row.locale, slug: row.slug, path: row.path });
     return { ok: true };
   }
 }

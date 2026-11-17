@@ -72,7 +72,7 @@ for (const s of SECTIONS) {
 await step('news list: 20 rows, pagination, search, status filter', async () => {
   await page.goto(URL_ + '/news'); await page.locator('table tbody tr a').first().waitFor();
   ok((await page.locator('table tbody tr').count()) === 20, 'expected 20 rows');
-  await page.getByRole('button', { name: /next/i }).click(); await page.waitForTimeout(600);
+  await page.getByRole('button', { name: /^next/i }).click(); await page.waitForTimeout(600); // ^ so the dev-mode "Open Next.js Dev Tools" button does not match
   ok((await page.locator('table tbody tr').count()) === 20, 'page 2 rows');
   await page.getByLabel(new RegExp('^Search\\*?$')).fill('climate');
   await page.waitForFunction(() => document.querySelectorAll('table tbody tr').length < 20, null, { timeout: 8000 });
@@ -230,10 +230,10 @@ await step('carousel settings: edit, save, validate, reset (and the public site 
   await page.getByRole('heading', { name: 'Carousel settings' }).waitFor();
   await page.locator('#interval').fill('2'); await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByRole('alert').filter({ hasText: 'between 3 and 30' }).waitFor();
   await page.locator('#interval').fill('12'); await pickById('transition', 'Slide (photos move sideways)'); await pickById('height', 'Tall (almost full screen)');
-  await page.getByRole('switch', { name: 'Show slide indicator dots' }).click();
+  await page.getByRole('switch', { name: 'Show slide indicator dots' }).click(); // flips whatever the stored value is
   await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByText('Carousel settings saved').waitFor();
   const after = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).hero;
-  ok(after.intervalSeconds === 12 && after.transition === 'slide' && after.height === 'tall' && after.showDots === false, 'not saved: ' + JSON.stringify(after));
+  ok(after.intervalSeconds === 12 && after.transition === 'slide' && after.height === 'tall' && after.showDots === !before.hero.showDots, 'not saved: ' + JSON.stringify(after));
   await page.reload(); ok((await page.locator('#interval').inputValue()) === '12', 'did not persist across reload');
   await page.getByRole('button', { name: 'Reset to defaults' }).click(); await page.getByRole('button', { name: 'Save settings' }).click(); await page.getByText('Carousel settings saved').waitFor();
   const reset = (await (await fetch('http://localhost:4000/api/v1/settings')).json()).hero; ok(JSON.stringify(reset) === JSON.stringify(before.hero), 'reset did not restore defaults');
