@@ -27,7 +27,7 @@ class MediaController {
       },
       filename: (_req, f, cb) => cb(null, `${randomUUID()}${extname(f.originalname).toLowerCase()}`),
     }),
-    limits: { fileSize: 25 * 1024 * 1024 },
+    limits: { fileSize: 50 * 1024 * 1024 },
     fileFilter: (_req, f, cb) => (ALLOWED.test(f.mimetype) ? cb(null, true) : cb(new BadRequestException(`File type ${f.mimetype} not allowed`), false)),
   }))
   async upload(@UploadedFile() file: Express.Multer.File, @Body('alt') alt?: string) {

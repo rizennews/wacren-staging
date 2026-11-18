@@ -1,139 +1,26 @@
 {
- "startedAt": "2026-11-16T15:18:13.893Z",
+ "startedAt": "2026-11-18T06:09:32.526Z",
  "dryRun": false,
- "api": "http://localhost:4000/api/v1",
+ "api": "http://api:4000/api/v1",
  "stages": {
   "media": {
-   "created": 0,
+   "created": 1,
    "updated": 0,
    "skipped": 727,
-   "failed": 1,
-   "errors": [
-    "2025/02/44438-doc-AUE_2024_French.pdf: >25MB"
-   ]
+   "failed": 0,
+   "errors": []
   },
   "media-extra": {
    "created": 0,
    "updated": 0,
    "skipped": 1,
-   "failed": 1,
-   "errors": [
-    "https://wacren.net/wp-content/uploads/2025/02/44438-doc-AUE_2024_French.pdf: >25MB"
-   ]
-  },
-  "taxonomy": {
-   "created": 0,
-   "updated": 0,
-   "skipped": 88,
-   "failed": 0,
-   "errors": []
-  },
-  "pages": {
-   "created": 0,
-   "updated": 68,
-   "skipped": 1,
-   "failed": 0,
-   "errors": []
-  },
-  "news": {
-   "created": 0,
-   "updated": 294,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "events": {
-   "created": 0,
-   "updated": 76,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "newsletters": {
-   "created": 0,
-   "updated": 131,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "jobs": {
-   "created": 0,
-   "updated": 21,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "members": {
-   "created": 0,
-   "updated": 26,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "team": {
-   "created": 0,
-   "updated": 16,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "directors": {
-   "created": 0,
-   "updated": 9,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "projects": {
-   "created": 0,
-   "updated": 6,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "programmes": {
-   "created": 0,
-   "updated": 3,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "resources": {
-   "created": 0,
-   "updated": 25,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "videos": {
-   "created": 0,
-   "updated": 12,
-   "skipped": 0,
-   "failed": 0,
-   "errors": []
-  },
-  "redirects": {
-   "created": 0,
-   "updated": 0,
-   "skipped": 25,
    "failed": 0,
    "errors": []
   }
  },
  "warnings": [
-  "media-extra: could not download https://wacren.net/wp-content/uploads/2020/11/F-Blac-Kenten-Hunu-cover-1024x1024.jpg (404)",
-  "newsletters: 17 articles have no issue (quarter) on the old site",
-  "members: country detected for 12/26; fill the rest in admin",
-  "directors: position found for 2/9; fill the rest in admin",
-  "resources: no file found for \"RFQ for the 10GBps IP Transit Capacity\" – imported as DRAFT",
-  "1 upload URLs in page bodies were not found in data/media and remain pointing at wacren.net (re-run media.mjs)"
+  "media-extra: could not download https://wacren.net/wp-content/uploads/2020/11/F-Blac-Kenten-Hunu-cover-1024x1024.jpg (404)"
  ],
- "assumptions": [
-  "events: startsAt set to the original post date for all 76 events (the old site stored no separate event date). Editors should correct real dates in the admin.",
-  "jobs: the old site stored no closing date; 19 jobs older than 90 days got closesAt = posted date + 30 days so they don't show as open. Review in admin."
- ],
- "unmappedMedia": [
-  "https://wacren.net/wp-content/uploads/2025/02/44438-doc-AUE_2024_French.pdf"
- ],
- "finishedAt": "2026-11-16T15:19:38.110Z"
+ "assumptions": [],
+ "finishedAt": "2026-11-18T06:09:38.312Z"
 }

@@ -1,0 +1,72 @@
+# Production stack. Host nginx proxies to the 127.0.0.1 ports below.
+# Usage: cp deploy/.env.example .env && edit, then: docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wacren
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: wacren
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wacren"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./apps/api
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgresql://wacren:${DB_PASSWORD}@db:5432/wacren
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      CORS_ORIGINS: ${SITE_URL},${ADMIN_URL}
+      PUBLIC_API_URL: ${API_URL}
+      UPLOAD_DIR: /data/uploads
+      REVALIDATE_URL: http://web:3000/api/revalidate
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?set REVALIDATE_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@wacren.net}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes: [uploads:/data/uploads]
+    ports: ["127.0.0.1:4000:4000"]
+
+  web:
+    build: ./apps/web
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: http://api:4000/api/v1
+      SITE_URL: ${SITE_URL}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+    ports: ["127.0.0.1:3000:3000"]
+
+  admin:
+    build: ./apps/admin
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: http://api:4000/api/v1
+    ports: ["127.0.0.1:3001:3001"]
+
+  # One-shot content import (scraped WordPress data -> API). Run once after first start:
+  #   docker compose --profile import run --rm import
+  import:
+    profiles: ["import"]
+    image: node:22-alpine
+    working_dir: /work
+    depends_on: [api]
+    environment:
+      API_URL: http://api:4000/api/v1
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@wacren.net}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    volumes:
+      - ./migration:/work
+      - /work/node_modules
+    command: sh -c "npm ci && (node import.mjs; echo import exit=$$?; node seed-hero.mjs)"
+
+volumes:
+  pgdata:
+  uploads:

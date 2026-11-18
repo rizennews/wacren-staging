@@ -130,7 +130,7 @@ async function stageMedia() {
 }
 
 async function uploadFile(st, legacy, buf, name, ext, label) {
-  if (buf.length > 25 * 1024 * 1024) { st.failed++; st.errors.push(`${label}: >25MB`); return; }
+  if (buf.length > 50 * 1024 * 1024) { st.failed++; st.errors.push(`${label}: >50MB`); return; }
   const form = new FormData();
   form.append('file', new Blob([buf], { type: MIME[ext] }), name);
   form.append('alt', path.basename(name, path.extname(name)).replace(/[-_]+/g, ' '));
