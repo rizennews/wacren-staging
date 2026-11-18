@@ -9,7 +9,7 @@ type Mode = 'system' | 'light' | 'dark';
 type State = { size: number; underline: boolean; readable: boolean; mode: Mode };
 
 export const A11Y_KEY = 'wacren-a11y';
-const DEFAULT: State = { size: 1, underline: false, readable: false, mode: 'system' };
+const DEFAULT: State = { size: 1, underline: false, readable: false, mode: 'light' };
 const SIZES = [87.5, 100, 112.5, 125, 150]; // % of the browser's base font size; every rem-based size scales with it
 
 const isDark = (m: Mode) => m === 'dark' || (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -24,13 +24,13 @@ function apply(s: State) {
 function load(): State {
   try {
     const v = JSON.parse(localStorage.getItem(A11Y_KEY) ?? 'null');
-    if (v && typeof v === 'object') return { size: Math.min(SIZES.length - 1, Math.max(0, Number(v.size ?? 1) | 0)), underline: !!v.underline, readable: !!v.readable, mode: v.mode === 'light' || v.mode === 'dark' ? v.mode : 'system' };
+    if (v && typeof v === 'object') return { size: Math.min(SIZES.length - 1, Math.max(0, Number(v.size ?? 1) | 0)), underline: !!v.underline, readable: !!v.readable, mode: v.mode === 'dark' || v.mode === 'system' ? v.mode : 'light' };
   } catch { /* unreadable storage: use defaults */ }
   return DEFAULT;
 }
 
 /** Inline script (runs before first paint) that re-applies the visitor's saved settings, so the page never flashes at the default size. */
-export const A11Y_INIT_SCRIPT = `try{var h=document.documentElement,s=JSON.parse(localStorage.getItem('${A11Y_KEY}')||'null')||{},m=s.mode,z=[87.5,100,112.5,125,150][Math.min(4,Math.max(0,Number(s.size??1)|0))];if(z&&z!==100)h.style.fontSize=z+'%';if(s.underline)h.classList.add('a11y-underline');if(s.readable)h.classList.add('a11y-readable');if(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))h.classList.add('dark')}catch(e){}`;
+export const A11Y_INIT_SCRIPT = `try{var h=document.documentElement,s=JSON.parse(localStorage.getItem('${A11Y_KEY}')||'null')||{},m=s.mode,z=[87.5,100,112.5,125,150][Math.min(4,Math.max(0,Number(s.size??1)|0))];if(z&&z!==100)h.style.fontSize=z+'%';if(s.underline)h.classList.add('a11y-underline');if(s.readable)h.classList.add('a11y-readable');if(m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))h.classList.add('dark')}catch(e){}`;
 
 export function AccessibilityMenu({ labels }: { labels: A11yLabels }) {
   const [open, setOpen] = useState(false);
