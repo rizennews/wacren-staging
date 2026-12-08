@@ -57,6 +57,7 @@ interface Tween {
 export function NotFoundGlobe() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
+  const markerBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
 
   const activeIdxRef = useRef(0);
@@ -130,9 +131,8 @@ export function NotFoundGlobe() {
     const markersFor = (idx: number) =>
       HUBS.map((h, i) => ({
         location: h.location,
-        size: i === idx ? 0.07 : 0.035,
-        // Only the active hub gets an id -> cobe creates a single anchor element for it.
-        ...(i === idx ? { id: 'active-hub' } : {}),
+        size: i === idx ? 0.075 : 0.045,
+        id: h.id,
       }));
 
     let lastIdx = activeIdxRef.current;
@@ -188,10 +188,24 @@ export function NotFoundGlobe() {
 
       globe.update({ phi: phi.current, theta: theta.current, width: width * 2, height: width * 2 });
 
-      // Keep the pin on the active marker's real projected position, gliding when the target changes.
-      const anchor = Array.from(wrapper.children).find(
-        (el) => el !== canvas && el.tagName === 'DIV',
-      ) as HTMLElement | undefined;
+      // Sync clickable hit-targets for every hub and keep the pin on the active hub.
+      const rootStyle = getComputedStyle(document.documentElement);
+      const anchorDivs = Array.from(wrapper.children).filter(
+        (el): el is HTMLElement => el !== canvas && el.tagName === 'DIV',
+      );
+
+      HUBS.forEach((hub, i) => {
+        const btn = markerBtnRefs.current[i];
+        const anc = anchorDivs[i];
+        if (!btn || !anc) return;
+        const vis = rootStyle.getPropertyValue(`--cobe-visible-${hub.id}`).trim() !== '';
+        btn.style.left = anc.style.left;
+        btn.style.top = anc.style.top;
+        btn.style.display = vis ? 'block' : 'none';
+      });
+
+      const activeHub = HUBS[idx];
+      const anchor = anchorDivs[idx];
       if (anchor && pinRef.current) {
         const ax = parseFloat(anchor.style.left);
         const ay = parseFloat(anchor.style.top);
@@ -209,7 +223,7 @@ export function NotFoundGlobe() {
           pinRef.current.style.top = `${pinY}%`;
           // cobe sets --cobe-visible-<id> on :root only while the marker is on the front of the globe.
           const visible =
-            getComputedStyle(document.documentElement).getPropertyValue('--cobe-visible-active-hub').trim() !== '';
+            rootStyle.getPropertyValue(`--cobe-visible-${activeHub.id}`).trim() !== '';
           pinRef.current.style.opacity = visible ? '1' : '0';
           pinRef.current.style.pointerEvents = visible ? '' : 'none';
         }
@@ -260,6 +274,14 @@ export function NotFoundGlobe() {
     d.lastY = e.clientY;
     d.lastT = now;
     lastInteraction.current = now;
+  };
+
+  const selectHub = (idx: number) => {
+    dragging.current = null;
+    velocity.current = { phi: 0, theta: 0 };
+    lastInteraction.current = -Infinity;
+    setActiveIdx(idx);
+    rotateTo(idx);
   };
 
   const endDrag = (e: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -318,6 +340,21 @@ export function NotFoundGlobe() {
             className="h-full w-full cursor-grab active:cursor-grabbing"
           />
         </div>
+
+        {/* Clickable hit-targets over every highlighted country marker on the globe */}
+        {HUBS.map((hub, i) => (
+          <button
+            key={hub.id}
+            ref={(el) => {
+              markerBtnRefs.current[i] = el;
+            }}
+            type="button"
+            aria-label={`Focus ${hub.nren} in ${hub.country}`}
+            onClick={() => selectHub(i)}
+            style={{ display: 'none' }}
+            className="pointer-events-auto absolute z-15 h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-transparent transition hover:ring-2 hover:ring-[#7cc4f2]/80 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          />
+        ))}
 
         {/* Pin: follows the active marker's projected location every frame */}
         <div ref={pinRef} className="absolute z-20 opacity-0 transition-opacity duration-500" style={{ left: '50%', top: '30%' }}>
