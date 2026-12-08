@@ -1,39 +1,67 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { LatestVideos } from '@/components/aside';
-import { SearchField } from '@/components/SearchSuggest';
-import { NewsCard } from '@/components/cards';
-import { Container, Empty, PageHero, Pager, YearTabs } from '@/components/ui';
-import { listByYear } from '@/lib/api';
-import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
-import { pageNum, str, withQuery, type SP } from '@/lib/params';
+import { NewsDirectory } from '@/components/NewsDirectory';
+import { Container } from '@/components/ui';
+import { list } from '@/lib/api';
+import { getDict, isLocale, type Locale } from '@/lib/i18n';
+import { mergeCmsNews } from '@/lib/newsData';
 import { buildMetadata } from '@/lib/seo';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params; const l: Locale = isLocale(locale) ? locale : 'en';
-  return buildMetadata({ locale: l, title: getDict(l).nav.news, path: '/media-centre/news' });
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const l: Locale = isLocale(locale) ? locale : 'en';
+  return buildMetadata({
+    locale: l,
+    title: getDict(l).nav.news,
+    path: '/media-centre/news',
+  });
 }
 
-export default async function NewsList({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SP }) {
-  const { locale: raw } = await params; const locale: Locale = isLocale(raw) ? raw : 'en'; const d = getDict(locale);
-  const sp = await searchParams; const page = pageNum(sp.page); const q = str(sp.q); const tag = str(sp.tag);
-  const yearParam = str(sp.year);
-  const { result: r, year } = await listByYear('news', locale, yearParam, { page, limit: 12, q, tag }, !!(q || tag));
-  const base = lp(locale, '/media-centre/news');
+export default async function NewsList({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: raw } = await params;
+  const locale: Locale = isLocale(raw) ? raw : 'en';
+  const d = getDict(locale);
+
+  const res = await list('news', locale, { limit: 100 }).catch(() => ({
+    data: [],
+    meta: { page: 1, limit: 100, total: 0, totalPages: 1 },
+  }));
+  const items = mergeCmsNews(res.data, locale);
+
   return (
     <>
-      <PageHero title={d.nav.news} locale={locale} d={d} crumbs={[{ label: d.nav.media, href: lp(locale, '/media-centre') }, { label: d.nav.news }]} />
-      <Container className="py-10">
-        <SearchField locale={locale} action={base} variant="inline" types="news" defaultValue={q} label={d.nav.search} placeholder={d.common.searchPlaceholder} buttonLabel={d.nav.search} labels={{ empty: d.search.empty, resultsFor: d.search.for, types: d.search.types }} />
-        {tag && <p className="mb-6 text-sm">{d.common.tags}: <strong>{tag}</strong> · <Link className="text-brand-text underline" href={base}>{d.common.all}</Link></p>}
-        <YearTabs years={r.meta.years ?? []} active={year} allLabel={d.common.all} label={d.nav.news} hrefOf={(y) => withQuery(base, { q, tag, year: y })} />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div>
-            {r.data.length ? <div className="grid gap-6 sm:grid-cols-2">{r.data.map((n, i) => <NewsCard key={n.id} e={n} locale={locale} featured={i === 0 && page === 1 && !q && !tag} />)}</div> : <Empty>{d.common.noResults}</Empty>}
-            <Pager page={r.meta.page} totalPages={r.meta.totalPages} d={d} hrefOf={(p) => withQuery(base, { q, tag, year: yearParam ?? year, page: p })} />
-          </div>
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start"><LatestVideos locale={locale} d={d} /></aside>
-        </div>
+      <section className="relative overflow-x-clip bg-gradient-to-br from-[#002642] via-[#00395e] to-[#0072bc] pb-20 pt-28 text-white sm:pb-28 sm:pt-36">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(45rem_24rem_at_80%_10%,rgba(124,196,242,0.22),transparent)]"
+        />
+        <Container className="relative text-center">
+          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            WACREN {d.nav.news}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg">
+            Announcements, infrastructure milestones, and stories from research and education networks across West and Central Africa.
+          </p>
+        </Container>
+        <svg
+          aria-hidden
+          viewBox="0 0 1440 56"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-8 w-full fill-[var(--steadymeet-canvas)] sm:h-12"
+        >
+          <path d="M0,0 C360,56 1080,56 1440,0 L1440,56 L0,56 Z" />
+        </svg>
+      </section>
+
+      <Container className="py-12 sm:py-16">
+        <NewsDirectory items={items} />
       </Container>
     </>
   );

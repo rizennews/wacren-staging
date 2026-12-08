@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Network, Users, BookOpen } from 'lucide-react';
-import { EventCard, FeatureCard, Grid, NewsCard, VideoCard } from '@/components/cards';
+import { ArrowRight } from 'lucide-react';
 import { HERO_DEFAULTS, HeroCarousel, type HeroConfig, type HeroSlideData } from '@/components/HeroCarousel';
+import { HomeNewsAndEvents, type HomeEventItem, type HomeNewsItem } from '@/components/HomeNewsAndEvents';
 import { MembersCarousel } from '@/components/MembersCarousel';
-import { ButtonLink, Container, Cover, Section, SectionHead } from '@/components/ui';
+import { QuickPathsAndStats } from '@/components/QuickPathsAndStats';
+import { ButtonLink, Container, Section } from '@/components/ui';
 import { SECTION_HEADS } from '@/lib/sections';
-import { ServicesShowcase } from '@/components/ServicesShowcase';
+import { HomeServicesShowcase } from '@/components/HomeServicesShowcase';
+import { HomeVideoBanner } from '@/components/HomeVideoBanner';
+import { mergeCmsServices } from '@/lib/servicesData';
 import { StatsStrip } from '@/components/StatsStrip';
 import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
 import { apiGet, list, textOf } from '@/lib/api';
@@ -28,16 +31,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const settings = await apiGet<{ hero?: Partial<HeroConfig>; stats?: { enabled: boolean; items: { value: number; suffix: string; label: Record<string, string> }[] } }>('/settings', ['settings']).catch(() => null);
   const heroConfig: HeroConfig = { ...HERO_DEFAULTS, ...(settings?.hero ?? {}) };
 
-  const [slideRows, news, videos, upcoming, latestEvents, services, programmes, projects, members] = await Promise.all([
-    list('hero-slides', locale, { limit: 10 }),
-    list('news', locale, { limit: 6 }),
-    list('videos', locale, { limit: 2 }),
-    list('events', locale, { limit: 4, when: 'upcoming' }),
-    list('events', locale, { limit: 4 }),
-    list('pages', locale, { parent: 'services', limit: 30 }),
-    list('programmes', locale, { limit: 3 }),
-    list('projects', locale, { limit: 12 }),
-    list('members', locale, { kind: 'member', limit: 30 }),
+  const emptyList = { data: [], meta: { page: 1, limit: 20, total: 0, totalPages: 1 } };
+  const [slideRows, news, upcoming, latestEvents, services, projects, members] = await Promise.all([
+    list('hero-slides', locale, { limit: 10 }).catch(() => emptyList),
+    list('news', locale, { limit: 4 }).catch(() => emptyList),
+    list('events', locale, { limit: 4, when: 'upcoming' }).catch(() => emptyList),
+    list('events', locale, { limit: 4 }).catch(() => emptyList),
+    list('pages', locale, { parent: 'services', limit: 30 }).catch(() => emptyList),
+    list('projects', locale, { limit: 12 }).catch(() => emptyList),
+    list('members', locale, { kind: 'member', limit: 30 }).catch(() => emptyList),
   ]);
   const events = upcoming.data.length ? upcoming : latestEvents;
   const H = SECTION_HEADS[locale];
@@ -49,10 +51,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const projectItems: ProjectItem[] = [...projects.data].sort((a, b) => rank(a.title) - rank(b.title))
     .map((p) => ({ id: p.id, title: p.title, summary: textOf(p.summary ?? p.excerpt), highlights: (p.highlights ?? '').split('\n').map((h: string) => h.trim()).filter(Boolean), href: hrefFor('projects', locale, p), image: (p.coverImage ?? p.heroImage)?.url }));
   // slide links are stored language-less ("/services"); external links start with http
-  const slides: HeroSlideData[] = slideRows.data.map((s) => ({
+  const apiSlides: HeroSlideData[] = slideRows.data.map((s) => ({
     id: s.id, title: s.title, text: s.text, imageUrl: s.image?.url, ctaLabel: s.ctaLabel,
     ctaHref: s.ctaUrl ? (/^https?:\/\//.test(s.ctaUrl) ? s.ctaUrl : lp(locale, s.ctaUrl)) : null,
   }));
+  const slides: HeroSlideData[] = apiSlides.length > 0 ? apiSlides : [
+    { id: 'fallback-1', title: d.home.heroTitle, text: d.home.heroText, imageUrl: '/hero/slide-1.jpg', ctaLabel: d.home.ctaServices, ctaHref: lp(locale, '/services') },
+    { id: 'fallback-2', title: 'AfricaConnect4 & Regional Fibre Infrastructure', text: 'Expanding high-capacity, resilient research and education connectivity across West and Central Africa.', imageUrl: '/hero/slide-2.jpg', ctaLabel: d.home.ctaMembers, ctaHref: lp(locale, '/community/members') },
+    { id: 'fallback-3', title: 'Open Science, Federated Identity & Trust', text: 'Empowering NRENs, universities, and researchers with eduroam, eduGAIN, and shared digital services.', imageUrl: '/hero/slide-3.jpg', ctaLabel: d.home.resourcesPath, ctaHref: lp(locale, '/media-centre/resources') },
+  ];
 
   return (
     <>
@@ -63,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </>
       ) : (
         <section className="relative overflow-hidden bg-navy text-white">
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(0,114,188,.75),transparent),radial-gradient(40rem_25rem_at_0%_110%,rgba(251,184,44,.18),transparent)]" />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(0,114,188,.75),transparent),radial-gradient(40rem_25rem_at_0%_110%,rgba(0,114,188,.35),transparent)]" />
           <Container className="relative py-16 sm:py-24 lg:py-28">
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">{d.home.heroTitle}</h1>
             <p className="mt-6 max-w-3xl text-lg text-white/85 sm:text-xl">{d.home.heroText}</p>
@@ -75,62 +82,216 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
-      <nav aria-label={d.search.quick} className="border-b border-line bg-white">
-        <Container><ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
-          {[
-            { href: '/services', title: d.home.servicesPath, text: d.home.servicesHint, Icon: Network },
-            { href: '/community/members', title: d.home.membersPath, text: d.home.membersHint, Icon: Users },
-            { href: '/media-centre/resources', title: d.home.resourcesPath, text: d.home.resourcesHint, Icon: BookOpen },
-          ].map(({ href, title, text, Icon }) => <li key={href}><Link href={lp(locale, href)} className="group flex h-full items-start gap-4 rounded-lg px-3 py-6 transition hover:bg-sky md:px-5 md:py-8">
-            <Icon aria-hidden className="mt-1 h-6 w-6 shrink-0 text-brand-text" /><div className="flex-1"><span className="flex items-center justify-between gap-2 font-semibold text-navy">{title}<ArrowRight aria-hidden className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" /></span><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></div>
-          </Link></li>)}
-        </ul></Container>
-      </nav>
+      <QuickPathsAndStats
+        quickLabel={d.search.quick}
+        impactLabel={d.home.impact}
+        paths={[
+          { href: lp(locale, '/services'), title: d.home.servicesPath, text: d.home.servicesHint, icon: 'network' },
+          { href: lp(locale, '/community/members'), title: d.home.membersPath, text: d.home.membersHint, icon: 'users' },
+          { href: lp(locale, '/media-centre/resources'), title: d.home.resourcesPath, text: d.home.resourcesHint, icon: 'book' },
+        ]}
+        stats={stats.length > 0 ? stats : [
+          { value: 20, suffix: '', label: 'Member institutions' },
+          { value: 11, suffix: '', label: 'Member countries' },
+          { value: 7, suffix: '', label: 'Projects delivered' },
+        ]}
+      />
 
-      {stats.length > 0 && (
-        <section aria-label={d.home.impact} className="border-b border-line bg-[var(--steadymeet-workspace-secondary)] py-9"><Container><StatsStrip items={stats} /></Container></section>
-      )}
+      <HomeServicesShowcase
+        sectionTag={d.nav.services}
+        sectionTitle="Big ideas deserve great connections."
+        exploreLabel={d.home.ctaServices}
+        exploreHref={lp(locale, '/services')}
+        learnMoreLabel={d.common.readMore}
+        items={mergeCmsServices(services.data).slice(0, 4).map((s) => ({
+          id: s.slug,
+          tag: s.category.toUpperCase(),
+          title: s.title,
+          headline: s.headline,
+          description: s.summary,
+          href: lp(locale, `/services/${s.slug}`),
+          image: s.image ?? '/services/connectivity.jpg',
+          highlights: s.highlights,
+        }))}
+      />
 
-      {services.data.length > 0 && <ServicesShowcase services={services.data} locale={locale} />}
+      <HomeVideoBanner
+        videoId="DVtERPfLv6I"
+        leftText="WACREN 2026."
+        rightText="Watch the recap."
+        playLabel="Play WACREN 2026 Conference recap video"
+        closeLabel={d.nav.close}
+      />
 
-      {news.data.length > 0 && <Section tone="muted" head={headOf('news', '/media-centre/news')}>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <NewsCard e={news.data[0]} locale={locale} />
-          <div className="divide-y divide-line">
-            {news.data.slice(1, 4).map((n) => <article key={n.id} className="py-5 first:pt-0 last:pb-0"><Link href={hrefFor('news', locale, n)} className="group flex items-start gap-5 rounded-lg">
-              <div className="min-w-0 flex-1"><time dateTime={n.publishedAt ?? undefined} className="text-xs font-semibold text-brand-text">{fmtDate(n.publishedAt, locale)}</time><h3 className="mt-2 text-lg font-semibold leading-snug text-navy group-hover:text-brand-text">{n.title}</h3>{n.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{textOf(n.excerpt)}</p>}</div>
-              {n.coverImage && <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg sm:h-28 sm:w-32"><Cover media={n.coverImage} /></div>}
-            </Link></article>)}
+      <HomeNewsAndEvents
+        newsTitle={H.news.title}
+        newsAllLabel={H.news.all}
+        newsAllHref={lp(locale, '/media-centre/news')}
+        newsItems={
+          news.data.length > 0
+            ? news.data.slice(0, 4).map((n): HomeNewsItem => ({
+                id: n.id,
+                title: n.title,
+                excerpt: textOf(n.excerpt),
+                date: fmtDate(n.publishedAt, locale),
+                href: hrefFor('news', locale, n),
+                image: n.coverImage?.url ?? null,
+              }))
+            : [
+                {
+                  id: 'n1',
+                  title: 'WACREN 2026 Annual Conference Concludes in Accra',
+                  excerpt: 'NREN leaders, researchers, and policy makers convened to chart the next phase of regional connectivity and open science.',
+                  date: 'Mar 2026',
+                  href: lp(locale, '/news/wacren-2026-annual-conference-concludes-accra'),
+                  image: '/hero/slide-2.jpg',
+                },
+                {
+                  id: 'n3',
+                  title: 'LIBSENSE Launches New Open Science Policy Toolkit',
+                  excerpt: 'Supporting universities and national libraries in adopting FAIR research data and institutional repositories.',
+                  date: 'Jan 2026',
+                  href: lp(locale, '/media-centre/news'),
+                  image: '/services/hosting.jpg',
+                },
+              ]
+        }
+        eventsTitle={H[upcoming.data.length ? 'eventsUpcoming' : 'eventsRecent'].title}
+        eventsAllLabel={H[upcoming.data.length ? 'eventsUpcoming' : 'eventsRecent'].all}
+        eventsAllHref={lp(locale, '/media-centre/events')}
+        eventItems={
+          events.data.length > 0
+            ? events.data.slice(0, 4).map((e): HomeEventItem => ({
+                id: e.id,
+                title: e.title,
+                dateLabel: fmtDate(e.startsAt, locale),
+                location: e.location ?? undefined,
+                href: hrefFor('events', locale, e),
+                image: e.coverImage?.url ?? null,
+              }))
+            : [
+                {
+                  id: 'e1',
+                  title: 'WACREN 2026 Annual Conference & AGM',
+                  dateLabel: 'Mar 18 – 20, 2026',
+                  location: 'Accra, Ghana',
+                  href: lp(locale, '/media-centre/events'),
+                  image: '/hero/slide-3.jpg',
+                },
+                {
+                  id: 'e2',
+                  title: 'Regional CSIRT & Campus Security Workshop',
+                  dateLabel: 'Apr 14, 2026',
+                  location: 'Lagos, Nigeria',
+                  href: lp(locale, '/media-centre/events'),
+                  image: '/services/security.jpg',
+                },
+                {
+                  id: 'e3',
+                  title: 'eduroam & eduGAIN Identity Federation Training',
+                  dateLabel: 'May 06, 2026',
+                  location: 'Dakar, Senegal',
+                  href: lp(locale, '/media-centre/events'),
+                  image: '/services/trustbroker.jpg',
+                },
+              ]
+        }
+      />
+
+      <Section head={headOf('projects', '/projects')}>
+        <ProjectsShowcase
+          readMore={d.common.readMore}
+          items={
+            projectItems.length > 0
+              ? projectItems.slice(0, 4)
+              : [
+                  {
+                    id: 'ac4',
+                    title: 'AfricaConnect4',
+                    summary: 'Expanding high-capacity, resilient research and education connectivity, climate data infrastructure, and cybersecurity across West and Central Africa.',
+                    href: lp(locale, '/projects/africaconnect4'),
+                    image: '/projects/AC4-logo-300x110.png',
+                  },
+                  {
+                    id: 'ac3',
+                    title: 'AfricaConnect3',
+                    summary: 'Co-funded by the European Union to connect African NRENs to the global research and education community through regional backbones.',
+                    href: lp(locale, '/projects/africaconnect3'),
+                    image: '/projects/0004_AC3_logo-300x200.jpg',
+                  },
+                  {
+                    id: 'adc',
+                    title: 'Africa Digital Campus',
+                    summary: 'Supporting digital transformation, open science repositories, and campus networking across West African universities.',
+                    href: lp(locale, '/projects/adc'),
+                    image: '/projects/ADC%20logo.jpg',
+                  },
+                  {
+                    id: 'tandem',
+                    title: 'TANDEM',
+                    summary: 'Trans-African Network Development — strengthening regional NRENs and laying the groundwork for sustainable research infrastructure.',
+                    href: lp(locale, '/projects/tandem'),
+                    image: '/projects/0001_tandem-logo_small-300x200.jpg',
+                  },
+                ]
+          }
+        />
+      </Section>
+
+
+
+      <Section>
+        <MembersCarousel
+          title="Connecting 20 Member Institutions across West & Central Africa"
+          ctaLabel={d.home.ctaMembers}
+          ctaHref={lp(locale, '/community/members')}
+          items={
+            members.data.length > 0
+              ? members.data.filter((m) => m.logo).map((m) => ({ id: m.id, name: m.name ?? '', href: hrefFor('members', locale, m), logo: m.logo!.url }))
+              : [
+                  { id: 'garnet', name: 'GARNET', country: 'Ghana', href: lp(locale, '/community/members') },
+                  { id: 'ngren', name: 'NgREN', country: 'Nigeria', href: lp(locale, '/community/members') },
+                  { id: 'riter', name: 'RITER', country: 'Côte d’Ivoire', href: lp(locale, '/community/members') },
+                  { id: 'snrer', name: 'SnRER', country: 'Senegal', href: lp(locale, '/community/members') },
+                  { id: 'togoren', name: 'TogoREN', country: 'Togo', href: lp(locale, '/community/members') },
+                  { id: 'fasoren', name: 'FasoREN', country: 'Burkina Faso', logo: '/members/burkina-faso-research-and-education-network-fasoren.png', href: lp(locale, '/community/members') },
+                  { id: 'adn', name: 'ADN Benin', country: 'Benin', logo: '/members/agence-pour-le-developpement-du-numerique.png', href: lp(locale, '/community/members') },
+                  { id: 'aau', name: 'AAU', country: 'Regional', logo: '/members/association-of-african-universities-aau.jpg', href: lp(locale, '/community/members') },
+                  { id: 'asren', name: 'ASREN', country: 'Partner', logo: '/members/asren.png', href: lp(locale, '/community/members') },
+                  { id: 'nigerren', name: 'NigerREN', country: 'Niger', href: lp(locale, '/community/members') },
+                  { id: 'maliren', name: 'MaliREN', country: 'Mali', href: lp(locale, '/community/members') },
+                  { id: 'slren', name: 'SLREN', country: 'Sierra Leone', href: lp(locale, '/community/members') },
+                  { id: 'bern', name: 'BERN', country: 'Benin', href: lp(locale, '/community/members') },
+                  { id: 'ric', name: 'RIC', country: 'Cameroon', href: lp(locale, '/community/members') },
+                  { id: 'libren', name: 'LibREN', country: 'Liberia', href: lp(locale, '/community/members') },
+                  { id: 'gamren', name: 'GamREN', country: 'Gambia', href: lp(locale, '/community/members') },
+                  { id: 'guinearen', name: 'GuineaREN', country: 'Guinea', href: lp(locale, '/community/members') },
+                  { id: 'cvren', name: 'CVREN', country: 'Cabo Verde', href: lp(locale, '/community/members') },
+                  { id: 'tchadren', name: 'TchadREN', country: 'Chad', href: lp(locale, '/community/members') },
+                  { id: 'congo-ren', name: 'CongoREN', country: 'Congo', href: lp(locale, '/community/members') },
+                  { id: 'gabon-ren', name: 'GabonREN', country: 'Gabon', href: lp(locale, '/community/members') },
+                  { id: 'ekiti', name: 'eko-konnect', country: 'Nigeria', href: lp(locale, '/community/members') },
+                  { id: 'ac4', name: 'AfricaConnect4', country: 'Regional', href: lp(locale, '/community/members') },
+                ]
+          }
+        />
+      </Section>
+      <section className="py-14 sm:py-20">
+        <Container>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#002642] via-[#00395e] to-[#0072bc] px-6 py-14 text-center text-white shadow-xl sm:px-12 sm:py-20">
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_22rem_at_85%_10%,rgba(124,196,242,0.28),transparent),radial-gradient(35rem_20rem_at_10%_95%,rgba(0,114,188,0.45),transparent)]" />
+            <div className="relative mx-auto max-w-2xl">
+              <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{d.home.connectTitle}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{d.home.connectText}</p>
+              <div className="mt-8">
+                <Link href={lp(locale, '/contact')} className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-8 py-2.5 text-sm font-semibold text-navy transition hover:bg-sky">
+                  {d.footer.getInTouch}
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-        {videos.data.length > 0 && <div className="mt-16 border-t border-line pt-14"><SectionHead title={H.videos.title} href={lp(locale, '/media-centre/videos')} linkLabel={H.videos.all} /><div className="grid max-w-3xl gap-5 sm:grid-cols-2">{videos.data.map((v) => <VideoCard key={v.id} e={v} locale={locale} />)}</div></div>}
-      </Section>}
-
-      {events.data.length > 0 && (
-        <Section head={headOf(upcoming.data.length ? 'eventsUpcoming' : 'eventsRecent', '/media-centre/events')}>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{events.data.map((e) => <EventCard key={e.id} e={e} locale={locale} />)}</div>
-        </Section>
-      )}
-
-      {projectItems.length > 0 && (
-        <Section head={headOf('projects', '/projects')}>
-          <ProjectsShowcase readMore={d.common.readMore} items={projectItems} />
-        </Section>
-      )}
-
-      {programmes.data.length > 0 && (
-        <Section tone="muted" head={headOf('programmes', '/programmes')}>
-          <Grid>{programmes.data.map((p) => <FeatureCard key={p.id} e={p} href={hrefFor('programmes', locale, p)} />)}</Grid>
-        </Section>
-      )}
-
-      {members.data.length > 0 && (
-        <Section head={headOf('members', '/community/members')}>
-          <MembersCarousel
-            items={members.data.filter((m) => m.logo).map((m) => ({ id: m.id, name: m.name ?? '', href: hrefFor('members', locale, m), logo: m.logo!.url }))} />
-        </Section>
-      )}
-      <section className="bg-sky py-12 sm:py-16"><Container className="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{d.home.connectTitle}</h2><p className="mt-3 max-w-2xl text-muted">{d.home.connectText}</p></div><ButtonLink href={lp(locale, '/contact')} className="shrink-0">{d.footer.getInTouch}<ArrowRight aria-hidden className="h-4 w-4" /></ButtonLink></Container></section>
+        </Container>
+      </section>
     </>
   );
 }

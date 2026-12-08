@@ -23,7 +23,7 @@ export class ApiDown extends Error {}
 /** Cached GET against the API. Returns null for 404; throws for anything else (so the error page shows instead of caching a bad page). */
 export async function apiGet<T = any>(path: string, tags: string[] = [], revalidate = 60): Promise<T | null> {
   let res: Response;
-  try { res = await fetch(API + path, { next: { revalidate, tags } }); }
+  try { res = await fetch(API + path, { next: { revalidate, tags }, signal: AbortSignal.timeout(process.env.NODE_ENV === 'development' ? 1200 : 5000) }); }
   catch { throw new ApiDown('API unreachable'); }
   if (res.status === 404) return null;
   if (!res.ok) throw new ApiDown(`API ${res.status} for ${path}`);
@@ -52,8 +52,13 @@ export async function listByYear(resource: string, locale: Locale, yearParam: st
 }
 
 export async function list(resource: string, locale: Locale, q: Q = {}): Promise<List> {
-  const r = await apiGet<List>(`/${resource}${qs({ locale, ...q })}`, [resource]);
-  return r ?? { data: [], meta: { page: 1, limit: 20, total: 0, totalPages: 1 } };
+  try {
+    const r = await apiGet<List>(`/${resource}${qs({ locale, ...q })}`, [resource]);
+    return r ?? { data: [], meta: { page: 1, limit: 20, total: 0, totalPages: 1 } };
+  } catch (e) {
+    if (process.env.NODE_ENV === 'development' && e instanceof ApiDown) return { data: [], meta: { page: 1, limit: 20, total: 0, totalPages: 1 } };
+    throw e;
+  }
 }
 export const one = (resource: string, slug: string, locale: Locale) =>
   apiGet<Entry>(`/${resource}/${encodeURIComponent(slug)}${qs({ locale })}`, [resource]);

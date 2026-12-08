@@ -82,7 +82,7 @@ export function Section({ title, action, children, tone, id, intro, head }: { in
         {head && <SectionHead {...head} />}
         {!head && (title || action) && (
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-            {title && <div><span aria-hidden className="mb-4 block h-1 w-10 rounded-full bg-gold" /><h2 className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{title}</h2>{intro && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{intro}</p>}</div>}
+            {title && <div><span aria-hidden className="mb-4 block h-1 w-10 rounded-full bg-brand" /><h2 className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl">{title}</h2>{intro && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{intro}</p>}</div>}
             {action}
           </div>
         )}

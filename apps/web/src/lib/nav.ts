@@ -3,7 +3,7 @@ import type { Dict } from './i18n';
 export interface NavItem { label: string; href: string; children?: NavItem[] }
 
 /** Main navigation. Paths are without locale. `services` children are replaced by CMS page titles when available. */
-export function buildNav(d: Dict, serviceLinks: NavItem[]): NavItem[] {
+export function buildNav(d: Dict, serviceLinks: NavItem[], projectLinks?: NavItem[], programmeLinks?: NavItem[]): NavItem[] {
   return [
     { label: d.nav.about, href: '/about-us', children: [
       { label: d.nav.corporate, href: '/about-us/corporate-information' },
@@ -22,8 +22,8 @@ export function buildNav(d: Dict, serviceLinks: NavItem[]): NavItem[] {
       { label: d.nav.partners, href: '/community/partners' },
       { label: d.nav.lists, href: '/community/lists' },
     ] },
-    { label: d.nav.programmes, href: '/programmes' },
-    { label: d.nav.projects, href: '/projects' },
+    { label: d.nav.programmes, href: '/programmes', children: programmeLinks },
+    { label: d.nav.projects, href: '/projects', children: projectLinks },
     { label: d.nav.media, href: '/media-centre', children: [
       { label: d.nav.news, href: '/media-centre/news' },
       { label: d.nav.events, href: '/media-centre/events' },

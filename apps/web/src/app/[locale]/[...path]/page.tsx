@@ -16,7 +16,7 @@ const join = (path: string[]) => path.map((s) => decodeURIComponent(s)).join('/'
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, path } = await params; const l: Locale = isLocale(locale) ? locale : 'en';
-  const page = await pageByPath(join(path), l);
+  const page = await pageByPath(join(path), l).catch(() => null);
   if (!page) return {};
   return buildMetadata({ locale: l, title: page.title, description: page.summary ?? textOf(bodyHtml(page)), image: page.heroImage?.url, path: `/${page.path}`, translations: page.translations, pathOf: (t) => `/${t.path}` });
 }
@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function CmsPage({ params }: P) {
   const { locale: raw, path } = await params; const locale: Locale = isLocale(raw) ? raw : 'en'; const d = getDict(locale);
   const p = join(path);
-  const page = await pageByPath(p, locale);
+  const page = await pageByPath(p, locale).catch(() => null);
   if (!page) {
-    const r = await findRedirect(`/${locale}/${p}`, locale);
+    const r = await findRedirect(`/${locale}/${p}`, locale).catch(() => null);
     if (r) (r.permanent ? permanentRedirect : redirect)(r.to);
     notFound();
   }

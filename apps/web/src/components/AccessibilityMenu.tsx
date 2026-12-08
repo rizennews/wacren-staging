@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Accessibility, Minus, Monitor, Moon, Plus, RotateCcw, Sun, Type, Underline } from 'lucide-react';
+import { Minus, Monitor, Moon, Plus, RotateCcw, Sun, Type, Underline } from 'lucide-react';
 import { cx } from './ui';
 
 export interface A11yLabels { title: string; open: string; textSize: string; smaller: string; larger: string; underline: string; readable: string; reset: string; mode: string; light: string; dark: string; auto: string; toDark: string; toLight: string }
@@ -66,14 +66,16 @@ export function AccessibilityMenu({ labels }: { labels: A11yLabels }) {
   const row = 'flex w-full items-center gap-2 rounded-lg border border-line px-3 py-2 text-left text-sm font-medium text-navy transition hover:border-brand';
   const toggle = (on: boolean) => cx(row, on && 'border-brand bg-sky');
   return (
-    <div ref={root} className="relative flex items-center">
+    <div ref={root} className="relative flex items-center gap-2">
       <button type="button" onClick={() => update({ ...s, mode: dark ? 'light' : 'dark' })} aria-label={dark ? labels.toLight : labels.toDark} title={dark ? labels.toLight : labels.toDark}
-        className="flex h-9 items-center rounded px-2 text-white/90 transition hover:bg-white/10 hover:text-white">
-        {dark ? <Sun aria-hidden className="h-4.5 w-4.5" /> : <Moon aria-hidden className="h-4.5 w-4.5" />}
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-ice text-navy transition hover:bg-sky hover:text-brand-text dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20">
+        {dark ? <Sun aria-hidden className="h-4 w-4" /> : <Moon aria-hidden className="h-4 w-4" />}
       </button>
       <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="a11y-panel" aria-label={labels.open} title={labels.open}
-        className="flex h-9 items-center gap-1.5 rounded px-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white">
-        <Accessibility aria-hidden className="h-4.5 w-4.5" />
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white transition hover:bg-brand dark:bg-brand dark:text-white dark:hover:bg-brand-dark">
+        <svg role="presentation" viewBox="0 0 45 45" width="28" height="28" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" className="h-7 w-7">
+          <path fill="currentColor" fillRule="evenodd" d="M22.5 11.25a2.578 2.578 0 1 0 0 5.156 2.578 2.578 0 0 0 0-5.156Zm-6.586 6.4a1.406 1.406 0 0 0-.89 2.669l6.07 2.023v3.248l-4.451 6.677a1.406 1.406 0 1 0 2.34 1.56L22.5 28.55l3.518 5.276a1.406 1.406 0 1 0 2.34-1.56l-4.451-6.677v-3.248l6.07-2.023a1.406 1.406 0 0 0-.89-2.669L22.5 19.846l-6.586-2.196Z" clipRule="evenodd" />
+        </svg>
       </button>
       {open && (
         <div id="a11y-panel" role="group" aria-label={labels.title} className="absolute right-0 top-full z-[70] mt-1 w-64 space-y-3 rounded-xl border border-line bg-white p-4 text-ink shadow-xl">

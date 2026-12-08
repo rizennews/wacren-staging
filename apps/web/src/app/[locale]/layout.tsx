@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Poppins } from 'next/font/google';
+import { Atkinson_Hyperlegible, IBM_Plex_Mono, Outfit } from 'next/font/google';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { A11Y_INIT_SCRIPT } from '@/components/AccessibilityMenu';
@@ -14,7 +14,9 @@ import { SITE_URL } from '@/lib/api';
 import { getDict, isLocale, LOCALES } from '@/lib/i18n';
 import '../globals.css';
 
-const poppins = Poppins({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600', '700'], display: 'swap', variable: '--font-poppins' });
+const outfit = Outfit({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600', '700', '800'], display: 'swap', variable: '--font-outfit' });
+const ibmPlexMono = IBM_Plex_Mono({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-ibm-mono' });
+const atkinson = Atkinson_Hyperlegible({ subsets: ['latin', 'latin-ext'], weight: ['400', '700'], display: 'swap', variable: '--font-atkinson' });
 
 // content comes from the API at request time (cached per fetch and refreshed on publish)
 export const dynamic = 'force-dynamic';
@@ -37,9 +39,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={poppins.variable} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${outfit.variable} ${ibmPlexMono.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <Script id="a11y-init" strategy="beforeInteractive">{A11Y_INIT_SCRIPT}</Script>
+        <Script id="a11y-init" strategy="afterInteractive">{A11Y_INIT_SCRIPT}</Script>
         <Header locale={locale} />
         <main id="main" tabIndex={-1} className="flex-1">{children}</main>
         <Footer locale={locale} />

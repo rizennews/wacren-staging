@@ -22,7 +22,7 @@ export function useSuggest(q: string, locale: Locale, types?: string): Suggestio
         const r = await fetch(`/api/suggest?q=${encodeURIComponent(term)}&locale=${locale}${types ? `&types=${types}` : ''}`, { signal: ctl.signal });
         setSugg(r.ok ? ((await r.json()) as { results: Suggestion[] }).results : []);
       } catch { /* aborted or offline: keep what is shown */ }
-    }, 180);
+    }, 100);
     return () => { clearTimeout(t); ctl.abort(); };
   }, [q, locale, types]);
   return sugg;
@@ -35,10 +35,12 @@ export function Highlight({ text, term }: { text: string; term: string }) {
   return <>{text.slice(0, i)}<mark className="rounded bg-transparent font-bold text-brand-text">{text.slice(i, i + term.length)}</mark>{text.slice(i + term.length)}</>;
 }
 
+const SHARED_INPUT = 'w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-12 text-sm text-ink transition focus:border-line focus:ring-0 !outline-none focus:!outline-none focus-visible:!outline-none dark:border-white/15 dark:bg-white/5';
+const SHARED_ICON = 'absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4';
 const VARIANT = {
-  page: { form: 'mb-10 flex gap-2', input: 'w-full rounded-lg border border-line py-3 pl-11 pr-3 text-lg', icon: 'absolute left-3.5 top-4 h-5 w-5', button: 'rounded-lg bg-brand px-6 font-semibold text-white hover:bg-brand-dark' },
-  inline: { form: 'mb-8 flex max-w-xl gap-2', input: 'w-full rounded-lg border border-line py-2.5 pl-10 pr-3', icon: 'absolute left-3 top-3 h-4.5 w-4.5', button: 'rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark' },
-  menu: { form: 'mb-5 flex gap-2', input: 'h-12 w-full rounded-lg border border-line bg-white px-4 text-ink', icon: '', button: 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand text-white' },
+  page: { form: 'mb-8 flex items-center', input: SHARED_INPUT, icon: SHARED_ICON },
+  inline: { form: 'mb-8 flex max-w-xl items-center', input: SHARED_INPUT, icon: SHARED_ICON },
+  menu: { form: 'mb-5 flex items-center', input: SHARED_INPUT, icon: SHARED_ICON },
 } as const;
 
 /** Search form with a type-ahead dropdown under the input (used on the news page, search page and mobile menu). */
@@ -70,7 +72,8 @@ export function SearchField({ locale, action, labels, label, placeholder, button
               else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); setFocused(false); }
             }}
             className={v.input} />
-          {variant !== 'menu' && <Search aria-hidden className={cx('pointer-events-none text-muted', v.icon)} />}
+          <Search aria-hidden className={cx('pointer-events-none text-muted', v.icon)} />
+          <button type="submit" aria-label={buttonLabel} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-line bg-ice px-2 py-0.5 font-mono text-[11px] font-medium text-muted transition hover:bg-sky hover:text-navy dark:border-white/15 dark:bg-white/10">↵</button>
         </label>
         {open && (
           <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl bg-white p-2 text-left shadow-2xl ring-1 ring-black/5">
@@ -91,7 +94,6 @@ export function SearchField({ locale, action, labels, label, placeholder, button
           </div>
         )}
       </div>
-      <button type={'submit'} aria-label={variant === 'menu' ? buttonLabel : undefined} className={v.button}>{variant === 'menu' ? <Search aria-hidden className="h-5 w-5" /> : buttonLabel}</button>
     </form>
   );
 }
