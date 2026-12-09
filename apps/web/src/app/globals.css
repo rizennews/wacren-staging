@@ -145,10 +145,10 @@ button:not(:disabled), summary { cursor: pointer; }
 .hero-copy { max-width: 62rem; margin-inline: auto; }
 .hero-carousel[data-overlay='strong'] .hero-shade { background: linear-gradient(180deg, rgba(0, 30, 54, 0.68) 0%, rgba(0, 30, 54, 0.78) 55%, rgba(0, 30, 54, 0.88) 100%); }
 .hero-carousel[data-overlay='soft'] .hero-shade { background: linear-gradient(180deg, rgba(0, 38, 66, 0.36) 0%, rgba(0, 38, 66, 0.48) 55%, rgba(0, 38, 66, 0.64) 100%); }
-.hero-carousel .hero-action { background: #ffffff; color: #00395e; }
-.hero-carousel .hero-action:hover { background: #e8f3fb; }
+.hero-carousel .hero-action { background: var(--color-accent); color: #ffffff; }
+.hero-carousel .hero-action:hover { background: var(--color-accent-dark); }
 .mobile-menu::backdrop { background: rgb(0 30 50 / .5); backdrop-filter: blur(4px); }
-.dark .hero-carousel .hero-action { color: #00395e; }
+.dark .hero-carousel .hero-action { color: #ffffff; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
