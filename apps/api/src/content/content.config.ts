@@ -39,7 +39,7 @@ export const CONFIGS: ResourceConfig[] = [
       ...(q.when === 'past' && { startsAt: { lt: new Date() } }),
     }) },
 
-  { ...base, route: 'newsletters', model: 'newsletter', published: true, slugFrom: 'title',
+  { ...base, route: 'newsletters', model: 'newsletter', published: true, slugFrom: 'title', maxLimit: 500,
     search: ['title', 'body'], include: { issue: true },
     order: () => [{ publishedAt: { sort: 'desc', nulls: 'last' } }, { title: 'asc' }],
     filters: (q) => ({ ...(q.year && { issue: { year: Number(q.year) } }), ...(q.issue && { issueId: q.issue }) }) },

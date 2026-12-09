@@ -57,7 +57,7 @@ export function SiteNav({ nav, locale, labels, actions }: { nav: NavItem[]; loca
               onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(null); }}>
               <Link href={lp(locale, item.href)} onClick={() => setExpanded(null)} aria-current={path === lp(locale, item.href) ? 'page' : undefined}
                 className={cx('block whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition',
-                  isContact ? 'ml-2 bg-navy px-5 py-2 font-semibold text-white hover:bg-brand'
+                  isContact ? 'ml-2 bg-accent px-5 py-2 font-semibold text-white shadow-sm hover:bg-accent-dark'
                     : shown ? 'text-white'
                     : itemActive(item) ? 'bg-sky text-brand-text' : 'text-navy hover:text-brand-text')}>
                 {item.label}

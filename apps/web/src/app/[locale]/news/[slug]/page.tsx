@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react';
 import { ShareLinks } from '@/components/Detail';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, SITE_URL, textOf } from '@/lib/api';
+import { apiGet, list, SITE_URL, textOf } from '@/lib/api';
 import { fmtDate, getDict, isLocale, lp, type Locale } from '@/lib/i18n';
-import { getFallbackNews, getNewsBySlug } from '@/lib/newsData';
+import { getNewsBySlug, mergeCmsNews } from '@/lib/newsData';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const l: Locale = isLocale(locale) ? locale : 'en';
   const fallback = getNewsBySlug(slug, l);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/news/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/news/${encodeURIComponent(slug)}?locale=${l}`, ['news']).catch(() => null);
   const title = cms?.title ?? fallback?.title ?? getDict(l).nav.news;
   const description = textOf(cms?.excerpt ?? cms?.summary) || fallback?.excerpt;
   return buildMetadata({ locale: l, title, description, path: `/news/${slug}` });
@@ -35,7 +35,7 @@ export default async function NewsDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/news/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/news/${encodeURIComponent(slug)}?locale=${locale}`, ['news']).catch(() => null);
   const fallback = getNewsBySlug(slug, locale);
 
   if (!cms && !fallback) notFound();
@@ -57,7 +57,8 @@ export default async function NewsDetailPage({
       : undefined;
   const content = fallback?.content ?? [];
 
-  const allNews = getFallbackNews(locale);
+  const cmsList = await list('news', locale, { limit: 100 }).catch(() => ({ data: [] }));
+  const allNews = mergeCmsNews(cmsList.data, locale);
   const idx = allNews.findIndex((n) => n.slug === slug.toLowerCase());
   const prev = idx > 0 ? allNews[idx - 1] : null;
   const next = idx >= 0 && idx < allNews.length - 1 ? allNews[idx + 1] : null;

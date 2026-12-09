@@ -2,12 +2,15 @@
 @import "steadymeet-ui/tokens.css";
 @import "steadymeet-ui/components.css";
 
-/* WACREN brand (strictly WACREN blue, deep navy, sky, ice, and neutral slates) */
+/* WACREN brand (WACREN blue, deep navy, sky, ice, neutral slates, and WACREN orange accent) */
 @theme {
   --color-navy: #00395e;
   --color-navy-deep: #002642;
   --color-sky: #e8f3fb;
   --color-ice: #f4f7fa;
+  --color-accent: #f37021;
+  --color-accent-dark: #d95b12;
+  --color-accent-soft: #fff3eb;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
@@ -20,6 +23,9 @@
 }
 /* kit puts dark text on its brand colour; white is 5.1:1 on WACREN blue */
 .ui-btn-primary { color: #fff; }
+/* Orange primary actions (form submits): scoped rule beats the kit's unlayered .ui-btn-primary */
+.ui-btn-primary.btn-accent { background-color: var(--color-accent); color: #fff; }
+.ui-btn-primary.btn-accent:hover { background-color: var(--color-accent-dark); }
 
 html { scroll-behavior: smooth; }
 body { background: var(--steadymeet-canvas); color: var(--color-ink); font-family: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }

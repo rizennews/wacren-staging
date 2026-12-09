@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, textOf } from '@/lib/api';
+import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
-import { getProgrammeBySlug, WACREN_PROGRAMMES } from '@/lib/programmesData';
+import { getProgrammeBySlug, mergeCmsProgrammes } from '@/lib/programmesData';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -18,7 +18,7 @@ export async function generateMetadata({
   const l: Locale = isLocale(locale) ? locale : 'en';
   const fallback = getProgrammeBySlug(slug);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/programmes/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/programmes/${encodeURIComponent(slug)}?locale=${l}`, ['programmes']).catch(() => null);
   const title = cms?.title ?? fallback?.title ?? getDict(l).nav.programmes;
   const description = textOf(cms?.summary ?? cms?.excerpt) || fallback?.summary;
   return buildMetadata({ locale: l, title, description, path: `/programmes/${slug}` });
@@ -34,7 +34,7 @@ export default async function ProgrammeDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/programmes/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/programmes/${encodeURIComponent(slug)}?locale=${locale}`, ['programmes']).catch(() => null);
   const fallback = getProgrammeBySlug(slug);
 
   if (!cms && !fallback) notFound();
@@ -42,9 +42,12 @@ export default async function ProgrammeDetailPage({
   const title = cms?.title ?? fallback!.title;
   const summary = textOf(cms?.summary ?? cms?.excerpt) || fallback?.summary || '';
   const image = (cms?.coverImage ?? cms?.heroImage)?.url ?? fallback?.image;
-  const focus = fallback?.focus ?? 'Regional Programme';
-  const status = fallback?.status ?? 'Active';
-  const website = fallback?.website;
+  const focus = cms?.focus ?? fallback?.focus ?? 'Regional Programme';
+  const status =
+    cms?.displayStatus === 'Completed' || cms?.displayStatus === 'Active'
+      ? cms.displayStatus
+      : fallback?.status ?? 'Active';
+  const website = cms?.websiteUrl ?? fallback?.website;
   const cmsHighlights = (cms?.highlights ?? '')
     .split('\n')
     .map((h: string) => h.trim())
@@ -56,9 +59,11 @@ export default async function ProgrammeDetailPage({
       ? cms.body
       : undefined;
 
-  const idx = WACREN_PROGRAMMES.findIndex((p) => p.slug === slug.toLowerCase());
-  const prev = idx > 0 ? WACREN_PROGRAMMES[idx - 1] : null;
-  const next = idx >= 0 && idx < WACREN_PROGRAMMES.length - 1 ? WACREN_PROGRAMMES[idx + 1] : null;
+  const cmsList = await list('programmes', locale, { limit: 50 }).catch(() => ({ data: [] }));
+  const allProgrammes = mergeCmsProgrammes(cmsList.data);
+  const idx = allProgrammes.findIndex((p) => p.slug === slug.toLowerCase());
+  const prev = idx > 0 ? allProgrammes[idx - 1] : null;
+  const next = idx >= 0 && idx < allProgrammes.length - 1 ? allProgrammes[idx + 1] : null;
 
   return (
     <>
@@ -174,7 +179,7 @@ export default async function ProgrammeDetailPage({
                 {d.nav.programmes}
               </h2>
               <nav aria-label="All programmes" className="mt-3 space-y-1">
-                {WACREN_PROGRAMMES.map((p) => {
+                {allProgrammes.map((p) => {
                   const active = p.slug === slug.toLowerCase();
                   return (
                     <Link

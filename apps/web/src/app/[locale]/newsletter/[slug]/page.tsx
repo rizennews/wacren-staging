@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react';
 import { ShareLinks } from '@/components/Detail';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, SITE_URL, textOf } from '@/lib/api';
+import { apiGet, list, SITE_URL, textOf } from '@/lib/api';
 import { fmtDate, getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -78,7 +78,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const l: Locale = isLocale(locale) ? locale : 'en';
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/newsletters/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/newsletters/${encodeURIComponent(slug)}?locale=${l}`, ['newsletters']).catch(() => null);
   const fallback = readAllScrapedNewsletters().find(
     (n) => n.slug === slug.toLowerCase() || n.rawSlug === slug.toLowerCase(),
   );
@@ -96,7 +96,7 @@ export default async function NewsletterDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/newsletters/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/newsletters/${encodeURIComponent(slug)}?locale=${locale}`, ['newsletters']).catch(() => null);
   const all = readAllScrapedNewsletters();
   const idx = all.findIndex(
     (n) => n.slug === slug.toLowerCase() || n.rawSlug === slug.toLowerCase(),
@@ -118,8 +118,20 @@ export default async function NewsletterDetailPage({
       ? cms.body
       : fallback?.body;
 
-  const prev = idx > 0 ? all[idx - 1] : null;
-  const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+  const cmsList = await list('newsletters', locale, { limit: 500 }).catch(() => ({ data: [] }));
+  const useCmsNav = cmsList.data.length > 0;
+  const navList = useCmsNav
+    ? cmsList.data.map((n) => ({ slug: n.slug, title: n.title }))
+    : all.map((n) => ({ slug: n.slug, title: n.title }));
+  const navIdx = navList.findIndex((n) => n.slug === slug.toLowerCase());
+  const prev = useCmsNav ? (navIdx > 0 ? navList[navIdx - 1] : null) : idx > 0 ? all[idx - 1] : null;
+  const next = useCmsNav
+    ? navIdx >= 0 && navIdx < navList.length - 1
+      ? navList[navIdx + 1]
+      : null
+    : idx >= 0 && idx < all.length - 1
+      ? all[idx + 1]
+      : null;
 
   return (
     <>
@@ -201,7 +213,7 @@ export default async function NewsletterDetailPage({
                 {d.nav.newsletters}
               </h2>
               <nav aria-label="Recent newsletters" className="mt-3 space-y-1">
-                {all.slice(0, 6).map((n) => {
+                {navList.slice(0, 6).map((n) => {
                   const active = n.slug === slug.toLowerCase();
                   return (
                     <Link

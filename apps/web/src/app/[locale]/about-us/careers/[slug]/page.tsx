@@ -53,7 +53,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const l: Locale = isLocale(locale) ? locale : 'en';
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/jobs/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/jobs/${encodeURIComponent(slug)}?locale=${l}`, ['jobs']).catch(() => null);
   const fallback = getScrapedJobBySlug(slug);
   const title = cms?.title ?? fallback?.title ?? getDict(l).nav.careers;
   return buildMetadata({ locale: l, title, path: `/about-us/careers/${slug}` });
@@ -69,7 +69,7 @@ export default async function JobDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/jobs/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/jobs/${encodeURIComponent(slug)}?locale=${locale}`, ['jobs']).catch(() => null);
   const fallback = getScrapedJobBySlug(slug);
 
   if (!cms && !fallback) notFound();
@@ -158,7 +158,7 @@ export default async function JobDetailPage({
                   href={applyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-dark"
                 >
                   <span>Apply now</span>
                   <ExternalLink aria-hidden className="h-4 w-4" />

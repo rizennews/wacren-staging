@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { NewsDirectoryItem } from '@/lib/newsData';
 import { cx } from './ui';
@@ -40,7 +40,7 @@ function NewsImageOrPlaceholder({
   );
 }
 
-export function NewsDirectory({ items }: { items: NewsDirectoryItem[] }) {
+export function NewsDirectory({ items, activeTag, clearHref }: { items: NewsDirectoryItem[]; activeTag?: string; clearHref?: string }) {
   const [query, setQuery] = useState('');
   const [year, setYear] = useState<string>('all');
   const [category, setCategory] = useState<string>('all');
@@ -132,6 +132,20 @@ export function NewsDirectory({ items }: { items: NewsDirectoryItem[] }) {
             </div>
           </Link>
         </motion.div>
+      )}
+
+      {activeTag && (
+        <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted">Showing news tagged</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky px-3 py-1 font-semibold text-brand-text">
+            {activeTag}
+            {clearHref && (
+              <Link href={clearHref} aria-label="Clear tag filter" className="inline-flex items-center justify-center rounded-full hover:text-navy">
+                <X aria-hidden className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </span>
+        </div>
       )}
 
       {/* Filter Bar */}

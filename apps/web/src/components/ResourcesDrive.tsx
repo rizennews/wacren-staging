@@ -35,8 +35,10 @@ export interface ResourceItem {
   external?: boolean;
 }
 
-export function ResourcesDrive({ items }: { items: ResourceItem[] }) {
-  const [folder, setFolder] = useState<string>('All');
+export function ResourcesDrive({ items, initialFolder }: { items: ResourceItem[]; initialFolder?: string }) {
+  const [folder, setFolder] = useState<string>(
+    initialFolder && (RESOURCE_FOLDERS as readonly string[]).includes(initialFolder) ? initialFolder : 'All',
+  );
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'list' | 'grid'>('list');
 

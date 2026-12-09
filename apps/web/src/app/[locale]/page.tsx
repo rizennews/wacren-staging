@@ -14,7 +14,7 @@ import { StatsStrip } from '@/components/StatsStrip';
 import { ProjectsShowcase, type ProjectItem } from '@/components/ProjectsShowcase';
 import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, LOCALES, fmtDate, type Locale } from '@/lib/i18n';
-import { hrefFor } from '@/lib/routes';
+import { embedUrl, hrefFor } from '@/lib/routes';
 import { SITE_URL } from '@/lib/api';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -32,15 +32,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const heroConfig: HeroConfig = { ...HERO_DEFAULTS, ...(settings?.hero ?? {}) };
 
   const emptyList = { data: [], meta: { page: 1, limit: 20, total: 0, totalPages: 1 } };
-  const [slideRows, news, upcoming, latestEvents, services, projects, members] = await Promise.all([
+  const [slideRows, news, upcoming, latestEvents, services, projects, members, videos] = await Promise.all([
     list('hero-slides', locale, { limit: 10 }).catch(() => emptyList),
     list('news', locale, { limit: 4 }).catch(() => emptyList),
     list('events', locale, { limit: 4, when: 'upcoming' }).catch(() => emptyList),
     list('events', locale, { limit: 4 }).catch(() => emptyList),
-    list('pages', locale, { parent: 'services', limit: 30 }).catch(() => emptyList),
+    list('pages', locale, { limit: 100 }).catch(() => emptyList),
     list('projects', locale, { limit: 12 }).catch(() => emptyList),
     list('members', locale, { kind: 'member', limit: 30 }).catch(() => emptyList),
+    list('videos', locale, { limit: 1 }).catch(() => emptyList),
   ]);
+  const bannerVideo = videos.data[0];
+  const bannerEmbed = bannerVideo ? embedUrl(bannerVideo.videoUrl) : null;
+  const bannerVideoId =
+    bannerEmbed?.startsWith('https://www.youtube-nocookie.com/embed/')
+      ? bannerEmbed.slice('https://www.youtube-nocookie.com/embed/'.length)
+      : 'DVtERPfLv6I';
   const events = upcoming.data.length ? upcoming : latestEvents;
   const H = SECTION_HEADS[locale];
   const headOf = (key: keyof typeof H, href: string) => ({ title: H[key].title, href: lp(locale, href), linkLabel: H[key].all });
@@ -116,10 +123,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       />
 
       <HomeVideoBanner
-        videoId="DVtERPfLv6I"
+        videoId={bannerVideoId}
         leftText="WACREN 2026."
         rightText="Watch the recap."
-        playLabel="Play WACREN 2026 Conference recap video"
+        playLabel={bannerVideo?.title ? `Play video: ${bannerVideo.title}` : 'Play WACREN 2026 Conference recap video'}
         closeLabel={d.nav.close}
       />
 

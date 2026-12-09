@@ -125,12 +125,25 @@ function readScrapedResources(): ResourceItem[] {
 
 export default async function ResourcesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
+
+  const sp = await searchParams;
+  const catParam = Array.isArray(sp?.category) ? sp.category[0] : sp?.category;
+  // Folder names mirror RESOURCE_FOLDERS in components/ResourcesDrive.tsx — that const lives in a
+  // client module, so its values can't be imported into this server component (runtime error).
+  const RESOURCE_FOLDER_NAMES = ['Annual Reports', 'Brand Guide', 'Community Documents', 'Procurement', 'Publications', 'Speeches'];
+  const initialFolder = catParam
+    ? RESOURCE_FOLDER_NAMES.find(
+        (f) => f.toLowerCase().replace(/[^a-z0-9]+/g, '-') === catParam.trim().toLowerCase(),
+      )
+    : undefined;
 
   const res = await list('resources', locale, { limit: 100 }).catch(() => ({
     data: [],
@@ -184,7 +197,7 @@ export default async function ResourcesPage({
       </section>
 
       <Container className="py-12 sm:py-16">
-        <ResourcesDrive items={items} />
+        <ResourcesDrive items={items} initialFolder={initialFolder} />
       </Container>
     </>
   );

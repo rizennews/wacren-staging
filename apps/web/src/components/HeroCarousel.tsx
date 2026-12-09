@@ -129,7 +129,7 @@ export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slide
                       transition={{ duration: 0.75, delay: active ? 0.62 : 0, ease: [0.16, 1, 0.3, 1] }}
                       className="mt-8"
                     >
-                      <Link href={s.ctaHref} {...extProps(s.ctaHref)} className="hero-action inline-flex min-h-10 items-center justify-center rounded-full px-8 py-2.5 text-sm font-semibold transition">
+                      <Link href={s.ctaHref} {...extProps(s.ctaHref)} className="hero-action inline-flex min-h-10 items-center justify-center rounded-full bg-accent px-8 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-accent-dark">
                         {s.ctaLabel}
                       </Link>
                     </motion.div>
@@ -153,7 +153,7 @@ export function HeroCarousel({ slides, labels, config = HERO_DEFAULTS }: { slide
           <button type="button" className="hidden md:flex absolute right-4 md:right-6 top-1/2 z-20 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full bg-white text-[#00395e] shadow-lg transition hover:scale-105 hover:bg-[#e8f3fb]" aria-label={labels.next} onClick={() => { setPaused(true); go(i + 1); }}><ArrowRight aria-hidden className="h-5 w-5" /></button>
         </>}
         {config.showDots !== false && <div className="absolute bottom-10 sm:bottom-12 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2" role="group" aria-label={labels.label}>
-          {slides.map((sl, k) => <button key={sl.id} type="button" className="flex h-6 w-6 items-center justify-center rounded-full" aria-label={`${labels.goTo} ${k + 1}`} aria-current={k === i ? 'true' : undefined} onClick={() => { setPaused(true); go(k); }}><span aria-hidden className={k === i ? 'h-2.5 w-6 rounded-full bg-white transition-all' : 'h-2.5 w-2.5 rounded-full bg-white/55 hover:bg-white/80 transition-all'} /></button>)}
+          {slides.map((sl, k) => <button key={sl.id} type="button" className="flex h-6 w-6 items-center justify-center rounded-full" aria-label={`${labels.goTo} ${k + 1}`} aria-current={k === i ? 'true' : undefined} onClick={() => { setPaused(true); go(k); }}><span aria-hidden className={k === i ? 'h-2.5 w-6 rounded-full bg-accent transition-all' : 'h-2.5 w-2.5 rounded-full bg-white/55 hover:bg-white/80 transition-all'} /></button>)}
         </div>}
         <div className="hero-keyboard-controls">
           <button type="button" className={control} aria-label={labels.prev} onClick={() => { setPaused(true); go(i - 1); }}><ChevronLeft aria-hidden className="h-5 w-5" /></button>

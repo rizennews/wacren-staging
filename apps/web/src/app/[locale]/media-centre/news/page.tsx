@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { NewsDirectory } from '@/components/NewsDirectory';
 import { Container } from '@/components/ui';
 import { list } from '@/lib/api';
-import { getDict, isLocale, type Locale } from '@/lib/i18n';
+import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { mergeCmsNews } from '@/lib/newsData';
 import { buildMetadata } from '@/lib/seo';
 
@@ -22,18 +22,25 @@ export async function generateMetadata({
 
 export default async function NewsList({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
 
-  const res = await list('news', locale, { limit: 100 }).catch(() => ({
+  const sp = await searchParams;
+  const tagParam = Array.isArray(sp?.tag) ? sp.tag[0] : sp?.tag;
+  const tag = tagParam?.trim() ? tagParam.trim() : undefined;
+
+  const res = await list('news', locale, { limit: 100, ...(tag ? { tag } : {}) }).catch(() => ({
     data: [],
     meta: { page: 1, limit: 100, total: 0, totalPages: 1 },
   }));
-  const items = mergeCmsNews(res.data, locale);
+  // With a tag filter active, an empty CMS result must stay empty — never fall back to the unfiltered seed list.
+  const items = tag && res.data.length === 0 ? [] : mergeCmsNews(res.data, locale);
 
   return (
     <>
@@ -61,7 +68,7 @@ export default async function NewsList({
       </section>
 
       <Container className="py-12 sm:py-16">
-        <NewsDirectory items={items} />
+        <NewsDirectory items={items} activeTag={tag} clearHref={lp(locale, '/media-centre/news')} />
       </Container>
     </>
   );

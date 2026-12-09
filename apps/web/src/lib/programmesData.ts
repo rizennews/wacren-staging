@@ -4,7 +4,7 @@ export interface ProgrammeCatalogItem {
   slug: string;
   title: string;
   focus: string;
-  status: 'Active';
+  status: 'Active' | 'Completed';
   summary: string;
   image: string;
   website?: string;
@@ -97,11 +97,11 @@ export function mergeCmsProgrammes(cmsRows: any[]): ProgrammeCatalogItem[] {
     merged.push({
       slug,
       title: row.title ?? fallback?.title ?? slug,
-      focus: fallback?.focus ?? 'Regional Programme',
-      status: 'Active',
+      focus: row.focus || fallback?.focus || 'Regional Programme',
+      status: row.displayStatus === 'Completed' ? 'Completed' : 'Active',
       summary: textOf(row.summary ?? row.excerpt) || fallback?.summary || '',
       image: img,
-      website: fallback?.website,
+      website: row.websiteUrl || fallback?.website,
       highlights: highlights.length > 0 ? highlights : fallback?.highlights ?? [],
       overview: fallback?.overview ?? [],
       body: row.body,

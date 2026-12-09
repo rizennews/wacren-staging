@@ -5,10 +5,28 @@ import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { ShareLinks } from '@/components/Detail';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, SITE_URL, textOf } from '@/lib/api';
-import { getEventBySlug, getFallbackEvents } from '@/lib/eventsData';
+import { apiGet, list, SITE_URL, textOf } from '@/lib/api';
+import { getEventBySlug, mergeCmsEvents } from '@/lib/eventsData';
 import { fmtDate, getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
+
+function parseJsonArray(v: unknown): unknown[] | undefined {
+  if (typeof v !== 'string' || !v.trim()) return undefined;
+  try {
+    const p = JSON.parse(v);
+    return Array.isArray(p) ? p : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+type EventScheduleRow = {
+  time: string;
+  session: string;
+  description?: string;
+  speaker?: string;
+  speakers?: { name: string; role?: string }[];
+};
 
 export async function generateMetadata({
   params,
@@ -19,7 +37,7 @@ export async function generateMetadata({
   const l: Locale = isLocale(locale) ? locale : 'en';
   const fallback = getEventBySlug(slug, l);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/events/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/events/${encodeURIComponent(slug)}?locale=${l}`, ['events']).catch(() => null);
   const title = cms?.title ?? fallback?.title ?? getDict(l).nav.events;
   const description = textOf(cms?.summary ?? cms?.excerpt) || fallback?.summary;
   return buildMetadata({ locale: l, title, description, path: `/event/${slug}` });
@@ -35,7 +53,7 @@ export default async function EventDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/events/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/events/${encodeURIComponent(slug)}?locale=${locale}`, ['events']).catch(() => null);
   const fallback = getEventBySlug(slug, locale);
 
   if (!cms && !fallback) notFound();
@@ -61,11 +79,62 @@ export default async function EventDetailPage({
       ? cms.body
       : undefined;
   const overview = fallback?.overview ?? [];
+  const time = cms?.time ?? fallback?.time;
+  const organiser = cms?.organiser ?? fallback?.organiser;
+  const cmsSections = parseJsonArray(cms?.sections) as { heading: string; body: string }[] | undefined;
+  const cmsSchedule = parseJsonArray(cms?.schedule) as EventScheduleRow[] | undefined;
+  const sections = cmsSections ?? (body ? [] : fallback?.sections ?? []);
+  const schedule = cmsSchedule ?? fallback?.schedule ?? [];
 
-  const allEvents = getFallbackEvents(locale);
+  const cmsList = await list('events', locale, { limit: 100 }).catch(() => ({ data: [] }));
+  const allEvents = mergeCmsEvents(cmsList.data, locale);
   const idx = allEvents.findIndex((e) => e.slug === slug.toLowerCase());
   const prev = idx > 0 ? allEvents[idx - 1] : null;
   const next = idx >= 0 && idx < allEvents.length - 1 ? allEvents[idx + 1] : null;
+
+  const scheduleBlock = schedule.length > 0 && (
+    <section aria-labelledby="event-schedule" className="mt-10">
+      <h2 id="event-schedule" className="text-xl font-bold tracking-tight text-navy sm:text-2xl">
+        Programme Schedule
+      </h2>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead className="bg-ice text-xs font-semibold uppercase tracking-wider text-navy dark:bg-white/5 dark:text-white">
+            <tr>
+              <th className="border-b border-line px-4 py-3">Time</th>
+              <th className="border-b border-line px-4 py-3">Session</th>
+              <th className="border-b border-line px-4 py-3">Lead / Speaker</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {schedule.map((row, i) => (
+              <tr key={i} className="align-top transition hover:bg-sky/20">
+                <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-medium text-brand-text">{row.time}</td>
+                <td className="px-4 py-3.5">
+                  <div className="font-semibold text-navy">{row.session}</div>
+                  {row.description && <p className="mt-1 text-xs leading-relaxed text-muted">{row.description}</p>}
+                </td>
+                <td className="px-4 py-3.5">
+                  {row.speakers && row.speakers.length > 0 ? (
+                    <div className="space-y-2">
+                      {row.speakers.map((sp, j) => (
+                        <div key={j}>
+                          <div className="font-medium text-navy">{sp.name}</div>
+                          {sp.role && <div className="text-xs text-muted">{sp.role}</div>}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="text-muted">{row.speaker ?? '—'}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -119,20 +188,20 @@ export default async function EventDetailPage({
                   <dd className="font-mono text-navy">{dateLabel}</dd>
                 </div>
               )}
-              {fallback?.time && (
+              {time && (
                 <div className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
                   <dt className="font-medium text-muted">Time</dt>
-                  <dd className="font-mono text-navy">{fallback.time}</dd>
+                  <dd className="font-mono text-navy">{time}</dd>
                 </div>
               )}
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
                 <dt className="font-medium text-muted">Location</dt>
                 <dd className="font-semibold text-navy">{location}</dd>
               </div>
-              {fallback?.organiser && (
+              {organiser && (
                 <div className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
                   <dt className="font-medium text-muted">Organiser</dt>
-                  <dd className="font-semibold text-navy">{fallback.organiser}</dd>
+                  <dd className="font-semibold text-navy">{organiser}</dd>
                 </div>
               )}
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
@@ -152,10 +221,13 @@ export default async function EventDetailPage({
             )}
 
             {body ? (
-              <div
-                className="prose prose-slate mt-6 max-w-none overflow-x-auto text-muted [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_td]:border-b [&_td]:border-line [&_td]:px-4 [&_td]:py-3 [&_th]:border-b [&_th]:border-line [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-navy [&_thead]:bg-ice"
-                dangerouslySetInnerHTML={{ __html: body }}
-              />
+              <>
+                <div
+                  className="prose prose-slate mt-6 max-w-none overflow-x-auto text-muted [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_td]:border-b [&_td]:border-line [&_td]:px-4 [&_td]:py-3 [&_th]:border-b [&_th]:border-line [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-navy [&_thead]:bg-ice"
+                  dangerouslySetInnerHTML={{ __html: body }}
+                />
+                {scheduleBlock}
+              </>
             ) : (
               <>
                 {overview.length > 0 && (
@@ -165,9 +237,9 @@ export default async function EventDetailPage({
                     ))}
                   </div>
                 )}
-                {fallback?.sections && fallback.sections.length > 0 && (
+                {sections.length > 0 && (
                   <div className="mt-8 space-y-6">
-                    {fallback.sections.map((sec, i) => (
+                    {sections.map((sec, i) => (
                       <section key={i}>
                         <h2 className="text-xl font-bold tracking-tight text-navy sm:text-2xl">
                           {sec.heading}
@@ -179,60 +251,7 @@ export default async function EventDetailPage({
                     ))}
                   </div>
                 )}
-                {fallback?.schedule && fallback.schedule.length > 0 && (
-                  <section aria-labelledby="event-schedule" className="mt-10">
-                    <h2
-                      id="event-schedule"
-                      className="text-xl font-bold tracking-tight text-navy sm:text-2xl"
-                    >
-                      Programme Schedule
-                    </h2>
-                    <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
-                      <table className="w-full border-collapse text-left text-sm">
-                        <thead className="bg-ice text-xs font-semibold uppercase tracking-wider text-navy dark:bg-white/5 dark:text-white">
-                          <tr>
-                            <th className="border-b border-line px-4 py-3">Time</th>
-                            <th className="border-b border-line px-4 py-3">Session</th>
-                            <th className="border-b border-line px-4 py-3">Lead / Speaker</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-line">
-                          {fallback.schedule.map((row, i) => (
-                            <tr key={i} className="align-top transition hover:bg-sky/20">
-                              <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-medium text-brand-text">
-                                {row.time}
-                              </td>
-                              <td className="px-4 py-3.5">
-                                <div className="font-semibold text-navy">{row.session}</div>
-                                {row.description && (
-                                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                                    {row.description}
-                                  </p>
-                                )}
-                              </td>
-                              <td className="px-4 py-3.5">
-                                {row.speakers && row.speakers.length > 0 ? (
-                                  <div className="space-y-2">
-                                    {row.speakers.map((sp, j) => (
-                                      <div key={j}>
-                                        <div className="font-medium text-navy">{sp.name}</div>
-                                        {sp.role && (
-                                          <div className="text-xs text-muted">{sp.role}</div>
-                                        )}
-                                      </div>
-                                    ))}
-                                  </div>
-                                ) : (
-                                  <span className="text-muted">{row.speaker ?? '—'}</span>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </section>
-                )}
+                {scheduleBlock}
               </>
             )}
 
@@ -242,7 +261,7 @@ export default async function EventDetailPage({
                   href={registrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-dark"
                 >
                   <span>Register for event</span>
                   <ExternalLink aria-hidden className="h-4 w-4" />

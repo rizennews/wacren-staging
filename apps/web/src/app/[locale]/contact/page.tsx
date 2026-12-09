@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { ContactForm } from '@/components/Forms';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
+import { apiGet } from '@/lib/api';
 import { getDict, isLocale, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -20,28 +21,12 @@ export async function generateMetadata({
   });
 }
 
-const INFO_ITEMS = [
-  {
-    icon: MapPin,
-    label: 'Office Location',
-    lines: ['VCG Complex, Accra', 'Ghana'],
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    lines: ['+233 30 274 4712'],
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    lines: ['secretariat@wacren.net'],
-  },
-  {
-    icon: Clock,
-    label: 'Business Hours',
-    lines: ['Mon – Fri: 08:30 – 17:00 GMT'],
-  },
-];
+interface ContactSettings {
+  email?: string;
+  phone?: string;
+  whatsapp?: string;
+  address?: string;
+}
 
 export default async function ContactPage({
   params,
@@ -51,6 +36,35 @@ export default async function ContactPage({
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
+
+  const settings = await apiGet<{ contact?: ContactSettings }>('/settings', ['settings']).catch(() => null);
+  const c = settings?.contact;
+  const splitLines = (s?: string) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
+  const INFO_ITEMS = [
+    {
+      icon: MapPin,
+      label: 'Office Location',
+      lines: splitLines(c?.address).length ? splitLines(c?.address) : ['VCG Complex, Accra', 'Ghana'],
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      lines: [
+        ...(c?.phone?.trim() ? [c.phone.trim()] : ['+233 30 274 4712']),
+        ...(c?.whatsapp?.trim() ? [c.whatsapp.trim()] : []),
+      ],
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      lines: c?.email?.trim() ? [c.email.trim()] : ['secretariat@wacren.net'],
+    },
+    {
+      icon: Clock,
+      label: 'Business Hours',
+      lines: ['Mon – Fri: 08:30 – 17:00 GMT'],
+    },
+  ];
 
   return (
     <>

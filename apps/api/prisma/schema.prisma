@@ -83,6 +83,10 @@ model Page {
   path               String // full path without locale: "services/hosting", "ati/about-ati"
   title              String
   summary            String?
+  headline           String? // service detail hero line; falls back to seed copy on the web when empty
+  highlights         String? // one per line (service detail / cards)
+  audience           String? // one per line (service detail)
+  sections           String? // JSON text: [{ "heading": string, "paragraphs": string[] }] (service detail)
   heroImageId        String?
   body               Json // block array or sanitized HTML: { format: "html" | "blocks", content }
   template           String? // legacy template hint
@@ -138,6 +142,10 @@ model Event {
   endsAt             DateTime?
   location           String?
   registrationUrl    String?
+  time               String? // display string e.g. "09:00 - 17:00 GMT"
+  organiser          String?
+  sections           String? // JSON text: [{ "heading": string, "body": string }]
+  schedule           String? // JSON text: [{ "time": string, "session": string, "description"?: string, "speaker"?: string, "speakers"?: [{ "name": string, "role"?: string }] }]
   tags               Tag[]
   status             Status    @default(DRAFT)
   publishedAt        DateTime?
@@ -209,6 +217,7 @@ model Member {
   kind               MemberKind @default(MEMBER)
   country            String?
   websiteUrl         String?
+  tier               String? // "NREN" | "PREMIUM" display tier; empty = plain member
   logoId             String?
   body               String?
   sortOrder          Int        @default(0)
@@ -269,6 +278,10 @@ model Project {
   title              String
   summary            String?
   highlights         String? // one highlight per line
+  period             String? // display string e.g. "2024 – Present"
+  partners           String?
+  websiteUrl         String?
+  displayStatus      String? // "Active" | "Completed" shown on the website (distinct from publish workflow status)
   body               String
   coverImageId       String?
   status             Status  @default(DRAFT)
@@ -285,6 +298,10 @@ model Programme {
   slug               String
   title              String
   summary            String?
+  focus              String?
+  highlights         String? // one highlight per line
+  websiteUrl         String?
+  displayStatus      String? // shown on the website (distinct from publish workflow status)
   body               String
   coverImageId       String?
   status             Status  @default(DRAFT)
@@ -363,6 +380,7 @@ model ContactMessage {
   email     String
   subject   String?
   message   String
+  locale    Locale   @default(en)
   handled   Boolean  @default(false)
   createdAt DateTime @default(now())
 }
