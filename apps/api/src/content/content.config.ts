@@ -54,7 +54,7 @@ export const CONFIGS: ResourceConfig[] = [
 
   { ...base, route: 'team', model: 'teamMember', slugFrom: 'name', search: ['name', 'position'],
     order: () => [{ sortOrder: 'asc' }, { name: 'asc' }],
-    filters: (q) => (q.group ? { group: q.group.toUpperCase() } : {}) },
+    filters: (q) => (q.group ? { groups: { has: q.group.toUpperCase() } } : {}) },
 
   { ...base, route: 'directors', model: 'director', slugFrom: 'name', search: ['name', 'position', 'country'],
     order: () => [{ sortOrder: 'asc' }, { name: 'asc' }],

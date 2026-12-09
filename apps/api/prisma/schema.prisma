@@ -240,7 +240,7 @@ model TeamMember {
   slug               String
   name               String
   position           String?
-  group              TeamGroup
+  groups             TeamGroup[] // a person can belong to several groups (e.g. CEO: GOVERNANCE + SECRETARIAT)
   photoId            String?
   body               String?
   sortOrder          Int       @default(0)

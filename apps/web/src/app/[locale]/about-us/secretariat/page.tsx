@@ -71,7 +71,7 @@ const SECRETARIAT_ROLES: Record<string, string> = {
 };
 
 function hierarchyRank(position: string): number {
-  if (/\bceo\b|chief executive/i.test(position)) return 0;
+  if (/^\s*(chief executive|ceo)\b/i.test(position)) return 0;
   if (/\bchief\b|\bcto\b|\bcfo\b|\bcoo\b|director/i.test(position)) return 1;
   if (/head of|\bmanager\b|\blead\b/i.test(position)) return 2;
   if (/\bsenior\b/i.test(position)) return 3;
@@ -143,13 +143,17 @@ export default async function SecretariatPage({
 
   const members: SecretariatMember[] =
     res.data.length > 0
-      ? res.data.map((p) => ({
-          id: String(p.id),
-          name: p.name ?? p.title ?? '',
-          position: p.position ?? '',
-          photo: p.photo?.url ?? p.coverImage?.url ?? null,
-          bioHtml: typeof p.body === 'string' ? p.body : undefined,
-        }))
+      ? res.data
+          .map((p) => ({
+            id: String(p.id),
+            name: p.name ?? p.title ?? '',
+            position: p.position ?? '',
+            photo: p.photo?.url ?? p.coverImage?.url ?? null,
+            bioHtml: typeof p.body === 'string' ? p.body : undefined,
+          }))
+          // Hierarchy first (CEO → chiefs → managers → seniors → staff); stable sort keeps the
+          // API's sortOrder within each rank.
+          .sort((a, b) => hierarchyRank(a.position) - hierarchyRank(b.position))
       : readScrapedTeam();
 
   return (

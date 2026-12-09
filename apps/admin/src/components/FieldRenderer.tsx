@@ -47,6 +47,31 @@ export function FieldRenderer({ def, value, onChange, error, locked }: { def: Fi
     case 'select':
       return <FieldWrap {...common}><SelectField id={def.name} value={value ?? ''} onChange={onChange} options={def.options ?? []} disabled={disabled} /></FieldWrap>;
 
+    case 'multiselect':
+      return (
+        <FieldWrap {...{ ...common, htmlFor: undefined }}>
+          <div className="space-y-1.5" role="group" aria-label={def.label}>
+            {(def.options ?? []).map((o) => (
+              <label key={o.value} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={Array.isArray(value) && value.includes(o.value)}
+                  disabled={disabled}
+                  onChange={(e) =>
+                    onChange(
+                      e.target.checked
+                        ? [...(Array.isArray(value) ? value : []), o.value]
+                        : (Array.isArray(value) ? value : []).filter((v) => v !== o.value),
+                    )
+                  }
+                />
+                {o.label}
+              </label>
+            ))}
+          </div>
+        </FieldWrap>
+      );
+
     case 'relation':
       return <FieldWrap {...common}><RelationField def={def} value={value ?? ''} onChange={onChange} /></FieldWrap>;
 

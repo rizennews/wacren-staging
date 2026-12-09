@@ -2,7 +2,7 @@
 
 export type FieldType =
   | 'text' | 'textarea' | 'richtext' | 'pagebody' | 'number' | 'date' | 'datetime'
-  | 'select' | 'boolean' | 'media' | 'tags' | 'i18n' | 'relation' | 'password' | 'email' | 'url';
+  | 'select' | 'multiselect' | 'boolean' | 'media' | 'tags' | 'i18n' | 'relation' | 'password' | 'email' | 'url';
 
 export interface Option { value: string; label: string }
 export interface FieldDef {
@@ -238,13 +238,13 @@ export const RESOURCES: ResourceDef[] = [
   }),
   flow({
     key: 'team', label: 'Team', singular: 'team member', group: 'Organisation', icon: 'Users', titleField: 'name',
-    columns: [COL.name, { key: 'position', label: 'Position' }, { key: 'group', label: 'Group' }, COL.status, COL.locale],
+    columns: [COL.name, { key: 'position', label: 'Position' }, { key: 'groups', label: 'Groups' }, COL.status, COL.locale],
     filters: [{ key: 'group', label: 'Group', options: [{ value: 'governance', label: 'Governance' }, { value: 'secretariat', label: 'Secretariat' }] }],
     fields: [
       { name: 'name', label: 'Name', type: 'text', required: true },
       { name: 'position', label: 'Position', type: 'text' },
       { name: 'body', label: 'Biography', type: 'richtext', required: false },
-      { name: 'group', label: 'Group', type: 'select', required: true, default: 'SECRETARIAT', side: true, options: [{ value: 'GOVERNANCE', label: 'Governance' }, { value: 'SECRETARIAT', label: 'Secretariat' }] },
+      { name: 'groups', label: 'Groups', type: 'multiselect', required: true, default: ['SECRETARIAT'], side: true, options: [{ value: 'SECRETARIAT', label: 'Secretariat' }, { value: 'GOVERNANCE', label: 'Governance' }], help: 'Tick every group this person belongs to (e.g. the CEO is in both Governance and the Secretariat).' },
       cover('photoId', 'Photo'), sortOrder, status, slug,
     ],
   }),

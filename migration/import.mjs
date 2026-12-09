@@ -412,8 +412,9 @@ const STAGES = {
     await eachEntry('team_member', 'team', (e) => {
       total++;
       const pos = position(e.title); if (pos) withPos++;
-      const group = termsOf(e, 'team_member_category').includes('governance') ? 'GOVERNANCE' : 'SECRETARIAT';
-      return upsert('team', 'team', { locale: LOCALE, slug: e.slug, name: e.title, position: pos, group, photoId: coverOf(e), body: cleanBody(e.html) || null, sortOrder: order++, status: 'PUBLISHED', legacyId: e.wpId });
+      const cats = termsOf(e, 'team_member_category');
+      const groups = ['SECRETARIAT', 'GOVERNANCE'].filter((g) => cats.includes(g.toLowerCase()));
+      return upsert('team', 'team', { locale: LOCALE, slug: e.slug, name: e.title, position: pos, groups: groups.length ? groups : ['SECRETARIAT'], photoId: coverOf(e), body: cleanBody(e.html) || null, sortOrder: order++, status: 'PUBLISHED', legacyId: e.wpId });
     }, { concurrency: 1 });
     if (withPos < total) warn(`team: position found for ${withPos}/${total}; fill the rest in admin`);
   },
