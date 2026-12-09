@@ -36,10 +36,10 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   const colHeading = 'text-sm font-bold tracking-tight text-white';
   const colLink =
-    'text-sm text-white/75 transition hover:text-white hover:underline';
+    'text-sm text-white/75 transition hover:text-accent hover:underline';
 
   return (
-    <footer className="mt-auto bg-[#00395e] text-white">
+    <footer className="mt-auto border-t-[3px] border-accent bg-[#00395e] text-white">
       {/* Top tier: Brand + Socials + Navigation Columns */}
       <Container className="py-14 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">

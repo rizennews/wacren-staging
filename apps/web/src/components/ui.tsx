@@ -136,7 +136,7 @@ export function Pager({ page, totalPages, hrefOf, d }: { page: number; totalPage
     <nav aria-label="Pagination" className="mt-10 flex flex-wrap items-center justify-center gap-1.5">
       {page > 1 && <Link href={hrefOf(page - 1)} rel="prev" className={cx(cell, 'border border-line bg-white hover:border-brand')}>← {d.common.previous}</Link>}
       {pages.map((p, i) => p === '…' ? <span key={`e${i}`} className={cx(cell, 'text-muted')}>…</span> :
-        <Link key={p} href={hrefOf(p)} aria-current={p === page ? 'page' : undefined} className={cx(cell, p === page ? 'bg-brand text-white' : 'border border-line bg-white hover:border-brand')}>{p}</Link>)}
+        <Link key={p} href={hrefOf(p)} aria-current={p === page ? 'page' : undefined} className={cx(cell, p === page ? 'bg-accent text-white' : 'border border-line bg-white hover:border-brand')}>{p}</Link>)}
       {page < totalPages && <Link href={hrefOf(page + 1)} rel="next" className={cx(cell, 'border border-line bg-white hover:border-brand')}>{d.common.next} →</Link>}
     </nav>
   );

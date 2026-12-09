@@ -17,7 +17,7 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
-  const cmsMembers = await list('members', locale, { limit: 60 }).catch(() => ({ data: [] }));
+  const cmsMembers = await list('members', locale, { kind: 'member', limit: 100 }).catch(() => ({ data: [] }));
   const members = mergeCmsMembers(cmsMembers.data);
 
   return (

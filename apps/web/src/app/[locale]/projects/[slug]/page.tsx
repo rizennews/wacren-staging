@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, textOf } from '@/lib/api';
+import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
-import { getProjectBySlug, WACREN_PROJECTS } from '@/lib/projectsData';
+import { getProjectBySlug, mergeCmsProjects } from '@/lib/projectsData';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -18,7 +18,7 @@ export async function generateMetadata({
   const l: Locale = isLocale(locale) ? locale : 'en';
   const fallback = getProjectBySlug(slug);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/projects/${encodeURIComponent(slug)}?locale=${l}`).catch(() => null);
+  const cms = await apiGet<any>(`/projects/${encodeURIComponent(slug)}?locale=${l}`, ['projects']).catch(() => null);
   const title = cms?.title ?? fallback?.title ?? getDict(l).nav.projects;
   const description = textOf(cms?.summary ?? cms?.excerpt) || fallback?.summary;
   return buildMetadata({ locale: l, title, description, path: `/projects/${slug}` });
@@ -34,7 +34,7 @@ export default async function ProjectDetailPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/projects/${encodeURIComponent(slug)}?locale=${locale}`).catch(() => null);
+  const cms = await apiGet<any>(`/projects/${encodeURIComponent(slug)}?locale=${locale}`, ['projects']).catch(() => null);
   const fallback = getProjectBySlug(slug);
 
   if (!cms && !fallback) notFound();
@@ -42,10 +42,13 @@ export default async function ProjectDetailPage({
   const title = cms?.title ?? fallback!.title;
   const summary = textOf(cms?.summary ?? cms?.excerpt) || fallback?.summary || '';
   const image = (cms?.coverImage ?? cms?.heroImage)?.url ?? fallback?.image;
-  const status = fallback?.status ?? 'Active';
-  const period = fallback?.period;
-  const partners = fallback?.partners;
-  const website = fallback?.website;
+  const status =
+    cms?.displayStatus === 'Completed' || cms?.displayStatus === 'Active'
+      ? cms.displayStatus
+      : fallback?.status ?? 'Active';
+  const period = cms?.period ?? fallback?.period;
+  const partners = cms?.partners ?? fallback?.partners;
+  const website = cms?.websiteUrl ?? fallback?.website;
   const cmsHighlights = (cms?.highlights ?? '')
     .split('\n')
     .map((h: string) => h.trim())
@@ -57,9 +60,11 @@ export default async function ProjectDetailPage({
       ? cms.body
       : undefined;
 
-  const idx = WACREN_PROJECTS.findIndex((p) => p.slug === slug.toLowerCase());
-  const prev = idx > 0 ? WACREN_PROJECTS[idx - 1] : null;
-  const next = idx >= 0 && idx < WACREN_PROJECTS.length - 1 ? WACREN_PROJECTS[idx + 1] : null;
+  const cmsList = await list('projects', locale, { limit: 50 }).catch(() => ({ data: [] }));
+  const allProjects = mergeCmsProjects(cmsList.data);
+  const idx = allProjects.findIndex((p) => p.slug === slug.toLowerCase());
+  const prev = idx > 0 ? allProjects[idx - 1] : null;
+  const next = idx >= 0 && idx < allProjects.length - 1 ? allProjects[idx + 1] : null;
 
   return (
     <>
@@ -183,7 +188,7 @@ export default async function ProjectDetailPage({
               {d.nav.projects}
             </h2>
             <nav aria-label="All projects" className="mt-3 space-y-1">
-              {WACREN_PROJECTS.map((p) => {
+              {allProjects.map((p) => {
                 const active = p.slug === slug.toLowerCase();
                 return (
                   <Link

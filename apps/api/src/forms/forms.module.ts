@@ -9,6 +9,7 @@ class ContactDto {
   @IsEmail() email: string;
   @IsOptional() @IsString() @MaxLength(300) subject?: string;
   @IsString() @MaxLength(10000) message: string;
+  @IsOptional() @IsIn(['en', 'fr', 'pt']) locale?: 'en' | 'fr' | 'pt';
   @IsOptional() @IsString() website?: string; // honeypot – must stay empty
 }
 class SubscribeDto {
@@ -23,7 +24,7 @@ class FormsController {
   @Post('contact') @Throttle({ default: { limit: Number(process.env.FORM_LIMIT || 5), ttl: 60000 } })
   async contact(@Body() d: ContactDto) {
     if (d.website) return { ok: true }; // bot: pretend success
-    await this.prisma.contactMessage.create({ data: { name: d.name, email: d.email, subject: d.subject, message: d.message } });
+    await this.prisma.contactMessage.create({ data: { name: d.name, email: d.email, subject: d.subject, message: d.message, locale: d.locale ?? 'en' } });
     return { ok: true };
   }
 

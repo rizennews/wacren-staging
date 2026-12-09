@@ -18,7 +18,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : 'en';
   const d = getDict(locale);
-  const cmsServices = await list('pages', locale, { parent: 'services', limit: 30 }).catch(() => ({ data: [] }));
+  const cmsServices = await list('pages', locale, { limit: 100 }).catch(() => ({ data: [] }));
   const services = mergeCmsServices(cmsServices.data);
 
   return (

@@ -38,7 +38,7 @@ export function ContactForm({ d, locale }: { d: Dict; locale: string }) {
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <input type="hidden" name="locale" value={locale} />
       {state === 'error' && <p role="alert" className="rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger-text">{d.forms.error}</p>}
-      <Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? d.forms.sending : d.forms.send}</Button>
+      <Button type="submit" disabled={state === 'sending'} className="btn-accent">{state === 'sending' ? d.forms.sending : d.forms.send}</Button>
     </form>
   );
 }
@@ -56,7 +56,7 @@ export function SubscribeForm({ d, locale, dark }: { d: Dict; locale: string; da
     <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-2 sm:flex-row sm:flex-wrap">
       <label className="sr-only" htmlFor={`sub-${dark ? 'f' : 'h'}`}>{d.forms.email}</label>
       <Input className="min-w-0 sm:flex-1" id={`sub-${dark ? 'f' : 'h'}`} name="email" type="email" required placeholder={d.forms.emailPlaceholder} autoComplete="email" />
-      <Button type="submit" disabled={state === 'sending'} className="shrink-0">{d.forms.subscribe}</Button>
+      <Button type="submit" disabled={state === 'sending'} className="btn-accent shrink-0">{d.forms.subscribe}</Button>
       {state === 'error' && <p role="alert" className="w-full rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger-text">{d.forms.error}</p>}
     </form>
   );

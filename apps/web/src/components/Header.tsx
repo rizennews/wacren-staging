@@ -15,8 +15,9 @@ import { Container } from './ui';
 
 async function serviceLinks(locale: Locale): Promise<NavItem[]> {
   try {
-    const r = await list('pages', locale, { parent: 'services', limit: 30 });
-    if (r.data.length) return r.data.map((p) => ({ label: p.title, href: `/${p.path}` }));
+    const r = await list('pages', locale, { limit: 100 });
+    const svcs = r.data.filter((p) => p.path?.startsWith('services/'));
+    if (svcs.length) return svcs.map((p) => ({ label: p.title, href: `/${p.path}` }));
   } catch { /* fallback below */ }
   return WACREN_SERVICES.map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
 }

@@ -8,7 +8,7 @@ import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
 import { one } from '@/lib/api';
 import { isLocale, lp, type Locale } from '@/lib/i18n';
-import { WACREN_MEMBERS } from '@/lib/membersData';
+import { MEMBER_CMS_SLUG, WACREN_MEMBERS } from '@/lib/membersData';
 import { buildMetadata } from '@/lib/seo';
 
 function readScrapedMemberHtml(slug: string, name: string): string | undefined {
@@ -43,7 +43,8 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ l
 
   const idx = WACREN_MEMBERS.findIndex((x) => x.slug === slug);
   const fallback = idx >= 0 ? WACREN_MEMBERS[idx] : undefined;
-  const cms = await one('members', slug, locale).catch(() => null);
+  let cms = await one('members', slug, locale).catch(() => null);
+  if (!cms && MEMBER_CMS_SLUG[slug]) cms = await one('members', MEMBER_CMS_SLUG[slug], locale).catch(() => null);
   if (!fallback && !cms) notFound();
 
   const prev = idx > 0 ? WACREN_MEMBERS[idx - 1] : null;
@@ -51,7 +52,8 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ l
 
   const name = cms?.name ?? cms?.title ?? fallback?.fullName ?? fallback!.name;
   const country = cms?.country ?? fallback?.country ?? '';
-  const tier = fallback?.tier === 'PREMIUM' ? 'Premium Associate Member' : 'WACREN NREN Member';
+  const effectiveTier = cms?.tier === 'PREMIUM' || cms?.tier === 'NREN' ? cms.tier : fallback?.tier;
+  const tier = effectiveTier === 'PREMIUM' ? 'Premium Associate Member' : 'WACREN NREN Member';
   const logo = cms?.logo?.url ?? fallback?.logo;
   const websiteUrl = cms?.websiteUrl ?? fallback?.websiteUrl;
   const hasContact = !!(fallback?.contactName || fallback?.address?.length || fallback?.phone || fallback?.email);

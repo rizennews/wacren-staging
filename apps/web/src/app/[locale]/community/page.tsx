@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { Container } from '@/components/ui';
-import { apiGet, textOf } from '@/lib/api';
+import { pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -31,13 +31,14 @@ export default async function CommunityPage({
   const d = getDict(locale);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const cms = await apiGet<any>(`/pages/community?locale=${locale}`).catch(
-    () => null,
-  );
-  const cmsBody =
-    typeof cms?.body === 'string' && textOf(cms.body).trim().length > 0
+  const cms = await pageByPath('community', locale).catch(() => null);
+  const cmsHtml =
+    typeof cms?.body === 'string'
       ? cms.body
-      : undefined;
+      : typeof cms?.body?.content === 'string'
+        ? cms.body.content
+        : '';
+  const cmsBody = textOf(cmsHtml).trim().length > 0 ? cmsHtml : undefined;
 
   const sidebarLinks = [
     { label: d.nav.community, href: lp(locale, '/community'), active: true },

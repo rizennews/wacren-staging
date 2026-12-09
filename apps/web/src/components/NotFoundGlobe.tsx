@@ -148,7 +148,7 @@ export function NotFoundGlobe() {
       mapBrightness: 7,
       mapBaseBrightness: 0.05,
       baseColor: [0.12, 0.42, 0.78],
-      markerColor: [0.49, 0.77, 0.95],
+      markerColor: [0.95, 0.44, 0.13],
       glowColor: [0.45, 0.72, 1],
       markers: markersFor(lastIdx),
     });
@@ -391,9 +391,9 @@ export function NotFoundGlobe() {
             </Link>
             <span className="h-6 w-px bg-white/70" />
             <span className="relative flex h-3 w-3 items-center justify-center">
-              <span className="absolute h-6 w-6 animate-ping rounded-full bg-[#7cc4f2]/40" />
-              <span className="absolute h-5 w-5 rounded-full border border-white/60" />
-              <span className="h-2 w-2 rounded-full bg-white" />
+              <span className="absolute h-6 w-6 animate-ping rounded-full bg-[#f37021]/55" />
+              <span className="absolute h-5 w-5 rounded-full border border-[#f37021]/80" />
+              <span className="h-2 w-2 rounded-full bg-[#f37021] ring-1 ring-white" />
             </span>
           </div>
         </div>

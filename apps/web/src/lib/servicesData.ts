@@ -1,4 +1,4 @@
-import { type Entry, textOf } from './api';
+import { bodyHtml, type Entry, textOf } from './api';
 
 export type ServiceCategory = 'infrastructure' | 'identity' | 'operations';
 
@@ -199,17 +199,65 @@ export const WACREN_SERVICES: ServiceDetail[] = [
   },
 ];
 
+function linesOf(v: unknown): string[] | null {
+  if (typeof v !== 'string') return null;
+  const lines = v.split('\n').map((x) => x.trim()).filter(Boolean);
+  return lines.length ? lines : null;
+}
+
+function sectionsOf(v: unknown): { heading: string; paragraphs: string[] }[] | undefined {
+  if (typeof v !== 'string' || !v.trim()) return undefined;
+  try {
+    const p = JSON.parse(v);
+    if (!Array.isArray(p)) return undefined;
+    const secs = p
+      .filter((x) => x && typeof x.heading === 'string' && Array.isArray(x.paragraphs))
+      .map((x) => ({ heading: x.heading as string, paragraphs: (x.paragraphs as unknown[]).map(String) }));
+    return secs.length ? secs : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Merges live CMS service entries (and their production media URLs) over the local fallback catalog. */
 export function mergeCmsServices(cmsEntries: Entry[]): ServiceDetail[] {
   if (!cmsEntries.length) return WACREN_SERVICES;
-  return WACREN_SERVICES.map((s) => {
+  const merged = WACREN_SERVICES.map((s) => {
     const cms = cmsEntries.find((e) => e.slug === s.slug || e.path?.endsWith(`/${s.slug}`) || e.path === `services/${s.slug}`);
     if (!cms) return s;
     return {
       ...s,
       title: cms.title || s.title,
+      headline: textOf(cms.headline) || s.headline,
       summary: textOf(cms.summary ?? cms.excerpt) || s.summary,
       image: cms.coverImage?.url ?? cms.heroImage?.url ?? s.image,
+      highlights: linesOf(cms.highlights) ?? s.highlights,
+      audience: linesOf(cms.audience) ?? s.audience,
+      sections: sectionsOf(cms.sections) ?? s.sections,
     };
   });
+  // CMS-only services (created in the dashboard, not in the seed catalog) belong in the listing too.
+  const known = new Set(WACREN_SERVICES.map((s) => s.slug));
+  for (const e of cmsEntries) {
+    // Callers may pass all pages (path-based listing); only services/* pages can become services.
+    if (e.path && !e.path.startsWith('services/')) continue;
+    const slug = e.path?.split('/').filter(Boolean).pop() ?? e.slug;
+    if (!slug || known.has(slug)) continue;
+    known.add(slug);
+    const summary = textOf(e.summary ?? e.excerpt) || textOf(bodyHtml(e)).slice(0, 200);
+    merged.push({
+      slug,
+      index: String(merged.length + 1).padStart(2, '0'),
+      category: 'operations',
+      title: e.title || slug,
+      headline: summary,
+      summary,
+      description: summary,
+      image: e.coverImage?.url ?? e.heroImage?.url,
+      highlights: linesOf(e.highlights) ?? [],
+      audience: linesOf(e.audience) ?? [],
+      sections: sectionsOf(e.sections),
+    });
+  }
+  return merged;
 }

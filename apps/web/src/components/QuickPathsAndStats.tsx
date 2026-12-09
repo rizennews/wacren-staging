@@ -89,7 +89,7 @@ export function QuickPathsAndStats({
                     href={href}
                     className="group flex items-start gap-5 py-6 transition hover:bg-sky/35 sm:px-4"
                   >
-                    <span className="mt-1 font-mono text-xs font-semibold text-brand-text">0{idx + 1}</span>
+                    <span className="mt-1 font-mono text-xs font-semibold text-accent">0{idx + 1}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-lg font-semibold text-navy group-hover:text-brand-text">
@@ -122,7 +122,7 @@ export function QuickPathsAndStats({
               >
                 <dd className="text-5xl font-bold tracking-tight text-navy tabular-nums sm:text-6xl">
                   <CountUp value={s.value} />
-                  <span className="text-brand">{s.suffix}</span>
+                  <span className="text-accent">{s.suffix}</span>
                 </dd>
                 <dt className="mt-2 font-mono text-xs font-medium uppercase tracking-widest text-muted">
                   {s.label}
