@@ -32,7 +32,9 @@ class MediaController {
   }))
   async upload(@UploadedFile() file: Express.Multer.File, @Body('alt') alt?: string) {
     if (!file) throw new BadRequestException('Send a multipart field named "file"');
-    const key = file.path.replace(uploadDir() + '/', '');
+    // NOTE: file.path uses OS separators — normalize to forward slashes so the key (and public URL)
+    // is identical on Windows and Linux; slicing by uploadDir length avoids separator mismatch.
+    const key = file.path.slice(uploadDir().length).replace(/^[\\/]+/, '').split(/[\\/]/).join('/');
     const base = (process.env.PUBLIC_API_URL || '').replace(/\/$/, '');
     return this.prisma.media.create({ data: { key, url: `${base}/uploads/${key}`, mime: file.mimetype, size: file.size, alt: alt ?? file.originalname } });
   }
