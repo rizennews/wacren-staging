@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { getProgrammeBySlug, mergeCmsProgrammes } from '@/lib/programmesData';
@@ -135,10 +135,7 @@ export default async function ProgrammeDetailPage({
             )}
 
             {body ? (
-              <div
-                className="mt-6 text-base leading-relaxed text-muted [&_p]:mb-4"
-                dangerouslySetInnerHTML={{ __html: body }}
-              />
+              <CmsHtml html={body} locale={locale} className="mt-6" />
             ) : (
               overview.length > 0 && (
                 <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">

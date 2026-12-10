@@ -28,12 +28,43 @@ export function Container({ children, className, narrow }: { children: ReactNode
   return <div className={cx('mx-auto w-full px-4 sm:px-6 lg:px-8', narrow ? 'max-w-3xl' : 'max-w-7xl', className)}>{children}</div>;
 }
 
-export function Prose({ html, locale, className }: { html: string; locale: Locale; className?: string }) {
-  // links imported from the old site are written for /en; keep the visitor's language
-  // the page banner already provides the one <h1>, so any <h1> inside CMS content becomes an <h2>
-  const demoted = html.replace(/<h1(\s|>)/gi, '<h2$1').replace(/<\/h1>/gi, '</h2>');
+/**
+ * Strips legacy builder wrappers (Beaver Builder fl- modules, Foundation grid and cell layouts,
+ * Elementor e-con and elementor containers, page-body and content-main shells) from imported CMS
+ * HTML so the content renders inside our design containers with design typography. Semantic tags
+ * and their classes (for prose-wacren styling) survive; scripts, styles and comments are dropped.
+ */
+export function cleanHtml(html: string): string {
+  let out = html
+    .replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '');
+  // Unwrap builder/layout divs (keep children). Track each open div on a stack so close tags
+  // follow their opener even when kept and dropped divs nest inside each other.
+  const WRAPPER = /(?:fl-module|fl-row|fl-col|fl-node-|grid-container|grid-x|grid-padding|grid-margin|cell|content--main|page-body|elementor-widget-container|e-con(?:-inner)?|elementor-section|elementor-container|intro-section|section-header|main-wrap|main-content|widget_|searchform|breadcrumbs-container)/;
+  const stack: boolean[] = [];
+  out = out.replace(/<div\b[^>]*>|<\/div>/gi, (tag) => {
+    if (tag.startsWith('</')) {
+      const keep = stack.pop();
+      return keep === false ? '' : tag;
+    }
+    const cls = tag.match(/class\s*=\s*"([^"]*)"/i)?.[1] ?? '';
+    const drop = WRAPPER.test(cls);
+    stack.push(!drop);
+    return drop ? '' : tag;
+  });
+  return out;
+}
+
+/** Renders CMS body HTML inside the page's design containers (design typography via .prose-wacren). */
+export function CmsHtml({ html, locale, className }: { html: string; locale: Locale; className?: string }) {
+  const cleaned = cleanHtml(html);
+  const demoted = cleaned.replace(/<h1(\s|>)/gi, '<h2$1').replace(/<\/h1>/gi, '</h2>');
   const out = openExternalInNewTab(locale === 'en' ? demoted : demoted.replace(/href="\/en(\/|")/g, `href="/${locale}$1`));
   return <div className={cx('prose-wacren', className)} dangerouslySetInnerHTML={{ __html: out }} />;
+}
+
+export function Prose({ html, locale, className }: { html: string; locale: Locale; className?: string }) {
+  return <CmsHtml html={html} locale={locale} className={className} />;
 }
 
 export function Cover({ media, className, contain }: { media?: Media | null; className?: string; contain?: boolean }) {

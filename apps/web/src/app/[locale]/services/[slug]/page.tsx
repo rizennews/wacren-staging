@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LayoutGrid } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/Reveal';
-import { Container, cx } from '@/components/ui';
+import { CmsHtml, Container, cx } from '@/components/ui';
 import { bodyHtml, list, pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { mergeCmsServices, SERVICE_CMS_SLUG, WACREN_SERVICES } from '@/lib/servicesData';
@@ -70,7 +70,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-16">
               <Reveal delay={0.12} y={18} className="min-w-0 max-w-3xl">
                 {html ? (
-                  <div className="prose-wacren" dangerouslySetInnerHTML={{ __html: html }} />
+                  <CmsHtml html={html} locale={locale} />
                 ) : (
                   summaryText && <p className="text-base leading-[1.8] text-ink sm:text-lg">{summaryText}</p>
                 )}

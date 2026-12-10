@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { apiGet, list, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { getProjectBySlug, mergeCmsProjects } from '@/lib/projectsData';
@@ -144,10 +144,7 @@ export default async function ProjectDetailPage({
             )}
 
             {body ? (
-              <div
-                className="prose prose-slate mt-6 max-w-none text-muted"
-                dangerouslySetInnerHTML={{ __html: body }}
-              />
+              <CmsHtml html={body} locale={locale} className="mt-6" />
             ) : (
               overview.length > 0 && (
                 <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">

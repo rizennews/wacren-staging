@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { ShareLinks } from '@/components/Detail';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { apiGet, list, SITE_URL, textOf } from '@/lib/api';
 import { getEventBySlug, mergeCmsEvents } from '@/lib/eventsData';
 import { fmtDate, getDict, isLocale, lp, type Locale } from '@/lib/i18n';
@@ -222,10 +222,7 @@ export default async function EventDetailPage({
 
             {body ? (
               <>
-                <div
-                  className="prose prose-slate mt-6 max-w-none overflow-x-auto text-muted [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_td]:border-b [&_td]:border-line [&_td]:px-4 [&_td]:py-3 [&_th]:border-b [&_th]:border-line [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-navy [&_thead]:bg-ice"
-                  dangerouslySetInnerHTML={{ __html: body }}
-                />
+                <CmsHtml html={body} locale={locale} className="mt-6" />
                 {scheduleBlock}
               </>
             ) : (

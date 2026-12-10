@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { cleanHtml } from './ui';
 
 export interface SecretariatMember {
   id: string;
@@ -170,7 +171,7 @@ export function SecretariatGrid({ members }: { members: SecretariatMember[] }) {
                 {selected.bioHtml ? (
                   <div
                     className="prose prose-slate mt-5 max-w-none space-y-4 text-sm leading-relaxed text-muted"
-                    dangerouslySetInnerHTML={{ __html: selected.bioHtml }}
+                    dangerouslySetInnerHTML={{ __html: cleanHtml(selected.bioHtml) }}
                   />
                 ) : (
                   <p className="mt-6 text-sm leading-relaxed text-muted">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
@@ -109,10 +109,7 @@ export default async function MailingListsPage({
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
           <Reveal className="min-w-0">
             {cmsBody ? (
-              <div
-                className="text-base leading-relaxed text-muted [&_a]:font-semibold [&_a]:text-brand-text [&_a]:underline [&_p]:mb-4"
-                dangerouslySetInnerHTML={{ __html: cmsBody }}
-              />
+              <CmsHtml html={cmsBody} locale={locale} />
             ) : (
               <>
                 <p className="text-lg font-medium leading-relaxed text-navy sm:text-xl">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
@@ -77,10 +77,7 @@ export default async function GlobalRenOperationsPage({
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
           <Reveal className="min-w-0">
             {cmsBody ? (
-              <div
-                className="text-base leading-relaxed text-muted [&_p]:mb-4"
-                dangerouslySetInnerHTML={{ __html: cmsBody }}
-              />
+              <CmsHtml html={cmsBody} locale={locale} />
             ) : (
               <>
                 <div className="space-y-4 text-base leading-relaxed text-muted sm:text-[1.0625rem]">

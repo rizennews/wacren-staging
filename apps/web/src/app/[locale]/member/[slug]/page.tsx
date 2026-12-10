@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { one } from '@/lib/api';
 import { isLocale, lp, type Locale } from '@/lib/i18n';
 import { MEMBER_CMS_SLUG, WACREN_MEMBERS } from '@/lib/membersData';
@@ -97,7 +97,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ l
             )}
 
             {body ? (
-              <div className="prose-wacren" dangerouslySetInnerHTML={{ __html: body }} />
+              <CmsHtml html={body} locale={locale} />
             ) : (
               <p className="text-base leading-[1.8] text-ink sm:text-lg">
                 {name} is a {tier.toLowerCase()}

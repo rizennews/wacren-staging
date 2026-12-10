@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
@@ -144,10 +144,7 @@ export default async function AcceptableUsePolicyPage({
           </div>
 
           {cmsBody ? (
-            <div
-              className="text-base leading-relaxed text-muted [&_h2]:mb-2.5 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-navy [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-navy [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:mb-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
-              dangerouslySetInnerHTML={{ __html: cmsBody }}
-            />
+            <CmsHtml html={cmsBody} locale={locale} />
           ) : (
             <div className="space-y-10 text-base leading-relaxed text-muted">
               <section>

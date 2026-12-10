@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react';
 import { ShareLinks } from '@/components/Detail';
 import { Reveal } from '@/components/Reveal';
-import { Container } from '@/components/ui';
+import { CmsHtml, Container } from '@/components/ui';
 import { apiGet, list, SITE_URL, textOf } from '@/lib/api';
 import { fmtDate, getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
@@ -191,12 +191,7 @@ export default async function NewsletterDetailPage({
               </div>
             </dl>
 
-            {body && (
-              <div
-                className="text-base leading-relaxed text-muted [&_a]:font-semibold [&_a]:text-brand-text [&_a]:underline [&_a]:underline-offset-2 [&_div]:mb-3 [&_h3]:mb-2.5 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-navy [&_img]:my-6 [&_img]:rounded-xl [&_p]:mb-4 [&_strong]:font-semibold [&_strong]:text-navy [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
-                dangerouslySetInnerHTML={{ __html: body }}
-              />
-            )}
+            {body && <CmsHtml html={body} locale={locale} />}
 
             <div className="mt-10 border-t border-line pt-6">
               <ShareLinks
