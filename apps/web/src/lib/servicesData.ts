@@ -219,18 +219,37 @@ function sectionsOf(v: unknown): { heading: string; paragraphs: string[] }[] | u
   }
 }
 
+// Imported CMS pages use long WordPress paths for several services; map them to the short seed slugs.
+const SERVICE_PATH_ALIASES: Record<string, string> = {
+  'connectivity-service': 'connectivity',
+  'identity-access-management': 'identity',
+  'network-operating-centre-as-a-service': 'network-operating-centre',
+  'security-services': 'security',
+  'trustbroker-africa-service': 'trustbroker',
+};
+export const SERVICE_CMS_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(SERVICE_PATH_ALIASES).map(([dbSlug, seedSlug]) => [seedSlug, dbSlug]),
+);
+
 /** Merges live CMS service entries (and their production media URLs) over the local fallback catalog. */
 export function mergeCmsServices(cmsEntries: Entry[]): ServiceDetail[] {
   if (!cmsEntries.length) return WACREN_SERVICES;
   const merged = WACREN_SERVICES.map((s) => {
-    const cms = cmsEntries.find((e) => e.slug === s.slug || e.path?.endsWith(`/${s.slug}`) || e.path === `services/${s.slug}`);
+    const cms = cmsEntries.find(
+      (e) =>
+        e.slug === s.slug ||
+        e.path?.endsWith(`/${s.slug}`) ||
+        e.path === `services/${s.slug}` ||
+        e.path === `services/${SERVICE_CMS_SLUG[s.slug]}`,
+    );
     if (!cms) return s;
     return {
       ...s,
       title: cms.title || s.title,
       headline: textOf(cms.headline) || s.headline,
       summary: textOf(cms.summary ?? cms.excerpt) || s.summary,
-      image: cms.coverImage?.url ?? cms.heroImage?.url ?? s.image,
+      // Designer's images win for seeded services (cards + detail hero); CMS cover is fallback only.
+      image: s.image ?? cms.coverImage?.url ?? cms.heroImage?.url,
       highlights: linesOf(cms.highlights) ?? s.highlights,
       audience: linesOf(cms.audience) ?? s.audience,
       sections: sectionsOf(cms.sections) ?? s.sections,
@@ -243,6 +262,8 @@ export function mergeCmsServices(cmsEntries: Entry[]): ServiceDetail[] {
     if (e.path && !e.path.startsWith('services/')) continue;
     const slug = e.path?.split('/').filter(Boolean).pop() ?? e.slug;
     if (!slug || known.has(slug)) continue;
+    // Aliased imported paths (e.g. services/connectivity-service) already overlay their seed card above.
+    if (SERVICE_PATH_ALIASES[slug] && known.has(SERVICE_PATH_ALIASES[slug])) continue;
     known.add(slug);
     const summary = textOf(e.summary ?? e.excerpt) || textOf(bodyHtml(e)).slice(0, 200);
     merged.push({

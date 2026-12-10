@@ -6,7 +6,7 @@ import { Reveal } from '@/components/Reveal';
 import { Container, cx } from '@/components/ui';
 import { bodyHtml, list, pageByPath, textOf } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
-import { mergeCmsServices, WACREN_SERVICES } from '@/lib/servicesData';
+import { mergeCmsServices, SERVICE_CMS_SLUG, WACREN_SERVICES } from '@/lib/servicesData';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
@@ -25,7 +25,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const d = getDict(locale);
 
   const seedSvc = WACREN_SERVICES.find((s) => s.slug === slug);
-  const cmsPage = await pageByPath(`services/${slug}`, locale).catch(() => null);
+  let cmsPage = await pageByPath(`services/${slug}`, locale).catch(() => null);
+  if (!cmsPage && SERVICE_CMS_SLUG[slug]) {
+    cmsPage = await pageByPath(`services/${SERVICE_CMS_SLUG[slug]}`, locale).catch(() => null);
+  }
   if (!seedSvc && !cmsPage) notFound();
 
   const cmsServices = await list('pages', locale, { limit: 100 }).catch(() => ({ data: [] }));
@@ -116,10 +119,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     );
   }
 
-  // Merged service: CMS headline/sections/highlights/audience win over the seed catalog when set.
+  // Text and layout are the designer's (seed sections/paragraphs in the editorial column).
+  // CMS fields headline/sections/highlights/audience still win via the merged service when an editor
+  // sets them in the dashboard; the raw imported CMS body is NOT rendered on seeded services.
+  // (CMS-only services without a seed entry render the CMS body in the branch above.)
   const svc = (cmsPage ? allServices.find((s) => s.slug === slug) : undefined) ?? seedSvc;
-  const heroImage = cmsPage?.heroImage?.url ?? cmsPage?.coverImage?.url ?? svc.image;
-  const cmsBodyHtml = cmsPage ? bodyHtml(cmsPage) : '';
+  const heroImage = svc.image ?? cmsPage?.heroImage?.url ?? cmsPage?.coverImage?.url;
 
   return (
     <>
@@ -195,12 +200,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </p>
               )}
 
-              {cmsBodyHtml && textOf(cmsBodyHtml).length > 0 && (
-                <div
-                  className="prose-wacren mt-12 border-t border-line pt-10"
-                  dangerouslySetInnerHTML={{ __html: cmsBodyHtml }}
-                />
-              )}
             </Reveal>
 
             <aside className="lg:sticky lg:top-28 lg:border-l lg:border-line lg:pl-10">
