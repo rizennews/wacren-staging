@@ -2,7 +2,7 @@
 
 export type FieldType =
   | 'text' | 'textarea' | 'richtext' | 'pagebody' | 'number' | 'date' | 'datetime'
-  | 'select' | 'multiselect' | 'boolean' | 'media' | 'tags' | 'i18n' | 'relation' | 'password' | 'email' | 'url';
+  | 'select' | 'combobox' | 'multiselect' | 'boolean' | 'media' | 'tags' | 'i18n' | 'relation' | 'password' | 'email' | 'url';
 
 export interface Option { value: string; label: string }
 export interface FieldDef {
@@ -170,10 +170,17 @@ export const RESOURCES: ResourceDef[] = [
   }),
   flow({
     key: 'jobs', label: 'Jobs', singular: 'job', group: 'Content', icon: 'Briefcase', titleField: 'title',
-    columns: [COL.title, COL.status, COL.locale, { key: 'closesAt', label: 'Closes', kind: 'date' }],
+    columns: [COL.title, { key: 'department', label: 'Department' }, COL.status, COL.locale, { key: 'closesAt', label: 'Closes', kind: 'date' }],
     filters: [{ key: 'open', label: 'Open', options: [{ value: 'true', label: 'Open only' }] }],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'department', label: 'Department', type: 'combobox', side: true, options: [
+        { value: 'Secretariat', label: 'Secretariat' },
+        { value: 'Network & Systems Operations', label: 'Network & Systems Operations' },
+        { value: 'Communications & Marketing', label: 'Communications & Marketing' },
+        { value: 'Finance & Administration', label: 'Finance & Administration' },
+        { value: 'Governance & Consulting', label: 'Governance & Consulting' },
+      ] },
       body('Description'),
       { name: 'closesAt', label: 'Closing date', type: 'datetime', side: true },
       { name: 'applyUrl', label: 'Apply URL', type: 'url', side: true },

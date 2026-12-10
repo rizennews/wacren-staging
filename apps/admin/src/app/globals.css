@@ -54,11 +54,6 @@ code, pre, kbd, time, .font-mono { font-family: var(--font-ibm-mono), ui-monospa
 /* body receives programmatic focus after "back to top"; it should not draw a ring around the whole page */
 body[tabindex='-1']:focus, body[tabindex='-1']:focus-visible { outline: none; }
 
-/* Sidebar nav scrolling: hide the native scrollbar track/thumb (keep wheel/trackpad scrolling);
-   reveal a thin accent thumb on hover/focus-within so scrollability stays discoverable. */
+/* Sidebar nav scrolling: scrollbar fully hidden (wheel/trackpad/touch scrolling still works). */
 .admin-scroll { scrollbar-width: none; -ms-overflow-style: none; }
-.admin-scroll::-webkit-scrollbar { width: 0; height: 0; }
-.admin-scroll:hover, .admin-scroll:focus-within { scrollbar-width: thin; scrollbar-color: var(--color-accent) transparent; }
-.admin-scroll:hover::-webkit-scrollbar, .admin-scroll:focus-within::-webkit-scrollbar { width: 6px; }
-.admin-scroll:hover::-webkit-scrollbar-thumb, .admin-scroll:focus-within::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 999px; }
-.admin-scroll:hover::-webkit-scrollbar-track, .admin-scroll:focus-within::-webkit-scrollbar-track { background: transparent; }
+.admin-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }

@@ -36,6 +36,44 @@ function RelationField({ def, value, onChange }: { def: FieldDef; value: string;
   return <SelectField id={def.name} value={value} onChange={onChange} options={options} allowEmpty />;
 }
 
+const CUSTOM = '__custom_new__';
+
+/** Dropdown with a custom-entry mode: pick a preset, or "Add new…" and type a new value.
+ *  Mode is local state (value alone can't distinguish "empty preset" from "custom in progress"). */
+function ComboboxField({ def, value, onChange, common, disabled }: { def: FieldDef; value: any; onChange: (v: any) => void; common: any; disabled?: boolean }) {
+  const opts = def.options ?? [];
+  const isKnown = opts.some((o) => o.value === value);
+  const [custom, setCustom] = useState<boolean>(() => !!value && !isKnown);
+  const selValue = custom ? CUSTOM : isKnown ? value : '';
+  return (
+    <FieldWrap {...common}>
+      <div className="space-y-2">
+        <SelectField
+          id={def.name}
+          value={selValue}
+          onChange={(v) => {
+            if (v === CUSTOM) { setCustom(true); onChange(''); }
+            else { setCustom(false); onChange(v); }
+          }}
+          options={[...opts, { value: CUSTOM, label: 'Add new…' }]}
+          disabled={disabled}
+          allowEmpty
+        />
+        {custom && (
+          <Input
+            aria-label={`${def.label} (new value)`}
+            value={typeof value === 'string' ? value : ''}
+            onChange={(e) => onChange(e.target.value)}
+            disabled={disabled}
+            placeholder="New category name"
+            autoFocus
+          />
+        )}
+      </div>
+    </FieldWrap>
+  );
+}
+
 export function FieldRenderer({ def, value, onChange, error, locked }: { def: FieldDef; value: any; onChange: (v: any) => void; error?: string; locked?: boolean }) {
   const common = { label: def.label, required: def.required, help: def.help, error, htmlFor: def.name };
   const disabled = def.readOnly || locked;
@@ -46,6 +84,9 @@ export function FieldRenderer({ def, value, onChange, error, locked }: { def: Fi
 
     case 'select':
       return <FieldWrap {...common}><SelectField id={def.name} value={value ?? ''} onChange={onChange} options={def.options ?? []} disabled={disabled} /></FieldWrap>;
+
+    case 'combobox':
+      return <ComboboxField def={def} value={value} onChange={onChange} common={common} disabled={disabled} />;
 
     case 'multiselect':
       return (

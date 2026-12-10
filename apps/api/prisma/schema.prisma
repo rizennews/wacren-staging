@@ -192,6 +192,7 @@ model Job {
   locale             Locale
   slug               String
   title              String
+  department         String? // careers grouping/filter, e.g. "Network & Systems Operations"
   body               String
   closesAt           DateTime?
   applyUrl           String?

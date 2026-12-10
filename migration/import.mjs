@@ -383,13 +383,20 @@ const STAGES = {
   async jobs() {
     const cutoff = Date.now() - 90 * 864e5;
     let assumed = 0;
+    const departmentOf = (title) => {
+      if (/accountant|finance/i.test(title)) return 'Finance & Administration';
+      if (/communications|marketing|community manager|public health|women in wacren/i.test(title)) return 'Communications & Marketing';
+      if (/noc|sysops|network|engineer|devops|developer|systems/i.test(title)) return 'Network & Systems Operations';
+      if (/consultant|board|governance|audit|gpuhpc|modelling|ct0|chief technology/i.test(title)) return 'Governance & Consulting';
+      return 'Secretariat';
+    };
     await eachEntry('job', 'jobs', (e) => {
       const body = cleanBody(e.html);
       const pub = e.publishedAt ? new Date(e.publishedAt).getTime() : 0;
       // old site had no closing date; treat posts older than 90 days as closed 30 days after posting
       const closesAt = pub && pub < cutoff ? new Date(pub + 30 * 864e5).toISOString() : null;
       if (closesAt) assumed++;
-      return upsert('jobs', 'jobs', { locale: LOCALE, slug: e.slug, title: e.title, body, closesAt, status: 'PUBLISHED', publishedAt: dateOrNull(e.publishedAt), legacyId: e.wpId });
+      return upsert('jobs', 'jobs', { locale: LOCALE, slug: e.slug, title: e.title, department: departmentOf(e.title), body, closesAt, status: 'PUBLISHED', publishedAt: dateOrNull(e.publishedAt), legacyId: e.wpId });
     });
     report.assumptions.push(`jobs: the old site stored no closing date; ${assumed} jobs older than 90 days got closesAt = posted date + 30 days so they don't show as open. Review in admin.`);
   },
