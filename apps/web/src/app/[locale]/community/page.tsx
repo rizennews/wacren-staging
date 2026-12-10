@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
-import { CmsHtml, Container } from '@/components/ui';
-import { pageByPath, textOf } from '@/lib/api';
+import { Container } from '@/components/ui';
+import { pageByPath } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -32,13 +32,6 @@ export default async function CommunityPage({
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cms = await pageByPath('community', locale).catch(() => null);
-  const cmsHtml =
-    typeof cms?.body === 'string'
-      ? cms.body
-      : typeof cms?.body?.content === 'string'
-        ? cms.body.content
-        : '';
-  const cmsBody = textOf(cmsHtml).trim().length > 0 ? cmsHtml : undefined;
 
   const sidebarLinks = [
     { label: d.nav.community, href: lp(locale, '/community'), active: true },
@@ -96,10 +89,7 @@ export default async function CommunityPage({
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
           <Reveal className="min-w-0">
-            {cmsBody ? (
-              <CmsHtml html={cmsBody} locale={locale} />
-            ) : (
-              <>
+            <>
                 <p className="text-lg font-medium leading-relaxed text-navy sm:text-xl">
                   The WACREN community brings together National Research and Education Networks (NRENs), universities, research institutes, and international partners working to strengthen regional digital collaboration.
                 </p>
@@ -153,8 +143,7 @@ export default async function CommunityPage({
                     </Link>
                   ))}
                 </div>
-              </>
-            )}
+            </>
           </Reveal>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">

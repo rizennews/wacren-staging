@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
-import { CmsHtml, Container } from '@/components/ui';
-import { pageByPath, textOf } from '@/lib/api';
+import { Container } from '@/components/ui';
+import { pageByPath } from '@/lib/api';
 import { getDict, isLocale, lp, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -46,13 +46,6 @@ export default async function CorporateInformationPage({
   const cms = await pageByPath('about-us/corporate-information', locale).catch(
     () => null,
   );
-  const cmsHtml =
-    typeof cms?.body === 'string'
-      ? cms.body
-      : typeof cms?.body?.content === 'string'
-        ? cms.body.content
-        : '';
-  const cmsBody = textOf(cmsHtml).trim().length > 0 ? cmsHtml : undefined;
 
   const sidebarLinks = [
     { label: d.nav.about, href: lp(locale, '/about-us'), active: false },
@@ -88,10 +81,7 @@ export default async function CorporateInformationPage({
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
           <Reveal className="min-w-0">
-            {cmsBody ? (
-              <CmsHtml html={cmsBody} locale={locale} />
-            ) : (
-              <>
+            <>
                 <div className="space-y-4 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
                   <p>
                     WACREN is the West and Central African Research and Education Network. Incubation of the regional network started at the Africa Network Operation Group (AfNOG) in 2006, and at the Regional Workshop on Research and Education Networks organized by the Association of African Universities (AAU) in Accra in November 2006.
@@ -179,8 +169,7 @@ export default async function CorporateInformationPage({
                     ))}
                   </ul>
                 </section>
-              </>
-            )}
+            </>
           </Reveal>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">

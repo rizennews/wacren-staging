@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/Reveal';
-import { CmsHtml, Container } from '@/components/ui';
-import { pageByPath, textOf } from '@/lib/api';
+import { Container } from '@/components/ui';
+import { pageByPath } from '@/lib/api';
 import { getDict, isLocale, type Locale } from '@/lib/i18n';
 import { buildMetadata } from '@/lib/seo';
 
@@ -104,13 +104,6 @@ export default async function AcceptableUsePolicyPage({
   const cms = await pageByPath('network/acceptable-use-policy-2026', locale).catch(
     () => null,
   );
-  const cmsHtml =
-    typeof cms?.body === 'string'
-      ? cms.body
-      : typeof cms?.body?.content === 'string'
-        ? cms.body.content
-        : '';
-  const cmsBody = textOf(cmsHtml).trim().length > 0 ? cmsHtml : undefined;
 
   return (
     <>
@@ -143,9 +136,7 @@ export default async function AcceptableUsePolicyPage({
             Last updated: 2026
           </div>
 
-          {cmsBody ? (
-            <CmsHtml html={cmsBody} locale={locale} />
-          ) : (
+          <>
             <div className="space-y-10 text-base leading-relaxed text-muted">
               <section>
                 <h2 className="text-xl font-bold tracking-tight text-navy sm:text-2xl">
@@ -210,7 +201,7 @@ export default async function AcceptableUsePolicyPage({
                 </ul>
               </section>
             </div>
-          )}
+          </>
         </Reveal>
       </Container>
     </>
