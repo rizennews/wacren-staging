@@ -118,7 +118,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   // Merged service: CMS headline/sections/highlights/audience win over the seed catalog when set.
   const svc = (cmsPage ? allServices.find((s) => s.slug === slug) : undefined) ?? seedSvc;
-  const heroImage = cmsPage?.heroImage?.url ?? cmsPage?.coverImage?.url ?? svc.image;
+  const heroImage = slug === 'hosting' && svc.image ? svc.image : cmsPage?.heroImage?.url ?? cmsPage?.coverImage?.url ?? svc.image;
   const cmsBodyHtml = cmsPage ? bodyHtml(cmsPage) : '';
 
   return (
