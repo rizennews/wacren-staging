@@ -230,8 +230,7 @@ export function mergeCmsServices(cmsEntries: Entry[]): ServiceDetail[] {
       title: cms.title || s.title,
       headline: textOf(cms.headline) || s.headline,
       summary: textOf(cms.summary ?? cms.excerpt) || s.summary,
-      // Hosting keeps the designer's chosen image (/services/hosting.jpg) over the imported CMS cover.
-      image: s.slug === 'hosting' ? s.image : cms.coverImage?.url ?? cms.heroImage?.url ?? s.image,
+      image: cms.coverImage?.url ?? cms.heroImage?.url ?? s.image,
       highlights: linesOf(cms.highlights) ?? s.highlights,
       audience: linesOf(cms.audience) ?? s.audience,
       sections: sectionsOf(cms.sections) ?? s.sections,
