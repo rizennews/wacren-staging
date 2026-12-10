@@ -155,7 +155,7 @@ function MediaDetail({ item, canDelete, onClose, onChanged }: { item: MediaItem 
       <Modal open={!!item} onClose={onClose} title="File details" wide footer={<>
         {canDelete && <Button variant="danger" onClick={() => setConfirm(true)} disabled={busy}>Delete</Button>}
         <Button variant="secondary" onClick={onClose}>Close</Button>
-        <Button onClick={save} disabled={busy}>Save</Button>
+        <Button className="btn-accent" onClick={save} disabled={busy}>Save</Button>
       </>}>
         {item && (
           <div className="grid gap-5 md:grid-cols-2">

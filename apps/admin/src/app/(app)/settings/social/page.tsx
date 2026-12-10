@@ -44,7 +44,7 @@ export default function SocialSettingsPage() {
   return (
     <div className="max-w-3xl">
       <PageHeader title="Social links" description="The icons in the top bar of the website. A network with an empty link is not shown."
-        actions={!readOnly && <Button onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save links'}</Button>} />
+        actions={!readOnly && <Button className="btn-accent" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save links'}</Button>} />
       <div className="space-y-4">
         {error && <Alert>{error}</Alert>}
         {readOnly && <Alert tone="info">Only Editors and Admins can change these links.</Alert>}

@@ -37,7 +37,7 @@ export default function LoginPage() {
         {error && <Alert>{error}</Alert>}
         <FieldWrap label="Email" htmlFor="email"><Input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus /></FieldWrap>
         <FieldWrap label="Password" htmlFor="password"><Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></FieldWrap>
-        <Button type="submit" className="w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
+        <Button type="submit" className="btn-accent w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
       </form>
     </main>
   );

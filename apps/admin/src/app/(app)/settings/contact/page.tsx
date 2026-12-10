@@ -32,7 +32,7 @@ export default function ContactSettingsPage() {
   return (
     <div className="max-w-3xl">
       <PageHeader title="Contact details" description="Shown in the floating contact button at the bottom-left of every page of the website. Anything left empty is not shown."
-        actions={!readOnly && <Button onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save details'}</Button>} />
+        actions={!readOnly && <Button className="btn-accent" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save details'}</Button>} />
       <div className="space-y-4">
         {error && <Alert>{error}</Alert>}
         {readOnly && <Alert tone="info">Only Editors and Admins can change these details.</Alert>}

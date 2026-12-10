@@ -167,7 +167,7 @@ export function ResourceForm({ resource, id }: { resource: string; id: string })
         actions={<>
           {def.hasStatus && row?.status && <StatusBadge value={row.status} />}
           {canDelete && <Button variant="secondary" onClick={() => setConfirm(true)}><Icon name="Trash2" className="mr-1.5" />Delete</Button>}
-          <Button onClick={save} disabled={saving}>{saving ? 'Saving…' : isNew ? 'Create' : 'Save changes'}</Button>
+          <Button className="btn-accent" onClick={save} disabled={saving}>{saving ? 'Saving…' : isNew ? 'Create' : 'Save changes'}</Button>
         </>}
       />
 

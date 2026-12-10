@@ -14,10 +14,10 @@ function NavLink({ href, icon, label, active, badge, onClick }: { href: string; 
   return (
     <Link
       href={href} onClick={onClick} aria-current={active ? 'page' : undefined}
-      className={cn('flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm transition', active ? 'bg-hover-strong font-medium text-ink' : 'text-muted hover:bg-hover hover:text-ink')}
+      className={cn('flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm transition', active ? 'bg-accent font-semibold text-white shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white')}
     >
       <Icon name={icon} /><span className="flex-1 truncate">{label}</span>
-      {!!badge && <span className="rounded-full bg-brand px-1.5 text-xs font-semibold text-white">{badge}</span>}
+      {!!badge && <span className="rounded-full bg-red-500 px-1.5 text-xs font-semibold text-white">{badge}</span>}
     </Link>
   );
 }
@@ -26,11 +26,11 @@ function Sidebar({ role, unhandled, onNavigate }: { role: string; unhandled: num
   const path = usePathname();
   const is = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
   return (
-    <nav className="flex h-full flex-col gap-5 overflow-y-auto p-4" aria-label="Main">
+    <nav className="flex h-full flex-col gap-5 overflow-y-auto bg-navy p-4 text-white" aria-label="Main">
       <Link href="/" onClick={onNavigate} className="flex items-center gap-3 px-2 pt-1" aria-label="WACREN Admin – dashboard">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/wacren-logo.png" alt="" width={68} height={48} className="h-11 w-auto" />
-        <span className="rounded-md bg-inset px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-muted">Admin</span>
+        <img src="/wacren-logo.png" alt="" width={68} height={48} className="h-11 w-auto rounded-md bg-white p-1" />
+        <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">Admin</span>
       </Link>
       <div className="space-y-0.5">
         <NavLink href="/" icon="LayoutDashboard" label="Dashboard" active={is('/')} onClick={onNavigate} />
@@ -40,7 +40,7 @@ function Sidebar({ role, unhandled, onNavigate }: { role: string; unhandled: num
         if (!items.length) return null;
         return (
           <div key={g} className="space-y-0.5">
-            <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">{g}</p>
+            <p className="px-3 pb-1 font-mono text-xs font-semibold uppercase tracking-wide text-white/60">{g}</p>
             {g === 'Content' && <NavLink href="/media" icon="Images" label="Media library" active={is('/media')} onClick={onNavigate} />}
             {g === 'Settings' && <NavLink href="/settings/hero" icon="SlidersHorizontal" label="Carousel settings" active={is('/settings/hero')} onClick={onNavigate} />}
             {g === 'Settings' && <NavLink href="/settings/social" icon="Share2" label="Social links" active={is('/settings/social')} onClick={onNavigate} />}
@@ -74,12 +74,12 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <MeProvider value={me}>
-      <div className="min-h-screen bg-workspace-secondary">
-        <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 border-r border-line bg-panel lg:block"><Sidebar role={me.role} unhandled={unhandled} /></aside>
+      <div className="min-h-screen bg-ice">
+        <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 border-r-4 border-accent bg-navy-deep lg:block"><Sidebar role={me.role} unhandled={unhandled} /></aside>
         {open && (
           <div className="fixed inset-0 z-30 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
             <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 w-72 bg-panel shadow-xl"><Sidebar role={me.role} unhandled={unhandled} onNavigate={() => setOpen(false)} /></aside>
+            <aside className="absolute inset-y-0 left-0 w-72 bg-navy shadow-xl"><Sidebar role={me.role} unhandled={unhandled} onNavigate={() => setOpen(false)} /></aside>
           </div>
         )}
         <div className="lg:pl-64">
@@ -92,7 +92,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
               <Dropdown align="end" trigger={
                 <button type="button" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-hover" aria-label="Account menu">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">{me.name.charAt(0).toUpperCase()}</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">{me.name.charAt(0).toUpperCase()}</span>
                   <span className="hidden sm:inline">{me.name}</span><Icon name="ChevronDown" />
                 </button>
               }>

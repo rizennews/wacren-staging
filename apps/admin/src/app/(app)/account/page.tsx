@@ -35,7 +35,7 @@ export default function AccountPage() {
           <FieldWrap label="Current password" htmlFor="cur"><Input id="cur" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required /></FieldWrap>
           <FieldWrap label="New password" htmlFor="new" help="At least 8 characters."><Input id="new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required /></FieldWrap>
           <FieldWrap label="Repeat new password" htmlFor="again"><Input id="again" type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} required /></FieldWrap>
-          <Button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Change password'}</Button>
+          <Button type="submit" className="btn-accent" disabled={busy}>{busy ? 'Saving…' : 'Change password'}</Button>
         </form>
       </Card>
     </div>

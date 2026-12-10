@@ -40,7 +40,7 @@ export default function HeroSettingsPage() {
       <PageHeader title="Carousel settings" description="How the home page banner behaves and looks. Changes go live on the website within a few seconds."
         actions={!readOnly && <>
           <Button variant="secondary" onClick={() => setV(DEFAULTS)}>Reset to defaults</Button>
-          <Button onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save settings'}</Button>
+          <Button className="btn-accent" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save settings'}</Button>
         </>} />
       <div className="space-y-4">
         {error && <Alert>{error}</Alert>}

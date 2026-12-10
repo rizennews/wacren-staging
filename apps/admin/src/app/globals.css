@@ -3,7 +3,20 @@
 @import "steadymeet-ui/components.css";
 
 /* WACREN brand palette (from the logo and wacren.net): blue #0072bc, hover #0061a0.
-   White on #0072bc is 5.1:1 (WCAG AA). brand-text is the accent used for text/focus rings, so it stays darker. */
+   White on #0072bc is 5.1:1 (WCAG AA). brand-text is the accent used for text/focus rings, so it stays darker.
+   Navy/sky/ice/accent tokens match the public site (apps/web globals.css) so the dashboard feels like the same product. */
+@theme {
+  --color-navy: #00395e;
+  --color-navy-deep: #002642;
+  --color-sky: #e8f3fb;
+  --color-ice: #f4f7fa;
+  --color-accent: #f37021;
+  --color-accent-dark: #d95b12;
+  --color-accent-soft: #fff3eb;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+}
 :root {
   --steadymeet-brand: #0072bc;
   --steadymeet-brand-dark: #0061a0;
@@ -16,9 +29,14 @@
 .ui-btn-primary,
 .ui-checkbox input:checked + .ui-checkbox-box,
 .ui-checkbox input:indeterminate + .ui-checkbox-box { color: #fff; }
+/* Orange primary actions (Save/Publish/Sign in): scoped rule beats the kit's unlayered .ui-btn-primary */
+.ui-btn-primary.btn-accent { background-color: var(--color-accent); color: #fff; }
+.ui-btn-primary.btn-accent:hover { background-color: var(--color-accent-dark); }
 
 html, body { background: var(--color-canvas); color: var(--color-ink); }
-body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6, button, input, textarea, select { font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif; }
+code, pre, kbd, time, .font-mono { font-family: var(--font-ibm-mono), ui-monospace, monospace; }
 /* rich text content inside the editor */
 .prose-editor { line-height: 1.6; }
 .prose-editor h1 { font-size: 1.6rem; font-weight: 700; margin: 1rem 0 .5rem; }

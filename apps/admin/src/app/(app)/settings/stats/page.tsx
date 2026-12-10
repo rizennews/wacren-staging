@@ -40,7 +40,7 @@ export default function StatsSettingsPage() {
   return (
     <div className="max-w-3xl">
       <PageHeader title="Impact numbers" description="The animated counters on the home page (up to 6). If a French or Portuguese label is empty, the English one is shown instead."
-        actions={!readOnly && <Button onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save numbers'}</Button>} />
+        actions={!readOnly && <Button className="btn-accent" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save numbers'}</Button>} />
       <div className="space-y-4">
         {error && <Alert>{error}</Alert>}
         {readOnly && <Alert tone="info">Only Editors and Admins can change these numbers.</Alert>}
