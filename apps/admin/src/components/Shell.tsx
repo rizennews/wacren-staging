@@ -26,7 +26,7 @@ function Sidebar({ role, unhandled, onNavigate }: { role: string; unhandled: num
   const path = usePathname();
   const is = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
   return (
-    <nav className="flex h-full flex-col gap-5 overflow-y-auto bg-navy p-4 text-white" aria-label="Main">
+    <nav className="admin-scroll flex h-full flex-col gap-5 overflow-y-auto bg-navy p-4 text-white" aria-label="Main">
       <Link href="/" onClick={onNavigate} className="flex items-center gap-3 px-2 pt-1" aria-label="WACREN Admin – dashboard">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/wacren-logo.png" alt="" width={68} height={48} className="h-11 w-auto rounded-md bg-white p-1" />
